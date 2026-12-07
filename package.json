@@ -1,6 +1,6 @@
 {
   "name": "dsh-refract-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Deterministic natural-language UI editing for DeepSeek Harness: five phone-screen templates, an offline editor/prototype exporter, and three model tools. No model call, no network, no visual change to DSH itself.",
   "type": "module",
   "main": "src/index.js",

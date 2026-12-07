@@ -20,7 +20,7 @@ dsh plugin add github:linjiulinwu-ui/dsh-refract-studio
 
 ```sh
 dsh plugin add file:/path/to/dsh-refract-studio
-dsh plugin add https://github.com/linjiulinwu-ui/dsh-refract-studio/releases/download/v1.0.0/dsh-refract-studio-1.0.0.tgz
+dsh plugin add https://github.com/linjiulinwu-ui/dsh-refract-studio/releases/download/v1.1.0/dsh-refract-studio-1.1.0.tgz
 ```
 
 安装后新开一个会话，模型会多出三个工具：
@@ -58,6 +58,12 @@ refract-studio/design.json
 | `05-settings` | 设置 | 19 | 设置行、主题卡、重置、版本脚注 |
 
 每套模板的图层 id、别名和示例句见 [docs/TEMPLATES.md](docs/TEMPLATES.md)；完整用法、验证证据与限制见 [docs/GUIDE.md](docs/GUIDE.md)。
+
+## 界面
+
+编辑器与原型使用从猫猫项目最新 UI 基线导入的浅色 token：纸白底、可可色主操作、焦糖色选中态，控件为胶囊形，分隔只用发丝线。导入范围与来源哈希见 [docs/UI-BASELINE.md](docs/UI-BASELINE.md)。
+
+![浅色编辑器](screenshots/editor.png)
 
 ## 边界与已知限制
 

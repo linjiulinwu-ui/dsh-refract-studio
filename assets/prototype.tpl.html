@@ -4,36 +4,41 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>折光 REFRACT · 可交互原型</title>
+<style id="ui-baseline">__BASELINE__</style>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#05070a;font-family:"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;color:#e8ecf4}
-.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:48px}
-.device{position:relative;width:390px;height:760px;border-radius:26px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 1px #202836;background:#0B0D12}
+html,body{height:100%;background:var(--mm-paper);font-family:var(--mm-font);overflow:hidden;color:var(--mm-ink);-webkit-font-smoothing:antialiased}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:56px;background:radial-gradient(120% 80% at 50% 28%,#fffdfa 0%,var(--mm-paper) 52%,#e8e2d8 100%)}
+.device{position:relative;width:390px;height:760px;border-radius:30px;overflow:hidden;box-shadow:0 40px 100px rgba(64,50,36,.18),0 2px 8px rgba(64,50,36,.08),0 0 0 1px var(--mm-line);background:var(--mm-paper)}
 #frames{position:absolute;inset:0}
 .frame{position:absolute;inset:0;overflow:hidden;transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .32s}
 .frame.out-left{transform:translateX(-18%);opacity:0}
 .frame.out-right{transform:translateX(18%);opacity:0}
 .layer{position:absolute}
 .t-text{white-space:pre-wrap;overflow:hidden}
-.row-chev{font-size:13px;color:#59606e}
+.row-chev{font-size:13px;color:var(--mm-muted)}
 .hot{cursor:pointer}
-.hot::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,122,61,0);border-radius:6px;transition:border-color .2s}
-.device:hover .hot::after{border-color:rgba(255,122,61,.18)}
-.side{width:250px;color:#8b93a3;font-size:12px;line-height:1.9}
-.side h1{font-size:15px;color:#f4f0e6;letter-spacing:.04em;margin-bottom:6px;font-weight:600}
-.side .k{color:#ff7a3d;font-family:Consolas,monospace;font-size:11px;letter-spacing:.14em}
+.hot::after{content:"";position:absolute;inset:0;border:1px solid rgba(230,180,125,0);border-radius:8px;transition:border-color .2s}
+.device:hover .hot::after{border-color:rgba(230,180,125,.55)}
+.side{width:260px;color:var(--mm-muted);font-size:12px;line-height:1.85}
+.side h1{font-size:17px;color:var(--mm-cocoa);letter-spacing:.03em;margin-bottom:6px;font-weight:var(--mm-weight-title)}
+.side .k{color:var(--mm-focus);font-size:10px;letter-spacing:.18em}
 .side p{margin-top:14px}
+.side b{color:var(--mm-cocoa);font-weight:600}
 .side ol{padding-left:16px;margin-top:10px}
 .side li{margin-bottom:4px}
-.side a{color:#8fd3c7;text-decoration:none;border-bottom:1px solid rgba(143,211,199,.3)}
-.bar{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:linear-gradient(180deg,rgba(5,7,10,0),rgba(5,7,10,.9));opacity:0;transition:opacity .3s}
+.side a{color:var(--mm-focus);text-decoration:none;border-bottom:1px solid rgba(128,84,47,.28)}
+.side #crumb{color:var(--mm-focus)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.94));opacity:0;transition:opacity .3s}
 .device:hover .bar{opacity:1}
-.bar button{background:#12161f;border:1px solid #232b3a;color:#e8ecf4;font-size:11px;padding:6px 10px;border-radius:4px;cursor:pointer}
-.crumb{position:absolute;left:18px;top:-38px;font-family:Consolas,monospace;font-size:11px;color:#59606e;letter-spacing:.1em}
-#toast{position:fixed;left:50%;top:28px;transform:translateX(-50%);background:#12161f;border:1px solid #232b3a;padding:8px 14px;border-radius:4px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.bar button{background:var(--mm-surface);border:1px solid var(--mm-line);color:var(--mm-ink);font-family:var(--mm-font);font-size:11px;padding:8px 13px;border-radius:var(--mm-radius-pill);cursor:pointer;box-shadow:0 4px 14px rgba(64,50,36,.08)}
+.bar button:hover{background:var(--mm-caramel-light);border-color:var(--mm-caramel)}
+.crumb{position:absolute;left:20px;top:-38px;font-size:10px;color:var(--mm-muted);letter-spacing:.12em}
+#toast{position:fixed;left:50%;top:28px;transform:translateX(-50%);background:var(--mm-surface);border:1px solid var(--mm-line);color:var(--mm-ink);padding:10px 18px;border-radius:var(--mm-radius-pill);font-size:12px;box-shadow:0 12px 36px rgba(64,50,36,.16);opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
 </style>
 <style id="doc-css">__CSS__</style>
+<style>html,body{background:var(--mm-paper)}</style>
 </head>
 <body>
 <div class="stage">
@@ -41,20 +46,20 @@ html,body{height:100%;background:#05070a;font-family:"PingFang SC","Microsoft Ya
     <div class="k">REFRACT / PROTOTYPE</div>
     <h1>折光 · 可交互原型</h1>
     <p>五屏真实渲染，点击热区跳转。<br>与 design.json 同源；在编辑器里改完可直接回来验证。</p>
-    <p><b style="color:#f4f0e6">主线</b></p>
+    <p><b>主线</b></p>
     <ol>
       <li>L1 档案库 → 点主打卡 / 档案行 → L2 详情</li>
       <li>L2 详情 → 收进我的谱系 → L3 采集面板</li>
       <li>L3 采集 → 开始采集 → L3 设置</li>
       <li>任意返回 / 取消 → 回上一层</li>
     </ol>
-    <p>当前页 <b id="crumb" style="color:#8fd3c7">L1 档案库</b></p>
+    <p>当前页 <b id="crumb">L1 档案库</b></p>
     <p><a href="editor.html">← 回到编辑器</a></p>
   </div>
   <div class="device" id="device">
     <div id="frames"></div>
     <div class="crumb" id="hint">点击热区推进 · Esc 返回</div>
-    <div class="bar"><button id="back">← 返回</button><span id="idot" style="font-family:Consolas,monospace;font-size:10px;color:#59606e"></span><button id="restart">重开</button></div>
+    <div class="bar"><button id="back">← 返回</button><span id="idot" style="font-size:10px;color:var(--mm-muted)"></span><button id="restart">重开</button></div>
   </div>
 </div>
 <div id="toast"></div>

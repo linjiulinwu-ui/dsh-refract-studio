@@ -1,0 +1,44 @@
+/*
+ * UI baseline imported from the 猫猫 / maomao project.
+ *
+ * Source (read-only input, not copied wholesale):
+ *   D:\maomao\.local\rebuild\maomao-v1.1\android\assets\shell\real\tokens.css
+ *   sha256 95E67C94A2B25F4CD95C7D6501DEFC8E0E265B9672898506AD4A13B4A13659BB
+ *   baseline dated 2026-12-06; component conventions from components.css
+ *   sha256 A261CBA5B70755DA62C82587F845A94831A2957AF83353CDDD0572979534D8BB
+ *
+ * Only the palette, type scale, spacing, radii and weights are imported. The
+ * editor keeps its own grid and interaction model; the maomao app is not
+ * copied into the plugin. Values below are literal copies of its tokens, with
+ * a `--mm-` prefix so the user design's own CSS variables cannot collide.
+ */
+:root {
+  --mm-paper: #f1eee9;
+  --mm-surface: #ffffff;
+  --mm-ink: #201d25;
+  --mm-muted: #67646e;
+  --mm-line: #e3ddd4;
+  --mm-caramel: #e6b47d;
+  --mm-caramel-light: #f2e0cd;
+  --mm-cocoa: #181715;
+  --mm-cocoa-light: #69442d;
+  --mm-danger: #813e2f;
+  --mm-focus: #80542f;
+  --mm-shadow-base: #ded8ce;
+  --mm-font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mm-text-small: 13px;
+  --mm-text-body: 15px;
+  --mm-text-title: 18px;
+  --mm-text-display: 24px;
+  --mm-weight-normal: 400;
+  --mm-weight-medium: 550;
+  --mm-weight-title: 650;
+  --mm-touch: 48px;
+  --mm-gap-small: 8px;
+  --mm-gap: 12px;
+  --mm-edge: 18px;
+  --mm-radius-control: 12px;
+  --mm-radius-card: 25px;
+  --mm-radius-pill: 999px;
+  --mm-fast: 160ms;
+}

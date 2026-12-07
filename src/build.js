@@ -1,8 +1,9 @@
 /**
  * Build self-contained studio pages from the bundled templates.
  *
- * The editor template expects four placeholders (`__MODEL__`, `__CSS__`,
- * `__SANITIZE__`, `__TUNE_CORE__`); the prototype expects two. Embedded JSON
+ * The editor template expects five placeholders (`__BASELINE__`, `__MODEL__`,
+ * `__CSS__`, `__SANITIZE__`, `__TUNE_CORE__`); the prototype expects three.
+ * `__BASELINE__` carries the imported maomao UI token layer; embedded JSON
  * escapes `<` so a design containing `</script>` cannot break out of the
  * generated script block.
  */
@@ -22,6 +23,7 @@ export function loadAssets() {
     cache = {
       editorTpl: read('editor.tpl.html'),
       prototypeTpl: read('prototype.tpl.html'),
+      baseline: read('maomao-ui-baseline.css'),
       css: read('refract.css'),
       design: JSON.parse(read('design.json')),
       sanitize: readSrc('sanitize.js').replace(/export /g, ''),
@@ -39,20 +41,21 @@ export function inlineJson(value) {
     .replace(/\u2029/g, '\\u2029');
 }
 
-function withShared(tpl, design, css) {
+function withShared(tpl, design, css, baseline) {
   return tpl
+    .split('__BASELINE__').join(baseline)
     .split('__MODEL__').join(inlineJson(design))
     .split('__CSS__').join(css);
 }
 
 export function renderEditor(design) {
   const assets = loadAssets();
-  return withShared(assets.editorTpl, design, assets.css)
+  return withShared(assets.editorTpl, design, assets.css, assets.baseline)
     .split('__SANITIZE__').join(assets.sanitize)
     .split('__TUNE_CORE__').join(assets.core);
 }
 
 export function renderPrototype(design) {
   const assets = loadAssets();
-  return withShared(assets.prototypeTpl, design, assets.css);
+  return withShared(assets.prototypeTpl, design, assets.css, assets.baseline);
 }
