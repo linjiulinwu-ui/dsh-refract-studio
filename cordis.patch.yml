@@ -1,0 +1,4 @@
+- insert:
+    - id: refract-studio
+      name: dsh-refract-studio
+      config: {}

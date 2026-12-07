@@ -1,0 +1,89 @@
+# Refract Studio
+
+把「一句话改界面」做成确定性的 DSH 插件：5 套手机屏模板、3 个模型工具、一个完全离线的编辑器。没有模型调用，没有网络请求，不改变 DSH 现有界面。
+
+## 它做什么
+
+- **模板**：5 页 390×760 手机界面（档案流、检索、详情、采集抽屉、设置），共 107 个图层，全部带真实几何与样式。
+- **自然语言改稿**：`标题再大一点`、`底栏高一些`、`搜索框往左挪一丢丢`、`主打卡圆角明显加大`。目标层、属性、方向、幅度都由固定别名表和四档幅度表解析，同一句输入永远得到同一结果。
+- **导出编辑器**：生成单文件 `editor.html`（可见即可得、拖拽、属性面板、撤销、命令栏、导入导出）和 `prototype.html`（可点击转场原型），离线打开即用。
+
+## 安装
+
+DSH 插件市场收录后：
+
+```sh
+dsh plugin add dsh-refract-studio
+```
+
+本地开发安装：在 DSH 插件管理里选择本目录，或
+
+```sh
+dsh plugin add file:/path/to/dsh-refract-studio
+```
+
+安装后新开一个会话，模型会多出三个工具：
+
+| 工具 | 用途 |
+| --- | --- |
+| `refract_studio_templates` | 列出 5 套模板、尺寸、图层数、可编辑词表 |
+| `refract_studio_apply` | 解析并应用一句指令，返回目标层与旧/新值；不执行、不猜 |
+| `refract_studio_export` | 把编辑器、原型、design.json 写进当前工作区 |
+
+## 快速上手
+
+对模型说：
+
+> 用 Refract 的 01 模板，把主标题再大一点，然后导出编辑器。
+
+模型会先 `refract_studio_templates` 确认模板，再 `refract_studio_apply`（`title` 44px → 46px），最后 `refract_studio_export`，得到：
+
+```
+refract-studio/editor.html
+refract-studio/prototype.html
+refract-studio/design.json
+```
+
+浏览器打开 `editor.html`，命令栏输入同一句话即可看到同样结果。
+
+## 模板
+
+| id | 名称 | 图层 | 说明 |
+| --- | --- | ---: | --- |
+| `01-archive` | 档案库 | 24 | 主打卡 + 三行档案 + 筛选胶囊 + 56px 计数 + 底栏 |
+| `02-browse` | 检索 | 27 | 搜索框、时间/天气胶囊组、色卡、80px 计数 |
+| `03-detail` | 档案详情 | 18 | 光谱玻璃铭牌、三行参数、笔记、收藏/导出/下一份 |
+| `04-capture` | 采集 | 19 | 遮罩 + 底部抽屉、曝光/色温滑条、材质片、开始采集 |
+| `05-settings` | 设置 | 19 | 设置行、主题卡、重置、版本脚注 |
+
+每套模板的图层 id、别名和示例句见 [docs/TEMPLATES.md](docs/TEMPLATES.md)；完整用法、验证证据与限制见 [docs/GUIDE.md](docs/GUIDE.md)。
+
+## 边界与已知限制
+
+- 这是**受控词表**，不是通用 NLU：目标必须在模板图层/别名表里，属性只支持字号、宽高、x/y、圆角；幅度只有四档。超出词表会返回 `{ok:false, reason}`，不会瞎改。
+- 验收集由本仓库作者编写（50 条 + 200 条，另加 5 套模板共 250 条），100% 通过只证明这套词表在这些句式上稳定，**不证明**能理解任意自然语言。首轮失败记录在 `docs/DETAIL.md`。
+- 导出的是设计稿/原型，不是生产前端代码；不生成 React/Vue，也不接入真实数据。
+- 不改变 DSH 的界面、主题或布局；插件本身没有 client bundle。
+
+## 安全
+
+- 导入/工具输入统一过 `sanitizeDesign`：白名单属性、颜色/渐变校验、拒绝 `url()`/`@import`/`expression()`/`var()`/`;{}` 等注入向量；`action` 只能指向存在的页面；文本按 `textContent` 渲染，选项用 DOM 构造。
+- 导出时内联 JSON 转义 `<`、U+2028/U+2029，`</script>` 无法逃出脚本块。
+- 工具只在工作区内写文件；绝对路径、盘符、UNC、`..` 一律拒绝；JSON ≤1MB、图层/页面数量有上限。
+- 无网络、无 `eval`、无 `child_process`、无动态 `import`。
+
+威胁模型与测试证据见 [docs/SECURITY.md](docs/SECURITY.md)。
+
+## 开发与验证
+
+```sh
+node scripts/verify-tools.mjs     # 3 个工具 + 导出 + 恶意设计 XSS 检查（需 Playwright）
+node scripts/security-scan.mjs    # 静态漏洞/冗余扫描
+node scripts/verify-cases.mjs     # 250 条指令回归
+```
+
+`scripts/` 只用于仓库内验证，不在 npm 发布文件里。
+
+## License
+
+MIT

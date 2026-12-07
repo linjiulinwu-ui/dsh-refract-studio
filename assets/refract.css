@@ -1,0 +1,23 @@
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050609}
+.frame{position:relative;width:390px;height:760px;overflow:hidden;background:var(--bg);font-family:"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.layer{position:absolute}
+.t-text{white-space:pre-wrap;overflow:hidden}
+.t-row{font-weight:400}
+.row-chev{font-size:13px;color:#59606E}
+/* ---- 材质 14 族 ---- */
+.material-grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E")}
+.material-fiber{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 4px)}
+.material-glass{backdrop-filter:blur(14px) saturate(1.15);-webkit-backdrop-filter:blur(14px) saturate(1.15)}
+.material-halftone{background-image:radial-gradient(circle at 2px 2px,rgba(0,0,0,.42) 1px,transparent 1.6px);background-size:4px 4px;background-blend-mode:multiply}
+.material-duotone{background-image:linear-gradient(120deg,rgba(255,122,61,.5),rgba(122,167,255,.5));mix-blend-mode:screen}
+.material-foil{background-image:conic-gradient(from 200deg,#FF9E5E,#FFE29A,#8FD3C7,#7AA7FF,#C79AFF,#FF9E5E);filter:saturate(1.05) contrast(1.02)}
+.material-diecut{clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
+.material-emboss{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.42)}
+.material-mesh{background-image:radial-gradient(60% 50% at 12% 8%,rgba(122,167,255,.14),transparent 60%),radial-gradient(50% 40% at 88% 20%,rgba(199,154,255,.12),transparent 62%),radial-gradient(70% 60% at 50% 100%,rgba(255,122,61,.1),transparent 65%)}
+.material-stipple{background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.16) .8px,transparent 1.4px);background-size:6px 6px}
+.material-scan{background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.material-sheen{background-image:linear-gradient(105deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%)}
+.material-vignette{box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
+.material-press{text-shadow:0 1px 0 rgba(255,255,255,.12),0 -1px 0 rgba(0,0,0,.5)}

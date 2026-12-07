@@ -1,0 +1,2208 @@
+{
+ "meta": {
+  "count": 250,
+  "note": "50 curated + 200 unfamiliar phrasings; author-authored oracle"
+ },
+ "cases": [
+  {
+   "id": "C01",
+   "utter": "标题再大一点",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "C02",
+   "utter": "标题稍微大一些",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "C03",
+   "utter": "标题明显放大一点",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "C04",
+   "utter": "标题小一点",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C05",
+   "utter": "标题大幅缩小",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "C06",
+   "utter": "日期往上挪一点",
+   "target": "date",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C07",
+   "utter": "日期稍微往下移",
+   "target": "date",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "C08",
+   "utter": "日期明显往下",
+   "target": "date",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "C09",
+   "utter": "日期往上提一点",
+   "target": "date",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C10",
+   "utter": "日期大幅下移",
+   "target": "date",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": 1
+  },
+  {
+   "id": "C11",
+   "utter": "编号大一点",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "C12",
+   "utter": "大数字再放大一些",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "C13",
+   "utter": "编号明显放大",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "C14",
+   "utter": "编号小一点",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C15",
+   "utter": "大数字大幅缩小",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "C16",
+   "utter": "主打卡大一点",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "C17",
+   "utter": "卡片稍微放大",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "C18",
+   "utter": "主打卡明显变大",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "C19",
+   "utter": "卡片小一点",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C20",
+   "utter": "主打卡大幅缩小",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "C21",
+   "utter": "光谱条右移一点",
+   "target": "hero-strip",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "C22",
+   "utter": "彩条稍微往右",
+   "target": "hero-strip",
+   "prop": "x",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "C23",
+   "utter": "光谱条明显右移",
+   "target": "hero-strip",
+   "prop": "x",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "C24",
+   "utter": "光谱条左移一点",
+   "target": "hero-strip",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C25",
+   "utter": "彩条大幅左移",
+   "target": "hero-strip",
+   "prop": "x",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "C26",
+   "utter": "筛选宽一点",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "C27",
+   "utter": "胶囊稍微加宽",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "C28",
+   "utter": "筛选明显宽一点",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "C29",
+   "utter": "筛选窄一点",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C30",
+   "utter": "胶囊大幅变窄",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "C31",
+   "utter": "第一行往上一点",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C32",
+   "utter": "晨雾那行稍微下移",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "C33",
+   "utter": "第一行明显往上",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": -1
+  },
+  {
+   "id": "C34",
+   "utter": "第一行往下一点",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "C35",
+   "utter": "晨雾行大幅下移",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": 1
+  },
+  {
+   "id": "C36",
+   "utter": "底栏高一点",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "C37",
+   "utter": "标签栏稍微高一些",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "C38",
+   "utter": "底栏明显变高",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "C39",
+   "utter": "标签栏矮一点",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C40",
+   "utter": "底栏大幅变矮",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "C41",
+   "utter": "搜索图标左移一点",
+   "target": "search",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C42",
+   "utter": "放大镜稍微往左",
+   "target": "search",
+   "prop": "x",
+   "bucket": "一些",
+   "sign": -1
+  },
+  {
+   "id": "C43",
+   "utter": "搜索图标明显左移",
+   "target": "search",
+   "prop": "x",
+   "bucket": "明显",
+   "sign": -1
+  },
+  {
+   "id": "C44",
+   "utter": "搜索图标右移一点",
+   "target": "search",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "C45",
+   "utter": "放大镜大幅右移",
+   "target": "search",
+   "prop": "x",
+   "bucket": "大幅",
+   "sign": 1
+  },
+  {
+   "id": "C46",
+   "utter": "主打卡圆角小一点",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "C47",
+   "utter": "卡片圆角稍微小一些",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "一些",
+   "sign": -1
+  },
+  {
+   "id": "C48",
+   "utter": "主打卡圆角明显调小",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "明显",
+   "sign": -1
+  },
+  {
+   "id": "C49",
+   "utter": "卡片圆角大一点",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "C50",
+   "utter": "主打卡圆角大幅加大",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "大幅",
+   "sign": 1
+  },
+  {
+   "id": "T001",
+   "page": "01-archive",
+   "utter": "把标题的字号调大一丢丢",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T002",
+   "page": "01-archive",
+   "utter": "标题字号放大一些",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T003",
+   "page": "01-archive",
+   "utter": "标题字号明显大一大截",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T004",
+   "page": "01-archive",
+   "utter": "标题字号微调小一点点",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T005",
+   "page": "01-archive",
+   "utter": "标题字号狠一点缩小",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T006",
+   "page": "01-archive",
+   "utter": "日期往下移一丢丢",
+   "target": "date",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T007",
+   "page": "01-archive",
+   "utter": "日期稍微往下一些",
+   "target": "date",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T008",
+   "page": "01-archive",
+   "utter": "日期往下走一大截",
+   "target": "date",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T009",
+   "page": "01-archive",
+   "utter": "日期往上提一点点",
+   "target": "date",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T010",
+   "page": "01-archive",
+   "utter": "日期往上提狠一点",
+   "target": "date",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T011",
+   "page": "01-archive",
+   "utter": "把编号的字号调大一丢丢",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T012",
+   "page": "01-archive",
+   "utter": "编号字号放大一些",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T013",
+   "page": "01-archive",
+   "utter": "编号字号明显大一大截",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T014",
+   "page": "01-archive",
+   "utter": "编号字号微调小一点点",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T015",
+   "page": "01-archive",
+   "utter": "编号字号狠一点缩小",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T016",
+   "page": "01-archive",
+   "utter": "主打卡整体大一丢丢",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T017",
+   "page": "01-archive",
+   "utter": "主打卡整体放大一些",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T018",
+   "page": "01-archive",
+   "utter": "主打卡整体大一大截",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T019",
+   "page": "01-archive",
+   "utter": "主打卡整体小一点点",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T020",
+   "page": "01-archive",
+   "utter": "主打卡整体缩小狠一点",
+   "target": "hero",
+   "prop": "size",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T021",
+   "page": "01-archive",
+   "utter": "筛选宽一丢丢",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T022",
+   "page": "01-archive",
+   "utter": "筛选稍微加宽一些",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T023",
+   "page": "01-archive",
+   "utter": "筛选宽一大截",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T024",
+   "page": "01-archive",
+   "utter": "筛选收窄一点点",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T025",
+   "page": "01-archive",
+   "utter": "筛选收窄狠一点",
+   "target": "chip-all",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T026",
+   "page": "01-archive",
+   "utter": "第一行往下移一丢丢",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T027",
+   "page": "01-archive",
+   "utter": "第一行稍微往下一些",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T028",
+   "page": "01-archive",
+   "utter": "第一行往下走一大截",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T029",
+   "page": "01-archive",
+   "utter": "第一行往上提一点点",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T030",
+   "page": "01-archive",
+   "utter": "第一行往上提狠一点",
+   "target": "r0",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T031",
+   "page": "01-archive",
+   "utter": "底栏高一丢丢",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T032",
+   "page": "01-archive",
+   "utter": "底栏稍微加高一些",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T033",
+   "page": "01-archive",
+   "utter": "底栏高一大截",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T034",
+   "page": "01-archive",
+   "utter": "底栏矮一点点",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T035",
+   "page": "01-archive",
+   "utter": "底栏矮狠一点",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T036",
+   "page": "01-archive",
+   "utter": "主打卡圆角大一丢丢",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T037",
+   "page": "01-archive",
+   "utter": "主打卡圆角稍微大一些",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T038",
+   "page": "01-archive",
+   "utter": "主打卡圆角大一大截",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T039",
+   "page": "01-archive",
+   "utter": "主打卡圆角小一点点",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T040",
+   "page": "01-archive",
+   "utter": "主打卡圆角缩小狠一点",
+   "target": "hero",
+   "prop": "borderRadius",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T041",
+   "page": "02-browse",
+   "utter": "把标题的字号调大一丢丢",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T042",
+   "page": "02-browse",
+   "utter": "标题字号放大一些",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T043",
+   "page": "02-browse",
+   "utter": "标题字号明显大一大截",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T044",
+   "page": "02-browse",
+   "utter": "标题字号微调小一点点",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T045",
+   "page": "02-browse",
+   "utter": "标题字号狠一点缩小",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T046",
+   "page": "02-browse",
+   "utter": "搜索框宽一丢丢",
+   "target": "search",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T047",
+   "page": "02-browse",
+   "utter": "搜索框稍微加宽一些",
+   "target": "search",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T048",
+   "page": "02-browse",
+   "utter": "搜索框宽一大截",
+   "target": "search",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T049",
+   "page": "02-browse",
+   "utter": "搜索框收窄一点点",
+   "target": "search",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T050",
+   "page": "02-browse",
+   "utter": "搜索框收窄狠一点",
+   "target": "search",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T051",
+   "page": "02-browse",
+   "utter": "把大数字的字号调大一丢丢",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T052",
+   "page": "02-browse",
+   "utter": "大数字字号放大一些",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T053",
+   "page": "02-browse",
+   "utter": "大数字字号明显大一大截",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T054",
+   "page": "02-browse",
+   "utter": "大数字字号微调小一点点",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T055",
+   "page": "02-browse",
+   "utter": "大数字字号狠一点缩小",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T056",
+   "page": "02-browse",
+   "utter": "第一张缩略图整体大一丢丢",
+   "target": "g0",
+   "prop": "size",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T057",
+   "page": "02-browse",
+   "utter": "第一张缩略图整体放大一些",
+   "target": "g0",
+   "prop": "size",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T058",
+   "page": "02-browse",
+   "utter": "第一张缩略图整体大一大截",
+   "target": "g0",
+   "prop": "size",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T059",
+   "page": "02-browse",
+   "utter": "第一张缩略图整体小一点点",
+   "target": "g0",
+   "prop": "size",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T060",
+   "page": "02-browse",
+   "utter": "第一张缩略图整体缩小狠一点",
+   "target": "g0",
+   "prop": "size",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T061",
+   "page": "02-browse",
+   "utter": "黎明宽一丢丢",
+   "target": "t0",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T062",
+   "page": "02-browse",
+   "utter": "黎明稍微加宽一些",
+   "target": "t0",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T063",
+   "page": "02-browse",
+   "utter": "黎明宽一大截",
+   "target": "t0",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T064",
+   "page": "02-browse",
+   "utter": "黎明收窄一点点",
+   "target": "t0",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T065",
+   "page": "02-browse",
+   "utter": "黎明收窄狠一点",
+   "target": "t0",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T066",
+   "page": "02-browse",
+   "utter": "底栏高一丢丢",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T067",
+   "page": "02-browse",
+   "utter": "底栏稍微加高一些",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T068",
+   "page": "02-browse",
+   "utter": "底栏高一大截",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T069",
+   "page": "02-browse",
+   "utter": "底栏矮一点点",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T070",
+   "page": "02-browse",
+   "utter": "底栏矮狠一点",
+   "target": "tabbar",
+   "prop": "h",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T071",
+   "page": "02-browse",
+   "utter": "清除按钮往右挪一丢丢",
+   "target": "clear",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T072",
+   "page": "02-browse",
+   "utter": "清除按钮稍微往右一些",
+   "target": "clear",
+   "prop": "x",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T073",
+   "page": "02-browse",
+   "utter": "清除按钮往右挪一大截",
+   "target": "clear",
+   "prop": "x",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T074",
+   "page": "02-browse",
+   "utter": "清除按钮往左挪一点点",
+   "target": "clear",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T075",
+   "page": "02-browse",
+   "utter": "清除按钮往左挪狠一点",
+   "target": "clear",
+   "prop": "x",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T076",
+   "page": "02-browse",
+   "utter": "把份数的字号调大一丢丢",
+   "target": "count",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T077",
+   "page": "02-browse",
+   "utter": "份数字号放大一些",
+   "target": "count",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T078",
+   "page": "02-browse",
+   "utter": "份数字号明显大一大截",
+   "target": "count",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T079",
+   "page": "02-browse",
+   "utter": "份数字号微调小一点点",
+   "target": "count",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T080",
+   "page": "02-browse",
+   "utter": "份数字号狠一点缩小",
+   "target": "count",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T081",
+   "page": "03-detail",
+   "utter": "把标题的字号调大一丢丢",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T082",
+   "page": "03-detail",
+   "utter": "标题字号放大一些",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T083",
+   "page": "03-detail",
+   "utter": "标题字号明显大一大截",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T084",
+   "page": "03-detail",
+   "utter": "标题字号微调小一点点",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T085",
+   "page": "03-detail",
+   "utter": "标题字号狠一点缩小",
+   "target": "title",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T086",
+   "page": "03-detail",
+   "utter": "把大数字的字号调大一丢丢",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T087",
+   "page": "03-detail",
+   "utter": "大数字字号放大一些",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T088",
+   "page": "03-detail",
+   "utter": "大数字字号明显大一大截",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T089",
+   "page": "03-detail",
+   "utter": "大数字字号微调小一点点",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T090",
+   "page": "03-detail",
+   "utter": "大数字字号狠一点缩小",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T091",
+   "page": "03-detail",
+   "utter": "光谱图宽一丢丢",
+   "target": "spectrum",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T092",
+   "page": "03-detail",
+   "utter": "光谱图稍微加宽一些",
+   "target": "spectrum",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T093",
+   "page": "03-detail",
+   "utter": "光谱图宽一大截",
+   "target": "spectrum",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T094",
+   "page": "03-detail",
+   "utter": "光谱图收窄一点点",
+   "target": "spectrum",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T095",
+   "page": "03-detail",
+   "utter": "光谱图收窄狠一点",
+   "target": "spectrum",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T096",
+   "page": "03-detail",
+   "utter": "标签条宽一丢丢",
+   "target": "plate",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T097",
+   "page": "03-detail",
+   "utter": "标签条稍微加宽一些",
+   "target": "plate",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T098",
+   "page": "03-detail",
+   "utter": "标签条宽一大截",
+   "target": "plate",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T099",
+   "page": "03-detail",
+   "utter": "标签条收窄一点点",
+   "target": "plate",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T100",
+   "page": "03-detail",
+   "utter": "标签条收窄狠一点",
+   "target": "plate",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T101",
+   "page": "03-detail",
+   "utter": "收藏按钮宽一丢丢",
+   "target": "save",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T102",
+   "page": "03-detail",
+   "utter": "收藏按钮稍微加宽一些",
+   "target": "save",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T103",
+   "page": "03-detail",
+   "utter": "收藏按钮宽一大截",
+   "target": "save",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T104",
+   "page": "03-detail",
+   "utter": "收藏按钮收窄一点点",
+   "target": "save",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T105",
+   "page": "03-detail",
+   "utter": "收藏按钮收窄狠一点",
+   "target": "save",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T106",
+   "page": "03-detail",
+   "utter": "翻页往右挪一丢丢",
+   "target": "next",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T107",
+   "page": "03-detail",
+   "utter": "翻页稍微往右一些",
+   "target": "next",
+   "prop": "x",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T108",
+   "page": "03-detail",
+   "utter": "翻页往右挪一大截",
+   "target": "next",
+   "prop": "x",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T109",
+   "page": "03-detail",
+   "utter": "翻页往左挪一点点",
+   "target": "next",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T110",
+   "page": "03-detail",
+   "utter": "翻页往左挪狠一点",
+   "target": "next",
+   "prop": "x",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T111",
+   "page": "03-detail",
+   "utter": "色温行往下移一丢丢",
+   "target": "m1",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T112",
+   "page": "03-detail",
+   "utter": "色温行稍微往下一些",
+   "target": "m1",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T113",
+   "page": "03-detail",
+   "utter": "色温行往下走一大截",
+   "target": "m1",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T114",
+   "page": "03-detail",
+   "utter": "色温行往上提一点点",
+   "target": "m1",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T115",
+   "page": "03-detail",
+   "utter": "色温行往上提狠一点",
+   "target": "m1",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T116",
+   "page": "03-detail",
+   "utter": "笔记往下移一丢丢",
+   "target": "note",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T117",
+   "page": "03-detail",
+   "utter": "笔记稍微往下一些",
+   "target": "note",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T118",
+   "page": "03-detail",
+   "utter": "笔记往下走一大截",
+   "target": "note",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T119",
+   "page": "03-detail",
+   "utter": "笔记往上提一点点",
+   "target": "note",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T120",
+   "page": "03-detail",
+   "utter": "笔记往上提狠一点",
+   "target": "note",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T121",
+   "page": "04-capture",
+   "utter": "参数面板高一丢丢",
+   "target": "sheet",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T122",
+   "page": "04-capture",
+   "utter": "参数面板稍微加高一些",
+   "target": "sheet",
+   "prop": "h",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T123",
+   "page": "04-capture",
+   "utter": "参数面板高一大截",
+   "target": "sheet",
+   "prop": "h",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T124",
+   "page": "04-capture",
+   "utter": "参数面板矮一点点",
+   "target": "sheet",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T125",
+   "page": "04-capture",
+   "utter": "参数面板矮狠一点",
+   "target": "sheet",
+   "prop": "h",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T126",
+   "page": "04-capture",
+   "utter": "把大数字的字号调大一丢丢",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T127",
+   "page": "04-capture",
+   "utter": "大数字字号放大一些",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T128",
+   "page": "04-capture",
+   "utter": "大数字字号明显大一大截",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T129",
+   "page": "04-capture",
+   "utter": "大数字字号微调小一点点",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T130",
+   "page": "04-capture",
+   "utter": "大数字字号狠一点缩小",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T131",
+   "page": "04-capture",
+   "utter": "曝光行往下移一丢丢",
+   "target": "s1",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T132",
+   "page": "04-capture",
+   "utter": "曝光行稍微往下一些",
+   "target": "s1",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T133",
+   "page": "04-capture",
+   "utter": "曝光行往下走一大截",
+   "target": "s1",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T134",
+   "page": "04-capture",
+   "utter": "曝光行往上提一点点",
+   "target": "s1",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T135",
+   "page": "04-capture",
+   "utter": "曝光行往上提狠一点",
+   "target": "s1",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T136",
+   "page": "04-capture",
+   "utter": "曝光条宽一丢丢",
+   "target": "s1bar",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T137",
+   "page": "04-capture",
+   "utter": "曝光条稍微加宽一些",
+   "target": "s1bar",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T138",
+   "page": "04-capture",
+   "utter": "曝光条宽一大截",
+   "target": "s1bar",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T139",
+   "page": "04-capture",
+   "utter": "曝光条收窄一点点",
+   "target": "s1bar",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T140",
+   "page": "04-capture",
+   "utter": "曝光条收窄狠一点",
+   "target": "s1bar",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T141",
+   "page": "04-capture",
+   "utter": "半调宽一丢丢",
+   "target": "m0",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T142",
+   "page": "04-capture",
+   "utter": "半调稍微加宽一些",
+   "target": "m0",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T143",
+   "page": "04-capture",
+   "utter": "半调宽一大截",
+   "target": "m0",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T144",
+   "page": "04-capture",
+   "utter": "半调收窄一点点",
+   "target": "m0",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T145",
+   "page": "04-capture",
+   "utter": "半调收窄狠一点",
+   "target": "m0",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T146",
+   "page": "04-capture",
+   "utter": "开始采集高一丢丢",
+   "target": "start",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T147",
+   "page": "04-capture",
+   "utter": "开始采集稍微加高一些",
+   "target": "start",
+   "prop": "h",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T148",
+   "page": "04-capture",
+   "utter": "开始采集高一大截",
+   "target": "start",
+   "prop": "h",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T149",
+   "page": "04-capture",
+   "utter": "开始采集矮一点点",
+   "target": "start",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T150",
+   "page": "04-capture",
+   "utter": "开始采集矮狠一点",
+   "target": "start",
+   "prop": "h",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T151",
+   "page": "04-capture",
+   "utter": "把手往下移一丢丢",
+   "target": "handle",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T152",
+   "page": "04-capture",
+   "utter": "把手稍微往下一些",
+   "target": "handle",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T153",
+   "page": "04-capture",
+   "utter": "把手往下走一大截",
+   "target": "handle",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T154",
+   "page": "04-capture",
+   "utter": "把手往上提一点点",
+   "target": "handle",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T155",
+   "page": "04-capture",
+   "utter": "把手往上提狠一点",
+   "target": "handle",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T156",
+   "page": "04-capture",
+   "utter": "取消按钮往下移一丢丢",
+   "target": "cancel",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T157",
+   "page": "04-capture",
+   "utter": "取消按钮稍微往下一些",
+   "target": "cancel",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T158",
+   "page": "04-capture",
+   "utter": "取消按钮往下走一大截",
+   "target": "cancel",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T159",
+   "page": "04-capture",
+   "utter": "取消按钮往上提一点点",
+   "target": "cancel",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T160",
+   "page": "04-capture",
+   "utter": "取消按钮往上提狠一点",
+   "target": "cancel",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T161",
+   "page": "05-settings",
+   "utter": "把大数字的字号调大一丢丢",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T162",
+   "page": "05-settings",
+   "utter": "大数字字号放大一些",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T163",
+   "page": "05-settings",
+   "utter": "大数字字号明显大一大截",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T164",
+   "page": "05-settings",
+   "utter": "大数字字号微调小一点点",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T165",
+   "page": "05-settings",
+   "utter": "大数字字号狠一点缩小",
+   "target": "num",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T166",
+   "page": "05-settings",
+   "utter": "第二行往下移一丢丢",
+   "target": "r1",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T167",
+   "page": "05-settings",
+   "utter": "第二行稍微往下一些",
+   "target": "r1",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T168",
+   "page": "05-settings",
+   "utter": "第二行往下走一大截",
+   "target": "r1",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T169",
+   "page": "05-settings",
+   "utter": "第二行往上提一点点",
+   "target": "r1",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T170",
+   "page": "05-settings",
+   "utter": "第二行往上提狠一点",
+   "target": "r1",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T171",
+   "page": "05-settings",
+   "utter": "主题卡高一丢丢",
+   "target": "theme",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T172",
+   "page": "05-settings",
+   "utter": "主题卡稍微加高一些",
+   "target": "theme",
+   "prop": "h",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T173",
+   "page": "05-settings",
+   "utter": "主题卡高一大截",
+   "target": "theme",
+   "prop": "h",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T174",
+   "page": "05-settings",
+   "utter": "主题卡矮一点点",
+   "target": "theme",
+   "prop": "h",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T175",
+   "page": "05-settings",
+   "utter": "主题卡矮狠一点",
+   "target": "theme",
+   "prop": "h",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T176",
+   "page": "05-settings",
+   "utter": "色板宽一丢丢",
+   "target": "theme-swatch",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T177",
+   "page": "05-settings",
+   "utter": "色板稍微加宽一些",
+   "target": "theme-swatch",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T178",
+   "page": "05-settings",
+   "utter": "色板宽一大截",
+   "target": "theme-swatch",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T179",
+   "page": "05-settings",
+   "utter": "色板收窄一点点",
+   "target": "theme-swatch",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T180",
+   "page": "05-settings",
+   "utter": "色板收窄狠一点",
+   "target": "theme-swatch",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T181",
+   "page": "05-settings",
+   "utter": "重置按钮宽一丢丢",
+   "target": "reset",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T182",
+   "page": "05-settings",
+   "utter": "重置按钮稍微加宽一些",
+   "target": "reset",
+   "prop": "w",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T183",
+   "page": "05-settings",
+   "utter": "重置按钮宽一大截",
+   "target": "reset",
+   "prop": "w",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T184",
+   "page": "05-settings",
+   "utter": "重置按钮收窄一点点",
+   "target": "reset",
+   "prop": "w",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T185",
+   "page": "05-settings",
+   "utter": "重置按钮收窄狠一点",
+   "target": "reset",
+   "prop": "w",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T186",
+   "page": "05-settings",
+   "utter": "印章往右挪一丢丢",
+   "target": "stamp",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T187",
+   "page": "05-settings",
+   "utter": "印章稍微往右一些",
+   "target": "stamp",
+   "prop": "x",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T188",
+   "page": "05-settings",
+   "utter": "印章往右挪一大截",
+   "target": "stamp",
+   "prop": "x",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T189",
+   "page": "05-settings",
+   "utter": "印章往左挪一点点",
+   "target": "stamp",
+   "prop": "x",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T190",
+   "page": "05-settings",
+   "utter": "印章往左挪狠一点",
+   "target": "stamp",
+   "prop": "x",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T191",
+   "page": "05-settings",
+   "utter": "版本号往下移一丢丢",
+   "target": "ver",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T192",
+   "page": "05-settings",
+   "utter": "版本号稍微往下一些",
+   "target": "ver",
+   "prop": "y",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T193",
+   "page": "05-settings",
+   "utter": "版本号往下走一大截",
+   "target": "ver",
+   "prop": "y",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T194",
+   "page": "05-settings",
+   "utter": "版本号往上提一点点",
+   "target": "ver",
+   "prop": "y",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T195",
+   "page": "05-settings",
+   "utter": "版本号往上提狠一点",
+   "target": "ver",
+   "prop": "y",
+   "bucket": "大幅",
+   "sign": -1
+  },
+  {
+   "id": "T196",
+   "page": "05-settings",
+   "utter": "把页脚的字号调大一丢丢",
+   "target": "foot",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": 1
+  },
+  {
+   "id": "T197",
+   "page": "05-settings",
+   "utter": "页脚字号放大一些",
+   "target": "foot",
+   "prop": "fontSize",
+   "bucket": "一些",
+   "sign": 1
+  },
+  {
+   "id": "T198",
+   "page": "05-settings",
+   "utter": "页脚字号明显大一大截",
+   "target": "foot",
+   "prop": "fontSize",
+   "bucket": "明显",
+   "sign": 1
+  },
+  {
+   "id": "T199",
+   "page": "05-settings",
+   "utter": "页脚字号微调小一点点",
+   "target": "foot",
+   "prop": "fontSize",
+   "bucket": "一点",
+   "sign": -1
+  },
+  {
+   "id": "T200",
+   "page": "05-settings",
+   "utter": "页脚字号狠一点缩小",
+   "target": "foot",
+   "prop": "fontSize",
+   "bucket": "大幅",
+   "sign": -1
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+﻿import { createRequire } from 'node:module';
+const require = createRequire('D:/app-workbench/node_modules/.pnpm/playwright@1.65.1/node_modules/playwright/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch({ executablePath: 'C:/Users/Administrator/AppData/Local/ms-playwright/chromium-1217/chrome-win64/chrome.exe' });
+const p = await b.newPage({ viewport: { width: 180, height: 180 }, deviceScaleFactor: 1 });
+await p.goto('about:blank');
+await p.setContent('<style>html,body{margin:0;background:transparent}img{display:block;width:180px;height:180px}</style><img src="file:///D:/appdesign/plugins/dsh-refract-studio/icon.svg">');
+await p.waitForTimeout(300);
+await p.screenshot({ path: 'D:/appdesign/plugins/dsh-refract-studio/screenshots/icon-180.png', omitBackground: true });
+await b.close();

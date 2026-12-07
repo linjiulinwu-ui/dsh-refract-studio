@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Refract Studio editor with layered panels, a phone canvas, and a command bar">
+  <rect width="640" height="300" rx="14" fill="#0B0D12"/>
+  <rect x="1" y="1" width="638" height="298" rx="14" fill="none" stroke="#232937"/>
+
+  <!-- window chrome -->
+  <rect x="24" y="22" width="592" height="34" rx="8" fill="#11151E"/>
+  <circle cx="42" cy="39" r="4" fill="#FF7A3D"/>
+  <rect x="56" y="35" width="74" height="8" rx="4" fill="#2A3140"/>
+  <rect x="486" y="33" width="46" height="12" rx="6" fill="#1B212C"/>
+  <rect x="540" y="33" width="46" height="12" rx="6" fill="#FF7A3D" opacity="0.85"/>
+
+  <!-- command bar -->
+  <rect x="24" y="64" width="592" height="30" rx="7" fill="#0F131B" stroke="#2A3140"/>
+  <rect x="34" y="73" width="118" height="12" rx="6" fill="#3A4354"/>
+  <rect x="160" y="73" width="260" height="12" rx="6" fill="#202633"/>
+  <rect x="548" y="70" width="58" height="18" rx="9" fill="#FF7A3D"/>
+  <path d="M558 79h38M570 72l-8 7 8 7" stroke="#0B0D12" stroke-width="2" fill="none"/>
+
+  <!-- left layers panel -->
+  <rect x="24" y="106" width="150" height="164" rx="9" fill="#11151E"/>
+  <rect x="36" y="118" width="66" height="8" rx="4" fill="#3A4354"/>
+  <rect x="36" y="136" width="126" height="18" rx="5" fill="#FF7A3D" opacity="0.16"/>
+  <rect x="42" y="142" width="70" height="6" rx="3" fill="#FFB56A"/>
+  <rect x="36" y="160" width="126" height="14" rx="4" fill="#1B212C"/>
+  <rect x="36" y="180" width="126" height="14" rx="4" fill="#1B212C"/>
+  <rect x="36" y="200" width="126" height="14" rx="4" fill="#1B212C"/>
+  <rect x="36" y="220" width="126" height="14" rx="4" fill="#1B212C"/>
+  <rect x="36" y="240" width="80" height="6" rx="3" fill="#2A3140"/>
+
+  <!-- phone canvas -->
+  <rect x="197" y="106" width="246" height="164" rx="10" fill="#0E1118" stroke="#1E2532"/>
+  <rect x="211" y="118" width="218" height="140" rx="9" fill="#151922"/>
+  <rect x="224" y="128" width="86" height="7" rx="3.5" fill="#3A4354"/>
+  <rect x="224" y="144" width="192" height="60" rx="8" fill="#1B212C"/>
+  <rect x="236" y="154" width="122" height="36" rx="7" fill="#FF7A3D" opacity="0.85"/>
+  <path d="M236 166h122M236 176h84" stroke="#FFE29A" stroke-width="2" opacity="0.55" fill="none"/>
+  <rect x="236" y="190" width="60" height="7" rx="3.5" fill="#8B93A3"/>
+  <rect x="224" y="212" width="192" height="1" fill="#2A3140"/>
+  <rect x="224" y="222" width="112" height="8" rx="4" fill="#59606E"/>
+  <rect x="344" y="220" width="72" height="12" rx="6" fill="#FF7A3D" opacity="0.28"/>
+  <rect x="224" y="238" width="192" height="1" fill="#2A3140"/>
+  <rect x="224" y="246" width="94" height="8" rx="4" fill="#59606E"/>
+
+  <!-- right properties panel -->
+  <rect x="457" y="106" width="159" height="164" rx="9" fill="#11151E"/>
+  <rect x="469" y="118" width="56" height="8" rx="4" fill="#3A4354"/>
+  <rect x="469" y="134" width="62" height="7" rx="3.5" fill="#59606E"/>
+  <rect x="469" y="146" width="134" height="16" rx="4" fill="#1B212C"/>
+  <rect x="475" y="150" width="42" height="7" rx="3.5" fill="#8B93A3"/>
+  <rect x="469" y="170" width="62" height="7" rx="3.5" fill="#59606E"/>
+  <rect x="469" y="182" width="134" height="16" rx="4" fill="#1B212C"/>
+  <rect x="469" y="206" width="62" height="7" rx="3.5" fill="#59606E"/>
+  <rect x="469" y="218" width="56" height="16" rx="4" fill="#1B212C"/>
+  <rect x="531" y="218" width="72" height="16" rx="4" fill="#1B212C"/>
+  <circle cx="481" cy="242" r="6" fill="#FF7A3D"/>
+  <circle cx="499" cy="242" r="6" fill="#8FB7FF"/>
+  <circle cx="517" cy="242" r="6" fill="#7AD6A2"/>
+  <rect x="536" y="238" width="66" height="8" rx="4" fill="#2A3140"/>
+
+  <!-- status bar -->
+  <rect x="24" y="280" width="592" height="1" fill="#232937"/>
+  <rect x="24" y="286" width="92" height="5" rx="2.5" fill="#2A3140"/>
+  <rect x="502" y="286" width="114" height="5" rx="2.5" fill="#2A3140"/>
+</svg>

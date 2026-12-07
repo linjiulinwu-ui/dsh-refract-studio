@@ -1,0 +1,43 @@
+{
+  "name": "dsh-refract-studio",
+  "version": "1.0.0",
+  "description": "Deterministic natural-language UI editing for DeepSeek Harness: five phone-screen templates, an offline editor/prototype exporter, and three model tools. No model call, no network, no visual change to DSH itself.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "src/",
+    "assets/",
+    "docs/",
+    "locale/",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "ui-design",
+    "editor",
+    "deterministic",
+    "prototype",
+    "phone-ui"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/linjiulinwu-ui/dsh-refract-studio"
+  },
+  "homepage": "https://github.com/linjiulinwu-ui/dsh-refract-studio#readme"
+}
