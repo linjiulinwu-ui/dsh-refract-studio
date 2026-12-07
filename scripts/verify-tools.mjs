@@ -9,12 +9,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { makeToolDefinitions } from '../src/tools.js';
 import { sanitizeDesign } from '../src/sanitize.js';
 import { inlineJson } from '../src/build.js';
 
-const require = createRequire('D:/app-workbench/node_modules/.pnpm/playwright@1.65.1/node_modules/playwright/package.json');
-const { chromium } = require('playwright');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const requireFromRoot = createRequire(process.env.DSH_PLAYWRIGHT_REQUIRE || path.join(root, 'package.json'));
+const { chromium } = requireFromRoot('playwright');
+const launch = () => chromium.launch(process.env.DSH_CHROMIUM_PATH ? { executablePath: process.env.DSH_CHROMIUM_PATH } : {});
 
 const ctx = { get: () => undefined };
 const [templates, apply, exportTool] = makeToolDefinitions(ctx);
@@ -58,7 +61,7 @@ const exported = await exportTool.execute({ output_dir: outDir, design_json: JSO
 for (const key of ['editor', 'prototype', 'design']) assert.ok(fs.existsSync(exported[key]), key);
 assert.equal(fs.readFileSync(exported.editor, 'utf8').includes('__SANITIZE__'), false);
 
-const browser = await chromium.launch({ executablePath: 'C:/Users/Administrator/AppData/Local/ms-playwright/chromium-1217/chrome-win64/chrome.exe' });
+const browser = await launch();
 const page = await browser.newPage();
 const errors = [];
 const requests = [];

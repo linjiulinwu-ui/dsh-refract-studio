@@ -77,12 +77,13 @@ refract-studio/design.json
 ## 开发与验证
 
 ```sh
-node scripts/verify-tools.mjs     # 3 个工具 + 导出 + 恶意设计 XSS 检查（需 Playwright）
-node scripts/security-scan.mjs    # 静态漏洞/冗余扫描
-node scripts/verify-cases.mjs     # 250 条指令回归
+npm install
+npx playwright install chromium
+npm test          # 250 条指令 + 静态安全扫描
+npm run test:e2e  # 3 个工具 + 导出 + 恶意设计 XSS 检查
 ```
 
-`scripts/` 只用于仓库内验证，不在 npm 发布文件里。
+`scripts/`、`test/` 与 `screenshots/` 只用于仓库内验证，不在 npm 发布文件里。
 
 ## License
 
