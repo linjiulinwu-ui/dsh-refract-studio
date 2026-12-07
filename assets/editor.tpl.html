@@ -64,8 +64,33 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
 .saved{color:var(--mm-cocoa-light)}
 #toast{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);background:var(--mm-surface);border:1px solid var(--mm-line);color:var(--mm-ink);font-size:12px;padding:10px 18px;border-radius:var(--mm-radius-pill);box-shadow:0 12px 36px rgba(64,50,36,.16);opacity:0;transition:opacity .2s;pointer-events:none}
 #toast.on{opacity:1}
+#mLeft,#mRight,#scrim,.xbtn{display:none}
+.xbtn{position:absolute;top:10px;right:10px;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid var(--mm-line);border-radius:var(--mm-radius-pill);background:var(--mm-surface);color:var(--mm-ink);font-size:16px;line-height:1;cursor:pointer;z-index:2}
 @media (max-width:1150px){#top .brand{display:none}}
 @media (max-width:1080px){#cmdTip{display:none}}
+@media (max-width:1080px){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 44px 1fr 28px;grid-template-areas:"top" "cmd" "canvas" "status"}
+  #top{flex-wrap:wrap;gap:6px;padding:8px 12px;align-content:center}
+  #tabs{flex:1 0 100%;order:1;padding-bottom:2px}
+  #top .btn{order:2}
+  #addRect,#addText,#dup,#del,#impBtn,#imp{display:none}
+  #mLeft,#mRight{display:inline-flex;align-items:center;justify-content:center}
+  #cmdbar{padding:0 12px;gap:8px}
+  #cmd{min-width:0;padding:0 12px}
+  #left,#right{display:none;position:fixed;top:0;bottom:0;z-index:101;width:min(320px,88vw);padding:18px 14px 24px;overflow:auto;background:#faf7f1;box-shadow:0 24px 70px rgba(64,50,36,.22)}
+  #left.on{display:block;left:0;border-right:1px solid var(--mm-line)}
+  #right.on{display:block;right:0;border-left:1px solid var(--mm-line)}
+  #scrim{position:fixed;inset:0;z-index:100;background:rgba(32,29,37,.24);backdrop-filter:blur(2px)}
+  #scrim.on{display:block}
+  .xbtn{display:flex}
+  #left h3:first-child,#right h3:first-child{margin-top:2px}
+  #status{gap:10px;padding:0 12px;overflow:hidden;white-space:nowrap}
+  #status span:nth-child(5){display:none}
+  #toast{bottom:40px;max-width:calc(100vw - 32px);text-align:center}
+}
+@media (min-width:700px) and (max-width:1080px){
+  #addRect,#addText,#dup,#del,#impBtn,#imp{display:inline-flex;align-items:center;justify-content:center}
+}
 </style>
 <style id="doc-css">__CSS__</style>
 <style>html,body{background:var(--mm-paper)}</style>
@@ -75,6 +100,8 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
   <div id="top">
     <span class="brand">REFRACT · EDITOR</span>
     <div id="tabs"></div>
+    <button class="btn" id="mLeft">图层</button>
+    <button class="btn" id="mRight">属性</button>
     <button class="btn" id="undo" title="Ctrl+Z">↶</button>
     <button class="btn" id="redo" title="Ctrl+Shift+Z">↷</button>
     <button class="btn" id="addRect">+ 矩形</button>
@@ -93,6 +120,7 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
     <span id="cmdTip">目标=当前页 · 自动选中 · 可撤销</span>
   </div>
   <div id="left">
+    <button class="xbtn" id="leftClose" aria-label="关闭图层面板">×</button>
     <h3>页面</h3>
     <div id="pages"></div>
     <h3>图层</h3>
@@ -107,6 +135,7 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
     </div>
   </div>
   <div id="right">
+    <button class="xbtn" id="rightClose" aria-label="关闭属性面板">×</button>
     <h3>属性</h3>
     <div class="split">
       <div class="row"><label>x</label><input id="px" type="number"></div>
@@ -129,6 +158,7 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
   </div>
   <div id="status"><span>页 <b id="sPage">-</b></span><span>层 <b id="sLayers">-</b></span><span>缩放 <b id="sZoom">100%</b></span><span id="sSaved" class="saved">已自动保存</span><span>模型 <b>refract/design@1</b></span></div>
 </div>
+<div id="scrim"></div>
 <div id="toast"></div>
 <script>
 __SANITIZE__
@@ -148,6 +178,17 @@ const $ = (id) => document.getElementById(id);
 const page = () => state.pages.find(p => p.id === pageId);
 const layer = () => { const p = page(); return p ? p.layers.find(l => l.id === selId) : null; };
 const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1400); };
+function closeDrawers() { $('left').classList.remove('on'); $('right').classList.remove('on'); $('scrim').classList.remove('on'); }
+function openDrawer(which) {
+  closeDrawers();
+  $(which).classList.add('on');
+  $('scrim').classList.add('on');
+}
+$('mLeft').onclick = () => openDrawer('left');
+$('mRight').onclick = () => openDrawer('right');
+$('leftClose').onclick = closeDrawers;
+$('rightClose').onclick = closeDrawers;
+$('scrim').onclick = closeDrawers;
 
 function snapshot() { undoStack.push(JSON.stringify(state)); if (undoStack.length > 40) undoStack.shift(); redoStack.length = 0; }
 function undo() { if (!undoStack.length) return toast('没有可撤销'); redoStack.push(JSON.stringify(state)); state = JSON.parse(undoStack.pop()); pageId = page() ? pageId : state.pages[0].id; selId = null; renderAll(); toast('已撤销'); }
@@ -389,10 +430,22 @@ window.addEventListener('keydown', (e) => {
 });
 
 // ---- boot ----
+function fitCompact() {
+  if (innerWidth > 1080) return;
+  const box = $('canvas').getBoundingClientRect();
+  const fitW = (box.width - 36) / 390;
+  const fitH = (box.height - 36) / 760;
+  zoom = Math.min(1.15, Math.max(.55, Math.min(fitW, fitH)));
+  panX = Math.round((box.width - 390 * zoom) / 2);
+  panY = Math.round((box.height - 760 * zoom) / 2);
+  applyView();
+}
+window.addEventListener('resize', fitCompact);
 const saved = localStorage.getItem('refract-doc');
 if (saved) { try { const d = JSON.parse(saved); if (d.pages && d.pages.length) state = d; } catch (e) {} }
 renderAll();
-panX = 40; panY = 30; zoom = 0.86; applyView();
+panX = 40; panY = 30; zoom = 0.86;
+if (innerWidth <= 1080) fitCompact(); else applyView();
 window.__editor = { get state() { return state; }, renderAll, page, select: (id) => { selId = id; renderFrame(); renderProps(); renderOutliner(); }, sanitizeDesign, safeColor, safeStyle, tune, TUNE_SPEC };
 </script>
 </body>

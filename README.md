@@ -1,12 +1,12 @@
 # Refract Studio
 
-把「一句话改界面」做成确定性的 DSH 插件：5 套手机屏模板、3 个模型工具、一个完全离线的编辑器。没有模型调用，没有网络请求，不改变 DSH 现有界面。
+把「一句话改界面」做成确定性的 DSH 插件：5 套手机屏模板、3 个模型工具、一个离线编辑器；编辑器可在 DSH 右栏直接打开。没有模型调用，页面自身没有网络请求，不改变 DSH 主题。
 
 ## 它做什么
 
 - **模板**：5 页 390×760 手机界面（档案流、检索、详情、采集抽屉、设置），共 107 个图层，全部带真实几何与样式。
 - **自然语言改稿**：`标题再大一点`、`底栏高一些`、`搜索框往左挪一丢丢`、`主打卡圆角明显加大`。目标层、属性、方向、幅度都由固定别名表和四档幅度表解析，同一句输入永远得到同一结果。
-- **导出编辑器**：生成单文件 `editor.html`（可见即可得、拖拽、属性面板、撤销、命令栏、导入导出）和 `prototype.html`（可点击转场原型），离线打开即用。
+- **导出编辑器**：生成单文件 `editor.html`（可见即可得、拖拽、属性面板、撤销、命令栏、导入导出）和 `prototype.html`（可点击转场原型），离线打开即用；也可以从 DSH 顶栏「折光」按钮开在右栏。
 
 ## 安装
 
@@ -20,10 +20,10 @@ dsh plugin add github:linjiulinwu-ui/dsh-refract-studio
 
 ```sh
 dsh plugin add file:/path/to/dsh-refract-studio
-dsh plugin add https://github.com/linjiulinwu-ui/dsh-refract-studio/releases/download/v1.1.0/dsh-refract-studio-1.1.0.tgz
+dsh plugin add https://github.com/linjiulinwu-ui/dsh-refract-studio/releases/download/v1.2.1/dsh-refract-studio-1.2.1.tgz
 ```
 
-安装后新开一个会话，模型会多出三个工具：
+安装后刷新页面或重开 DSH，让 Client 包重新载入；新开一个会话，模型会多出三个工具：
 
 | 工具 | 用途 |
 | --- | --- |
@@ -65,19 +65,23 @@ refract-studio/design.json
 
 ![浅色编辑器](screenshots/editor.png)
 
+右栏打开时是紧凑布局：手机画布居中，图层/属性收进抽屉，700px 以上仍保留新增、复制、删除与导入。
+
+![DSH 右栏编辑器](screenshots/rightbar.png)
+
 ## 边界与已知限制
 
 - 这是**受控词表**，不是通用 NLU：目标必须在模板图层/别名表里，属性只支持字号、宽高、x/y、圆角；幅度只有四档。超出词表会返回 `{ok:false, reason}`，不会瞎改。
 - 验收集由本仓库作者编写（50 条 + 200 条，另加 5 套模板共 250 条），100% 通过只证明这套词表在这些句式上稳定，**不证明**能理解任意自然语言。首轮失败记录在 `docs/GUIDE.md`。
 - 导出的是设计稿/原型，不是生产前端代码；不生成 React/Vue，也不接入真实数据。
-- 不改变 DSH 的界面、主题或布局；插件本身没有 client bundle。
+- 不改 DSH 主题、布局或主面板；只增加一个顶栏「折光」按钮和一个右栏标签。右栏窄于 1080px 时编辑器自动切紧凑布局，图层/属性收进抽屉。
 
 ## 安全
 
 - 导入/工具输入统一过 `sanitizeDesign`：白名单属性、颜色/渐变校验、拒绝 `url()`/`@import`/`expression()`/`var()`/`;{}` 等注入向量；`action` 只能指向存在的页面；文本按 `textContent` 渲染，选项用 DOM 构造。
 - 导出时内联 JSON 转义 `<`、U+2028/U+2029，`</script>` 无法逃出脚本块。
 - 工具只在工作区内写文件；绝对路径、盘符、UNC、`..` 一律拒绝；JSON ≤1MB、图层/页面数量有上限。
-- 无网络、无 `eval`、无 `child_process`、无动态 `import`。
+- 页面自身无出站请求、无 `eval`、无 `child_process`、无动态 `import`；Host 只增加两个本地只读页面路由，Client 只注册顶栏按钮和右栏标签。
 
 威胁模型与测试证据见 [docs/SECURITY.md](docs/SECURITY.md)。
 

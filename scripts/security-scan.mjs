@@ -59,9 +59,10 @@ const codePatterns = [
 ];
 for (const rel of codeFiles) {
   let text = read(rel);
-  // Bundled CSS embeds an SVG noise texture as a data: URI; its xmlns value is
-  // not a network reference. Strip data URIs before looking for remote URLs.
-  if (rel.endsWith('.css')) text = text.replace(/url\((["']?)data:[^)]*?(["']?)\)/g, '');
+  // The editor baseline embeds an SVG noise texture as a data: URI; its xmlns
+  // value is inline content, not a network reference. Strip data URIs before
+  // looking for remote URLs (the Client bundle embeds the same CSS as a string).
+  text = text.replace(/url\(\\?(["']?)data:[^)]*?\\?(["']?)\)/g, '');
   for (const [re, label] of codePatterns) if (re.test(text)) failures.push(`${rel}: ${label}`);
 }
 

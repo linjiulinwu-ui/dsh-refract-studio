@@ -1,11 +1,12 @@
 {
   "name": "dsh-refract-studio",
-  "version": "1.1.0",
-  "description": "Deterministic natural-language UI editing for DeepSeek Harness: five phone-screen templates, an offline editor/prototype exporter, and three model tools. No model call, no network, no visual change to DSH itself.",
+  "version": "1.2.1",
+  "description": "Deterministic natural-language UI editing for DeepSeek Harness: five phone-screen templates, an offline editor/prototype exporter, three model tools, and a right-sidebar editor tab. No model call, no outbound requests, no change to the DSH theme.",
   "type": "module",
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
+    "./client": "./client.js",
     "./package.json": "./package.json",
     "./icon": "./icon.svg",
     "./locale/*.json": "./locale/*.json"
@@ -15,6 +16,7 @@
     "assets/",
     "docs/",
     "locale/",
+    "client.js",
     "cordis.patch.yml",
     "icon.svg",
     "README.md",
@@ -23,6 +25,14 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
     }
   },
   "keywords": [
@@ -36,6 +46,8 @@
   ],
   "license": "MIT",
   "scripts": {
+    "build:client": "node scripts/build-client.mjs",
+    "prepack": "node scripts/build-client.mjs",
     "test": "node scripts/verify-cases.mjs && node scripts/security-scan.mjs",
     "test:e2e": "node scripts/verify-tools.mjs"
   },

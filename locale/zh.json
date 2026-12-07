@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Refract Studio",
-    "description": "五套 390×760 手机界面模板的确定性自然语言改稿：先用 refract_studio_templates 选模板，再用 refract_studio_apply 改图层，最后 refract_studio_export 导出离线编辑器与可点击原型。编辑器采用纸白浅色 UI；仅支持受控词表，无网络、无模型调用，也不改变 DSH 自身界面。",
+    "description": "五套 390×760 手机界面模板的确定性自然语言改稿：先用 refract_studio_templates 选模板，再用 refract_studio_apply 改图层，最后 refract_studio_export 导出离线编辑器与可点击原型。编辑器采用纸白浅色 UI，也可从 DSH 顶栏「折光」按钮开在右栏；仅支持受控词表，无出站网络、无模型调用。",
     "detail": "docs/DETAIL.md"
   }
 }

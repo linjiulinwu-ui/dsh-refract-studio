@@ -49,8 +49,8 @@ img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'
 ### 5. 运行面
 
 - 无 `eval`、`new Function`、`child_process`、动态 `import()`、`fetch`/`XMLHttpRequest`/`WebSocket`/`sendBeacon`；
-- 无 `process.env` 读取、无遥测、无网络；
-- host 插件只注册 3 个工具，无 client bundle，不改 DSH 界面。
+- 无 `process.env` 读取、无遥测、无出站网络；
+- host 插件注册 3 个工具与 2 个本地只读页面路由；Client 插件只注册顶栏按钮与右栏标签，编辑器页以 srcDoc 内嵌，不发起请求，也不改 DSH 主题。
 
 ## 验证证据
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Refract Studio",
-    "description": "Deterministic natural-language edits for five 390×760 phone-UI templates: call refract_studio_templates, then refract_studio_apply to change a layer and refract_studio_export to write a self-contained light paper-white editor and prototype into the workspace. Controlled vocabulary only, no network, no model call, and no change to DSH's own UI.",
+    "description": "Deterministic natural-language edits for five 390×760 phone-UI templates: call refract_studio_templates, then refract_studio_apply to change a layer and refract_studio_export to write a self-contained light paper-white editor and prototype into the workspace. The editor also opens as a DSH right-sidebar tab from the header. Controlled vocabulary only, no outbound requests, no model call.",
     "detail": "docs/DETAIL.md"
   }
 }
