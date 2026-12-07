@@ -10,16 +10,17 @@
 
 ## 安装
 
-DSH 插件市场收录后：
+在 DSH 插件页或终端把本仓库加入当前 profile：
 
 ```sh
-dsh plugin add dsh-refract-studio
+dsh plugin add github:linjiulinwu-ui/dsh-refract-studio
 ```
 
-本地开发安装：在 DSH 插件管理里选择本目录，或
+也可以直接用本地源码或 Release 里的 tarball：
 
 ```sh
 dsh plugin add file:/path/to/dsh-refract-studio
+dsh plugin add https://github.com/linjiulinwu-ui/dsh-refract-studio/releases/download/v1.0.0/dsh-refract-studio-1.0.0.tgz
 ```
 
 安装后新开一个会话，模型会多出三个工具：
