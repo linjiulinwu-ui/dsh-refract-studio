@@ -23,8 +23,8 @@ const ctx = { get: () => undefined };
 const [templates, apply, exportTool] = makeToolDefinitions(ctx);
 
 const list = await templates.execute({});
-assert.equal(list.templates.length, 5);
-assert.equal(list.templates.reduce((n, t) => n + t.layers, 0), 107);
+assert.equal(list.templates.length, 17);
+assert.equal(list.templates.reduce((n, t) => n + t.layers, 0), 154);
 
 const good = await apply.execute({ instruction: '标题再大一点' });
 assert.equal(good.ok, true);
@@ -85,13 +85,76 @@ assert.equal(probe.imgs, 0);
 assert.equal(probe.pages, 1);
 assert.match(probe.text, /<\/script>/);
 
+const maomaoDir = 'study/out/maomao-export';
+fs.rmSync(path.resolve(maomaoDir), { recursive: true, force: true });
+const maomaoExport = await exportTool.execute({ output_dir: maomaoDir, include_prototype: true });
+const b2 = await launch();
+const p2 = await b2.newPage();
+const imgErrors = [];
+p2.on('pageerror', (e) => imgErrors.push(e.message));
+await p2.goto('file:///' + maomaoExport.editor.replace(/\\/g, '/'), { waitUntil: 'load' });
+await p2.locator('.tab', { hasText: 'P01' }).click();
+await p2.waitForTimeout(300);
+await p2.waitForFunction(() => {
+  const img = document.querySelector('#frame img');
+  return !!img && img.complete && img.naturalWidth > 0;
+}, { timeout: 3000 });
+const maomaoProbe = await p2.evaluate(() => {
+  const img = document.querySelector('#frame img');
+  const frame = document.querySelector('#frame');
+  return {
+    pages: window.__editor.state.pages.length,
+    images: document.querySelectorAll('#frame img').length,
+    width: img ? img.naturalWidth : 0,
+    complete: img ? img.complete : false,
+    frameW: frame ? frame.getBoundingClientRect().width : 0,
+    frameH: frame ? frame.getBoundingClientRect().height : 0,
+  };
+});
+await p2.screenshot({ path: path.resolve(maomaoDir, 'maomao-p01.png') });
+await p2.goto('file:///' + maomaoExport.prototype.replace(/\\/g, '/'), { waitUntil: 'load' });
+await p2.waitForTimeout(300);
+await p2.evaluate(() => window.__proto.go('mao-P01'));
+await p2.waitForTimeout(600);
+await p2.waitForFunction(() => {
+  const frames = document.querySelectorAll('#frames .frame');
+  const last = frames[frames.length - 1];
+  const img = last ? last.querySelector('img') : null;
+  return !!img && img.complete && img.naturalWidth > 0;
+}, { timeout: 3000 });
+const protoProbe = await p2.evaluate(() => {
+  const frames = document.querySelectorAll('#frames .frame');
+  const last = frames[frames.length - 1];
+  const img = last ? last.querySelector('img') : null;
+  const dev = document.querySelector('#device');
+  return {
+    cur: window.__proto.cur,
+    frames: frames.length,
+    imageWidth: img ? img.naturalWidth : 0,
+    deviceW: dev ? dev.getBoundingClientRect().width : 0,
+    deviceH: dev ? dev.getBoundingClientRect().height : 0,
+  };
+});
+await b2.close();
+assert.equal(imgErrors.length, 0);
+assert.equal(maomaoProbe.pages, 17);
+assert.equal(maomaoProbe.images, 1);
+assert.ok(maomaoProbe.width > 300);
+assert.equal(maomaoProbe.complete, true);
+assert.equal(protoProbe.cur, 'mao-P01');
+assert.ok(protoProbe.imageWidth > 300);
+assert.equal(Math.round(protoProbe.deviceW), 390);
+assert.equal(Math.round(protoProbe.deviceH), 872);
+
 console.log(JSON.stringify({
   tools: 3,
   templates: list.templates.length,
-  layers: 107,
+  layers: 154,
   apply: `${good.target.name}: ${good.before.fontSize} -> ${good.after.fontSize}`,
   rejected: miss.reason,
   traversal: 'blocked',
   exported: { editor: exported.editor, prototype: exported.prototype, bytes: fs.statSync(exported.editor).size },
   security: probe,
+  maomao: { ...maomaoProbe, shot: path.resolve(maomaoDir, 'maomao-p01.png') },
+  prototype: protoProbe,
 }, null, 1));

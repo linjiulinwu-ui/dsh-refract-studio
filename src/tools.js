@@ -2,7 +2,7 @@
  * Tool definitions for Refract Studio.
  *
  * Three small, composable tools:
- *   templates — discover the five bundled templates and the edit vocabulary
+ *   templates — discover the bundled templates (baseline + maomao) and the edit vocabulary
  *   apply     — resolve one natural-language edit deterministically
  *   export    — write a self-contained editor + prototype to the workspace
  *
@@ -105,7 +105,7 @@ function makeTemplatesTool() {
   return {
     name: 'refract_studio_templates',
     description:
-      'List the five bundled Refract Studio templates with frame size, layer count, purpose, and the supported edit vocabulary. Use before applying an edit when you need a valid `page` id.',
+      'List the bundled Refract Studio templates (five baseline screens plus twelve maomao UI screens) with frame size, layer count, purpose, and the supported edit vocabulary. Use before applying an edit when you need a valid `page` id.',
     parameters: {
       type: 'object',
       properties: {},
@@ -196,7 +196,7 @@ function makeExportTool(ctx) {
       type: 'object',
       properties: {
         output_dir: { type: 'string', description: 'Workspace-relative directory. Default "refract-studio". Absolute paths and .. are rejected.' },
-        design_json: { type: 'string', description: 'Optional full design JSON (≤1MB). Default uses the bundled five templates.' },
+        design_json: { type: 'string', description: 'Optional full design JSON (≤1MB). Default uses the bundled templates.' },
         include_prototype: { type: 'boolean', description: 'Also write prototype.html. Default true.' },
       },
     },

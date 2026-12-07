@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>折光 REFRACT · 可交互原型</title>
 <style id="ui-baseline">__BASELINE__</style>
 <style>
@@ -11,11 +11,13 @@ html,body{height:100%;background:var(--mm-paper);font-family:var(--mm-font);over
 .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:56px;background:radial-gradient(120% 80% at 50% 28%,#fffdfa 0%,var(--mm-paper) 52%,#e8e2d8 100%)}
 .device{position:relative;width:390px;height:760px;border-radius:30px;overflow:hidden;box-shadow:0 40px 100px rgba(64,50,36,.18),0 2px 8px rgba(64,50,36,.08),0 0 0 1px var(--mm-line);background:var(--mm-paper)}
 #frames{position:absolute;inset:0}
-.frame{position:absolute;inset:0;overflow:hidden;transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .32s}
+.frame{position:absolute;top:0;left:0;overflow:hidden;transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .32s}
 .frame.out-left{transform:translateX(-18%);opacity:0}
 .frame.out-right{transform:translateX(18%);opacity:0}
 .layer{position:absolute}
 .t-text{white-space:pre-wrap;overflow:hidden}
+.t-image{overflow:hidden}
+.t-image img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .row-chev{font-size:13px;color:var(--mm-muted)}
 .hot{cursor:pointer}
 .hot::after{content:"";position:absolute;inset:0;border:1px solid rgba(230,180,125,0);border-radius:8px;transition:border-color .2s}
@@ -69,6 +71,7 @@ const CSS_KEYS = { fontFamily:'font-family', fontSize:'font-size', fontWeight:'f
 const kebab = (k) => CSS_KEYS[k] || k.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
 const pages = MODEL.pages;
 const box = document.getElementById('frames');
+const device = document.getElementById('device');
 const crumb = document.getElementById('crumb');
 const idot = document.getElementById('idot');
 const toastEl = document.getElementById('toast');
@@ -83,7 +86,14 @@ function renderLayer(l) {
   el.className = 'layer t-' + l.type + ' ' + (l.material || []).join(' ') + (l.action ? ' hot' : '');
   el.style.cssText = 'left:' + l.x + 'px;top:' + l.y + 'px;width:' + l.w + 'px;height:' + l.h + 'px;' + styleText(l.style);
   if (l.type === 'text') el.textContent = l.text || '';
-  else if (l.type === 'chip' || l.type === 'button' || l.type === 'iconbutton') {
+  else if (l.type === 'image') {
+    el.style.overflow = 'hidden';
+    const im = document.createElement('img');
+    im.src = l.src || '';
+    im.alt = l.name || '';
+    im.loading = 'lazy';
+    el.appendChild(im);
+  } else if (l.type === 'chip' || l.type === 'button' || l.type === 'iconbutton') {
     el.style.display = 'flex'; el.style.alignItems = 'center'; el.style.justifyContent = 'center';
     const s = document.createElement('span'); s.textContent = l.text || ''; el.appendChild(s);
   } else if (l.type === 'row') {
@@ -99,17 +109,20 @@ function renderLayer(l) {
   if (l.action) el.addEventListener('click', (e) => { e.stopPropagation(); go(l.action, l.name); });
   return el;
 }
+function sizeDevice(p) { device.style.width = p.frame.w + 'px'; device.style.height = p.frame.h + 'px'; }
 function go(id, label) {
   const target = pages.find(p => p.id === id);
   if (!target) return toast('目标页不存在: ' + id);
   if (id === cur) return;
   const dir = pages.findIndex(p => p.id === id) > pages.findIndex(p => p.id === cur) ? 'left' : 'right';
   const next = buildFrame(target);
+  sizeDevice(target);
   next.style.transform = 'translateX(' + (dir === 'left' ? '22%' : '-22%') + ')';
   next.style.opacity = '0';
   box.appendChild(next);
+  const prevEl = currentEl;
   requestAnimationFrame(() => {
-    if (currentEl) { currentEl.classList.add('out-' + dir); setTimeout(() => currentEl.remove(), 400); }
+    if (prevEl) { prevEl.classList.add('out-' + dir); setTimeout(() => prevEl.remove(), 400); }
     next.style.transform = 'translateX(0)';
     next.style.opacity = '1';
   });
@@ -123,6 +136,7 @@ function go(id, label) {
 }
 function buildFrame(p) {
   const f = document.createElement('div'); f.className = 'frame'; f.dataset.id = p.id;
+  f.style.width = p.frame.w + 'px'; f.style.height = p.frame.h + 'px';
   f.style.background = p.frame.bg || '#0B0D12';
   for (const l of p.layers) f.appendChild(renderLayer(l));
   return f;
@@ -132,9 +146,11 @@ function back() {
   const prev = history.pop();
   const dir = 'right';
   const next = buildFrame(pages.find(p => p.id === prev));
+  sizeDevice(pages.find(p => p.id === prev));
   next.style.transform = 'translateX(-22%)'; next.style.opacity = '0';
   box.appendChild(next);
-  requestAnimationFrame(() => { if (currentEl) { currentEl.classList.add('out-left'); setTimeout(() => currentEl.remove(), 400); } next.style.transform = 'translateX(0)'; next.style.opacity = '1'; });
+  const prevEl = currentEl;
+  requestAnimationFrame(() => { if (prevEl) { prevEl.classList.add('out-left'); setTimeout(() => prevEl.remove(), 400); } next.style.transform = 'translateX(0)'; next.style.opacity = '1'; });
   currentEl = next; cur = prev;
   const page = pages.find(p => p.id === prev);
   crumb.textContent = 'L' + page.level + ' ' + page.name;
@@ -143,7 +159,7 @@ function back() {
 document.getElementById('back').onclick = back;
 document.getElementById('restart').onclick = () => { history = []; cur = pages[0].id; box.innerHTML = ''; currentEl = null; go(pages[1].id); };
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape') back(); });
-currentEl = buildFrame(pages[0]); box.appendChild(currentEl);
+currentEl = buildFrame(pages[0]); box.appendChild(currentEl); sizeDevice(pages[0]);
 idot.textContent = 'id ' + cur + ' · 0 步';
 window.__proto = { go, back, get cur() { return cur; }, get history() { return history.slice(); }, pages: pages.map(p => p.id) };
 </script>

@@ -33,7 +33,7 @@ export const SAFE_STYLE_KEYS = [
   'lineHeight', 'opacity', 'textAlign', 'transform',
 ];
 
-const LAYER_TYPES = ['rect', 'text', 'chip', 'iconbutton', 'meter', 'row', 'button'];
+const LAYER_TYPES = ['rect', 'text', 'chip', 'iconbutton', 'meter', 'row', 'button', 'image'];
 const MATERIAL_NAME = /^material-[a-z]+$/;
 const ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
 const UNSAFE_TOKENS = /url\(|@import|expression\(|javascript:|data:|behavior:|var\(|[;{}<>\\]/i;
@@ -42,6 +42,15 @@ const NUMBER_UNIT = /^-?\d+(?:\.\d+)?(?:px|em|rem|%|vw|vh)?$/;
 const ANGLE_FUNC = /^(?:rotate|translate|translateX|translateY|scale|scaleX|scaleY)\([-\d.,%deg\s]+\)$/;
 const POLYGON = /^polygon\([-\d.,%()\s]+\)$/;
 const GENERIC_FONT = /^[\w\s,"'.-]+$/;
+
+/** Image layers may only use bundled maomao assets or an embedded bitmap. */
+const IMAGE_SRC = /^(?:\/refract-studio\/maomao\/[A-Za-z0-9._-]+\.(?:png|jpe?g|webp)|data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+)$/;
+const IMAGE_SRC_MAX = 1_500_000;
+
+function safeImageSrc(value) {
+  const raw = clean(value);
+  return raw && raw.length <= IMAGE_SRC_MAX && IMAGE_SRC.test(raw) ? raw : null;
+}
 
 const num = (value, min, max, fallback) => {
   const n = Number(value);
@@ -139,6 +148,8 @@ export function sanitizeDesign(raw) {
       if (!ID_RE.test(lid) || layerIds.has(lid)) throw new Error('图层 id 非法或重复: ' + lid);
       layerIds.add(lid);
       if (!LAYER_TYPES.includes(layer.type)) continue;
+      const src = layer.type === 'image' ? safeImageSrc(layer.src) : null;
+      if (layer.type === 'image' && !src) continue;
       layers.push({
         id: lid,
         name: String(layer.name || lid).slice(0, LIMITS.maxName),
@@ -152,6 +163,7 @@ export function sanitizeDesign(raw) {
           ? [...new Set(layer.material.filter((m) => typeof m === 'string' && MATERIAL_NAME.test(m)))]
           : [],
         text: typeof layer.text === 'string' ? layer.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, LIMITS.maxText) : null,
+        ...(src ? { src } : {}),
         action: null,
       });
       if (layers.length > LIMITS.maxLayersPerPage) throw new Error('单页图层过多');

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>折光 REFRACT · 编辑器</title>
 <style id="ui-baseline">__BASELINE__</style>
 <style>
@@ -47,6 +47,8 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
 #canvas{grid-area:canvas;position:relative;overflow:hidden;background:radial-gradient(120% 85% at 50% 0%,#fcfaf6 0%,var(--mm-paper) 48%,#e8e2d8 100%)}
 #stage{position:absolute;left:0;top:0;transform-origin:0 0}
 #frame{position:relative;width:390px;height:760px;overflow:hidden;border-radius:24px;outline:1px solid var(--mm-line);box-shadow:0 28px 80px rgba(64,50,36,.15),0 2px 8px rgba(64,50,36,.08)}
+.t-image{overflow:hidden}
+.t-image img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 #sel{position:absolute;border:2px solid var(--acc);pointer-events:none;display:none;z-index:50;box-shadow:0 0 0 1px rgba(255,255,255,.65)}
 #sel .h{position:absolute;width:10px;height:10px;background:var(--mm-surface);border:1.5px solid var(--acc);border-radius:50%;pointer-events:all}
 .h.tl{left:-6px;top:-6px;cursor:nwse-resize}.h.tr{right:-6px;top:-6px;cursor:nesw-resize}
@@ -73,7 +75,7 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
   #top{flex-wrap:wrap;gap:6px;padding:8px 12px;align-content:center}
   #tabs{flex:1 0 100%;order:1;padding-bottom:2px}
   #top .btn{order:2}
-  #addRect,#addText,#dup,#del,#impBtn,#imp{display:none}
+  #addRect,#addText,#addImage,#dup,#del,#impBtn,#imp{display:none}
   #mLeft,#mRight{display:inline-flex;align-items:center;justify-content:center}
   #cmdbar{padding:0 12px;gap:8px}
   #cmd{min-width:0;padding:0 12px}
@@ -89,7 +91,7 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
   #toast{bottom:40px;max-width:calc(100vw - 32px);text-align:center}
 }
 @media (min-width:700px) and (max-width:1080px){
-  #addRect,#addText,#dup,#del,#impBtn,#imp{display:inline-flex;align-items:center;justify-content:center}
+  #addRect,#addText,#addImage,#dup,#del,#impBtn,#imp{display:inline-flex;align-items:center;justify-content:center}
 }
 </style>
 <style id="doc-css">__CSS__</style>
@@ -106,11 +108,13 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
     <button class="btn" id="redo" title="Ctrl+Shift+Z">↷</button>
     <button class="btn" id="addRect">+ 矩形</button>
     <button class="btn" id="addText">+ 文字</button>
+    <button class="btn" id="addImage">+ 图片</button>
     <button class="btn" id="dup">复制</button>
     <button class="btn" id="del">删除</button>
     <button class="btn" id="exp">导出 JSON</button>
     <button class="btn" id="impBtn">导入</button>
     <input type="file" id="imp" accept=".json" hidden>
+    <input type="file" id="img" accept="image/*" hidden>
     <a class="btn pri" href="prototype.html" target="_blank">▶ 原型</a>
   </div>
   <div id="cmdbar">
@@ -206,7 +210,14 @@ function renderLayer(l) {
   const base = 'left:' + l.x + 'px;top:' + l.y + 'px;width:' + l.w + 'px;height:' + l.h + 'px;';
   el.style.cssText = base + styleText(l.style);
   if (l.type === 'text') el.textContent = l.text || '';
-  else if (l.type === 'chip' || l.type === 'button' || l.type === 'iconbutton') {
+  else if (l.type === 'image') {
+    el.style.overflow = 'hidden';
+    const im = document.createElement('img');
+    im.src = l.src || '';
+    im.alt = l.name || '';
+    im.loading = 'lazy';
+    el.appendChild(im);
+  } else if (l.type === 'chip' || l.type === 'button' || l.type === 'iconbutton') {
     el.style.display = 'flex'; el.style.alignItems = 'center'; el.style.justifyContent = 'center';
     const s = document.createElement('span'); s.textContent = l.text || ''; el.appendChild(s);
   } else if (l.type === 'row') {
@@ -225,6 +236,8 @@ function renderFrame() {
   const frame = $('frame');
   frame.innerHTML = '';
   frame.dataset.page = page().id;
+  frame.style.width = page().frame.w + 'px';
+  frame.style.height = page().frame.h + 'px';
   frame.style.background = safeColor(page().frame.bg || '#0B0D12');
   for (const l of page().layers) frame.appendChild(renderLayer(l));
   if (selId) { const l = layer(); if (l) { const sel = $('sel'); sel.style.display = 'block'; sel.style.cssText += ';left:' + l.x + 'px;top:' + l.y + 'px;width:' + l.w + 'px;height:' + l.h + 'px'; } }
@@ -239,7 +252,7 @@ function renderTabs() {
   const box = $('tabs'); box.innerHTML = '';
   for (const p of state.pages) {
     const t = document.createElement('div'); t.className = 'tab' + (p.id === pageId ? ' on' : '');
-    t.textContent = 'L' + p.level + ' · ' + p.name; t.onclick = () => { pageId = p.id; selId = null; renderAll(); };
+    t.textContent = 'L' + p.level + ' · ' + p.name; t.onclick = () => { pageId = p.id; selId = null; renderAll(); if (innerWidth <= 1080) fitCompact(); };
     box.appendChild(t);
   }
   const pl = $('pages'); pl.innerHTML = '';
@@ -247,7 +260,7 @@ function renderTabs() {
     const d = document.createElement('div'); d.className = 'lay' + (p.id === pageId ? ' on' : '');
     const i = document.createElement('i'); i.style.background = p.frame.bg;
     d.append(i, document.createTextNode(' L' + p.level + ' ' + p.name));
-    d.onclick = () => { pageId = p.id; selId = null; renderAll(); }; pl.appendChild(d);
+    d.onclick = () => { pageId = p.id; selId = null; renderAll(); if (innerWidth <= 1080) fitCompact(); }; pl.appendChild(d);
   }
 }
 function renderOutliner() {
@@ -262,8 +275,8 @@ function renderOutliner() {
 }
 function renderComps() {
   const box = $('comps'); box.innerHTML = '';
-  const types = ['rect', 'text', 'chip', 'iconbutton', 'row', 'button', 'meter'];
-  const names = { rect: 'Card', text: 'Text', chip: 'Chip', iconbutton: 'IconButton', row: 'Row', button: 'Button', meter: 'Meter' };
+  const types = ['rect', 'text', 'chip', 'iconbutton', 'row', 'button', 'meter', 'image'];
+  const names = { rect: 'Card', text: 'Text', chip: 'Chip', iconbutton: 'IconButton', row: 'Row', button: 'Button', meter: 'Meter', image: 'Image' };
   for (const t of types) {
     const n = state.pages.reduce((s, p) => s + p.layers.filter(l => l.type === t).length, 0);
     if (!n) continue;
@@ -372,6 +385,29 @@ bind('pact', l => { l.action = $('pact').value || null; });
 $('undo').onclick = undo; $('redo').onclick = redo;
 $('addRect').onclick = () => { snapshot(); const p = page(); const id = 'r' + Date.now(); p.layers.push({ id, name: '矩形', type: 'rect', x: 96, y: 200, w: 200, h: 80, style: { background: '#12161F', border: '1px solid rgba(255,255,255,.13)', borderRadius: '12px' }, material: [], text: null, action: null }); selId = id; renderAll(); markDirty(); toast('已加矩形'); };
 $('addText').onclick = () => { snapshot(); const p = page(); const id = 't' + Date.now(); p.layers.push({ id, name: '文字', type: 'text', x: 96, y: 320, w: 220, h: 24, style: { color: '#F4F0E6', fontSize: '13px', letterSpacing: '0.02em' }, material: [], text: '新文字', action: null }); selId = id; renderAll(); markDirty(); toast('已加文字'); };
+$('addImage').onclick = () => $('img').click();
+$('img').onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  if (f.size > 6 * 1024 * 1024) return toast('图片超过 6MB');
+  const read = new FileReader();
+  read.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const scale = Math.min(1, 780 / im.width, 1744 / im.height);
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.width * scale); c.height = Math.round(im.height * scale);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      const src = c.toDataURL('image/jpeg', .82);
+      snapshot();
+      const p = page(); const id = 'im' + Date.now();
+      p.layers.push({ id, name: '图片', type: 'image', x: 0, y: 0, w: p.frame.w, h: p.frame.h, src, style: { borderRadius: '0px' }, material: [], text: null, action: null });
+      selId = id; renderAll(); markDirty(); toast('已导入图片'); $('img').value = '';
+    };
+    im.onerror = () => toast('图片读取失败');
+    im.src = read.result;
+  };
+  read.readAsDataURL(f);
+};
 $('dup').onclick = () => { const l = layer(); if (!l) return toast('先选一个层'); mutate(() => { const c = JSON.parse(JSON.stringify(l)); c.id = l.id + '-copy' + Date.now(); c.x += 16; c.y += 16; c.name = l.name + ' 副本'; page().layers.push(c); selId = c.id; }); };
 $('del').onclick = () => { const l = layer(); if (!l) return toast('先选一个层'); mutate(() => { const p = page(); p.layers = p.layers.filter(x => x.id !== l.id); selId = null; }); };
 $('exp').onclick = () => { const payload = Object.assign({}, state, { meta: { app: 'refract-editor', version: '1.1', exportedAt: new Date().toISOString() } }); const blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'refract-design.json'; a.click(); toast('已导出 design.json'); };
@@ -433,11 +469,12 @@ window.addEventListener('keydown', (e) => {
 function fitCompact() {
   if (innerWidth > 1080) return;
   const box = $('canvas').getBoundingClientRect();
-  const fitW = (box.width - 36) / 390;
-  const fitH = (box.height - 36) / 760;
+  const fw = page().frame.w, fh = page().frame.h;
+  const fitW = (box.width - 36) / fw;
+  const fitH = (box.height - 36) / fh;
   zoom = Math.min(1.15, Math.max(.55, Math.min(fitW, fitH)));
-  panX = Math.round((box.width - 390 * zoom) / 2);
-  panY = Math.round((box.height - 760 * zoom) / 2);
+  panX = Math.round((box.width - fw * zoom) / 2);
+  panY = Math.round((box.height - fh * zoom) / 2);
   applyView();
 }
 window.addEventListener('resize', fitCompact);

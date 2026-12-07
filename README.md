@@ -1,12 +1,12 @@
 # Refract Studio
 
-把「一句话改界面」做成确定性的 DSH 插件：5 套手机屏模板、3 个模型工具、一个离线编辑器；编辑器可在 DSH 右栏直接打开。没有模型调用，页面自身没有网络请求，不改变 DSH 主题。
+把「一句话改界面」做成确定性的 DSH 插件：5 套基线手机屏模板 + 12 张猫猫 UI 屏、3 个模型工具、一个离线编辑器；编辑器可在 DSH 右栏直接打开。没有模型调用，页面自身没有网络请求，不改变 DSH 主题。
 
 ## 它做什么
 
-- **模板**：5 页 390×760 手机界面（档案流、检索、详情、采集抽屉、设置），共 107 个图层，全部带真实几何与样式。
+- **模板**：5 页 390×760 基线界面（档案流、检索、详情、采集抽屉、设置）共 107 个图层；另导入猫猫 12 屏（P01–P04、L01–L08）为 390×872 图片页，带透明热区与跳转，共 154 个图层。
 - **自然语言改稿**：`标题再大一点`、`底栏高一些`、`搜索框往左挪一丢丢`、`主打卡圆角明显加大`。目标层、属性、方向、幅度都由固定别名表和四档幅度表解析，同一句输入永远得到同一结果。
-- **导出编辑器**：生成单文件 `editor.html`（可见即可得、拖拽、属性面板、撤销、命令栏、导入导出）和 `prototype.html`（可点击转场原型），离线打开即用；也可以从 DSH 顶栏「折光」按钮开在右栏。
+- **导出编辑器**：生成单文件 `editor.html`（可见即可得、拖拽、属性面板、撤销、命令栏、导入导出、`+ 图片`）和 `prototype.html`（可点击转场原型），离线打开即用；也可以从 DSH 顶栏「折光」按钮开在右栏。
 
 ## 安装
 
@@ -20,14 +20,14 @@ dsh plugin add github:linjiulinwu-ui/dsh-refract-studio
 
 ```sh
 dsh plugin add file:/path/to/dsh-refract-studio
-dsh plugin add https://github.com/linjiulinwu-ui/dsh-refract-studio/releases/download/v1.2.1/dsh-refract-studio-1.2.1.tgz
+dsh plugin add https://github.com/linjiulinwu-ui/dsh-refract-studio/releases/download/v1.3.1/dsh-refract-studio-1.3.1.tgz
 ```
 
 安装后刷新页面或重开 DSH，让 Client 包重新载入；新开一个会话，模型会多出三个工具：
 
 | 工具 | 用途 |
 | --- | --- |
-| `refract_studio_templates` | 列出 5 套模板、尺寸、图层数、可编辑词表 |
+| `refract_studio_templates` | 列出 17 页模板（5 基线 + 12 猫猫）、尺寸、图层数、可编辑词表 |
 | `refract_studio_apply` | 解析并应用一句指令，返回目标层与旧/新值；不执行、不猜 |
 | `refract_studio_export` | 把编辑器、原型、design.json 写进当前工作区 |
 
@@ -57,6 +57,15 @@ refract-studio/design.json
 | `04-capture` | 采集 | 19 | 遮罩 + 底部抽屉、曝光/色温滑条、材质片、开始采集 |
 | `05-settings` | 设置 | 19 | 设置行、主题卡、重置、版本脚注 |
 
+猫猫 UI 屏（390×872，整屏图片 + 透明热区；页面 id 前缀 `mao-`）：
+
+| id | 名称 | 图层 | 说明 |
+| --- | --- | ---: | --- |
+| `mao-P01`–`mao-P04` | 猫窝 / 猫相册 / 猫档案 / AI | 6–10 | 一级页，底栏热区互通 |
+| `mao-L01`–`mao-L08` | 互动 / 选素材 / 原件 / 采集 / 编辑 / 历史 / 应用设置 / AI 设置 | 1–3 | 二级页，保留原路由跳转 |
+
+图片以 `data:image/jpeg` 内嵌，离线编辑器、右栏和导出文件都不依赖外部图片路由。
+
 每套模板的图层 id、别名和示例句见 [docs/TEMPLATES.md](docs/TEMPLATES.md)；完整用法、验证证据与限制见 [docs/GUIDE.md](docs/GUIDE.md)。
 
 ## 界面
@@ -72,13 +81,13 @@ refract-studio/design.json
 ## 边界与已知限制
 
 - 这是**受控词表**，不是通用 NLU：目标必须在模板图层/别名表里，属性只支持字号、宽高、x/y、圆角；幅度只有四档。超出词表会返回 `{ok:false, reason}`，不会瞎改。
-- 验收集由本仓库作者编写（50 条 + 200 条，另加 5 套模板共 250 条），100% 通过只证明这套词表在这些句式上稳定，**不证明**能理解任意自然语言。首轮失败记录在 `docs/GUIDE.md`。
+- 验收集由本仓库作者编写（50 条 + 200 条，覆盖 5 套基线模板共 250 条），100% 通过只证明这套词表在这些句式上稳定，**不证明**能理解任意自然语言。猫猫 12 屏为图片页，支持移动/缩放/热区与 `+ 图片`，文字不可直接改。首轮失败记录在 `docs/GUIDE.md`。
 - 导出的是设计稿/原型，不是生产前端代码；不生成 React/Vue，也不接入真实数据。
 - 不改 DSH 主题、布局或主面板；只增加一个顶栏「折光」按钮和一个右栏标签。右栏窄于 1080px 时编辑器自动切紧凑布局，图层/属性收进抽屉。
 
 ## 安全
 
-- 导入/工具输入统一过 `sanitizeDesign`：白名单属性、颜色/渐变校验、拒绝 `url()`/`@import`/`expression()`/`var()`/`;{}` 等注入向量；`action` 只能指向存在的页面；文本按 `textContent` 渲染，选项用 DOM 构造。
+- 导入/工具输入统一过 `sanitizeDesign`：白名单属性、颜色/渐变校验、拒绝 `url()`/`@import`/`expression()`/`var()`/`;{}` 等注入向量；`action` 只能指向存在的页面；图片只接受 `data:image/(png|jpeg|webp)` 或插件内 `maomao/` 路径，不接受 SVG/远程 URL；文本按 `textContent` 渲染，选项用 DOM 构造。
 - 导出时内联 JSON 转义 `<`、U+2028/U+2029，`</script>` 无法逃出脚本块。
 - 工具只在工作区内写文件；绝对路径、盘符、UNC、`..` 一律拒绝；JSON ≤1MB、图层/页面数量有上限。
 - 页面自身无出站请求、无 `eval`、无 `child_process`、无动态 `import`；Host 只增加两个本地只读页面路由，Client 只注册顶栏按钮和右栏标签。
