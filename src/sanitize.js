@@ -12,7 +12,7 @@
 
 export const LIMITS = {
   maxBytes: 1_000_000,
-  maxPages: 20,
+  maxPages: 60,
   maxLayersPerPage: 800,
   maxTotalLayers: 4000,
   maxText: 2000,

@@ -172,13 +172,19 @@ const DOC_CSS = document.getElementById('doc-css').textContent;
 const CSS_KEYS = { fontFamily:'font-family', fontSize:'font-size', fontWeight:'font-weight', lineHeight:'line-height', letterSpacing:'letter-spacing', borderRadius:'border-radius', boxShadow:'box-shadow', clipPath:'clip-path', mixBlendMode:'mix-blend-mode', backgroundBlendMode:'background-blend-mode', backdropFilter:'backdrop-filter', textAlign:'text-align' };
 const kebab = (k) => CSS_KEYS[k] || k.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
 let state = JSON.parse(JSON.stringify(MODEL));
-let pageId = state.pages[0].id;
+const maoFirst = state.pages.filter(p => String(p.id).indexOf('mao-') === 0);
+const shownPages = maoFirst.concat(state.pages.filter(p => String(p.id).indexOf('mao-') !== 0));
+let pageId = (shownPages[0] || state.pages[0]).id;
 let selId = null;
 let zoom = 1, panX = 0, panY = 0;
 let undoStack = [], redoStack = [];
 let dirty = false;
 
 const $ = (id) => document.getElementById(id);
+const orderedPages = () => {
+  const mao = state.pages.filter(p => String(p.id).indexOf('mao-') === 0);
+  return mao.concat(state.pages.filter(p => String(p.id).indexOf('mao-') !== 0));
+};
 const page = () => state.pages.find(p => p.id === pageId);
 const layer = () => { const p = page(); return p ? p.layers.find(l => l.id === selId) : null; };
 const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1400); };
@@ -250,13 +256,13 @@ function renderAll() {
 function applyView() { $('stage').style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')'; $('sZoom').textContent = Math.round(zoom * 100) + '%'; }
 function renderTabs() {
   const box = $('tabs'); box.innerHTML = '';
-  for (const p of state.pages) {
+  for (const p of orderedPages()) {
     const t = document.createElement('div'); t.className = 'tab' + (p.id === pageId ? ' on' : '');
     t.textContent = 'L' + p.level + ' · ' + p.name; t.onclick = () => { pageId = p.id; selId = null; renderAll(); if (innerWidth <= 1080) fitCompact(); };
     box.appendChild(t);
   }
   const pl = $('pages'); pl.innerHTML = '';
-  for (const p of state.pages) {
+  for (const p of orderedPages()) {
     const d = document.createElement('div'); d.className = 'lay' + (p.id === pageId ? ' on' : '');
     const i = document.createElement('i'); i.style.background = p.frame.bg;
     d.append(i, document.createTextNode(' L' + p.level + ' ' + p.name));
@@ -308,7 +314,7 @@ function renderProps() {
   pact.value = l.action || '';
 }
 function mutate(fn) { snapshot(); fn(); renderFrame(); renderProps(); renderOutliner(); markDirty(); }
-function markDirty() { dirty = true; try { localStorage.setItem('refract-doc', JSON.stringify(state)); $('sSaved').textContent = '已自动保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false }); } catch (err) { $('sSaved').textContent = '自动保存失败（存储已满）'; toast('存储已满：请先导出 JSON'); } }
+function markDirty() { dirty = true; try { localStorage.setItem('refract-doc', JSON.stringify(state)); $('sSaved').textContent = '已自动保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false }); } catch (err) { $('sSaved').textContent = '未自动保存（本地存储不可用）'; toast('本地存储不可用：请导出 JSON 保存'); } }
 
 // ---- selection & drag ----
 let drag = null;
@@ -478,8 +484,16 @@ function fitCompact() {
   applyView();
 }
 window.addEventListener('resize', fitCompact);
-const saved = localStorage.getItem('refract-doc');
-if (saved) { try { const d = JSON.parse(saved); if (d.pages && d.pages.length) state = d; } catch (e) {} }
+let saved = null;
+try { saved = localStorage.getItem('refract-doc'); } catch (err) {}
+if (saved) {
+  try {
+    const d = JSON.parse(saved);
+    const bundleIds = state.pages.map(p => p.id).join('|');
+    const savedIds = (d.pages || []).map(p => p.id).join('|');
+    if (d.pages && d.pages.length && savedIds === bundleIds) state = d;
+  } catch (e) {}
+}
 renderAll();
 panX = 40; panY = 30; zoom = 0.86;
 if (innerWidth <= 1080) fitCompact(); else applyView();
