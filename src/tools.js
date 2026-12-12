@@ -13,6 +13,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { tune, TUNE_SPEC } from './core.js';
+import { layerLayoutLocks, resolveLayout } from './layout.js';
+import { NO_EXPLANATORY_COPY, validateGeneratedCopy } from './design-rules.js';
 import { sanitizeDesign, LIMITS } from './sanitize.js';
 import { loadAssets, renderEditor, renderPrototype } from './build.js';
 import { resolveWorkspacePath } from './paths.js';
@@ -55,9 +57,13 @@ function designFromArgs(args) {
   if (args.design_json !== undefined && args.design_json !== null && args.design_json !== '') {
     const raw = String(args.design_json);
     if (Buffer.byteLength(raw, 'utf8') > LIMITS.maxBytes) throw new Error('design_json 超过 1MB 上限');
-    return sanitizeDesign(JSON.parse(raw));
+    const supplied = JSON.parse(raw);
+    const clean = sanitizeDesign(supplied);
+    validateGeneratedCopy(supplied);
+    return clean;
   }
-  return sanitizeDesign(loadAssets().design);
+  const assets = loadAssets();
+  return sanitizeDesign(assets.jiandu && String(args.page || '').startsWith('jd-') ? assets.jiandu : assets.design);
 }
 
 function pickPage(design, requested) {
@@ -78,6 +84,9 @@ function valueOf(layer, key) {
 function applyResult(design, page, result) {
   const layer = page.layers.find((l) => l.id === result.layerId);
   if (!layer) throw new Error('解析出的图层不在文档中');
+  if (result.keys.some(key => layerLayoutLocks(layer).includes(key))) {
+    return { ok: false, reason: '该属性由布局关系控制，请编辑参照图层或解除关系' };
+  }
   const before = {};
   const after = {};
   for (const key of result.keys) {
@@ -88,6 +97,7 @@ function applyResult(design, page, result) {
     else if (key === 'borderRadius') layer.style.borderRadius = next + 'px';
     else layer[key] = Math.round(next);
   }
+  resolveLayout(page);
   return {
     ok: true,
     template: page.id,
@@ -105,10 +115,12 @@ function makeTemplatesTool() {
   return {
     name: 'refract_studio_templates',
     description:
-      'List the bundled Refract Studio templates (five baseline screens plus twelve maomao UI screens) with frame size, layer count, purpose, and the supported edit vocabulary. Use before applying an edit when you need a valid `page` id.',
+      'List Refract Studio templates and the design rules. Pass a listed page id when applying an edit.',
     parameters: {
       type: 'object',
-      properties: {},
+      properties: {
+        project: { type: 'string', enum: loadAssets().jiandu ? ['maomao', 'jiandu'] : ['maomao'], description: 'Project to list. Default: maomao.' },
+      },
     },
     output: {
       schema: { type: 'object' },
@@ -117,14 +129,19 @@ function makeTemplatesTool() {
         return [{ type: 'text', text: lines.join('\n') + '\n\nVocabulary: ' + value.vocabulary.join('; ') }];
       },
     },
-    async execute() {
-      const design = sanitizeDesign(loadAssets().design);
+    async execute(args = {}) {
+      const assets = loadAssets();
+      if (args.project === 'jiandu' && !assets.jiandu) throw new Error('该安装包未包含此模板');
+      const design = sanitizeDesign(args.project === 'jiandu' ? assets.jiandu : assets.design);
       return {
         templates: design.pages.map(describeTemplate),
         vocabulary: [
           'properties: fontSize, width/height, x/y position, borderRadius',
           'magnitudes: 一点 (2px type / 4px layout), 一些 (4/8), 明显 (9/16), 大幅 (16/28)',
           'phrases: 标题再大一点 · 底栏高一些 · 搜索框往左挪一丢丢 · 主打卡圆角明显加大',
+          'Layout: layer.layout {anchor, position: right|below|cover|inside-left|inside-right, gap, align: start|center|end, matchSize}; anchor must be on the same page.',
+          'Auto layout: rect layer.stack {direction: row|column, gap, paddingX, paddingY, align, justify, scroll}; assign child layer.parentId and optional layer.sizing {w,h}: fixed|fill|hug.',
+          NO_EXPLANATORY_COPY,
           'unknown instructions fail with a reason instead of guessing',
         ],
       };
@@ -143,8 +160,7 @@ function makeApplyTool(ctx) {
         instruction: { type: 'string', description: 'One edit instruction, e.g. "标题再大一点" or "底栏高一些". 1–200 chars.' },
         page: {
           type: 'string',
-          enum: ['01-archive', '02-browse', '03-detail', '04-capture', '05-settings'],
-          description: 'Template id to edit. Defaults to 01-archive. Ignored when design_json is supplied and the page is absent.',
+          description: 'Page id from refract_studio_templates, e.g. mao-P01. Defaults to the first page in the selected design.',
         },
         design_json: { type: 'string', description: 'Optional full refract/design@1 JSON (≤1MB). Omit to edit the bundled five-page design.' },
         include_design: { type: 'boolean', description: 'Return the complete updated design JSON (large). Default false; prefer output_path.' },
@@ -175,6 +191,7 @@ function makeApplyTool(ctx) {
         };
       }
       const applied = applyResult(design, page, result);
+      if (!applied.ok) return applied;
       if (args.output_path) {
         const abs = resolveWorkspacePath(ctx, undefined, args.output_path, 'output_path');
         fs.mkdirSync(path.dirname(abs), { recursive: true });
@@ -191,7 +208,7 @@ function makeExportTool(ctx) {
   return {
     name: 'refract_studio_export',
     description:
-      'Write a self-contained Refract Studio editor (with natural-language command bar) plus clickable prototype and design JSON into the workspace. Returns absolute paths; no network access and no external assets.',
+      'Write a self-contained Refract Studio editor, clickable prototype, and design JSON. ' + NO_EXPLANATORY_COPY,
     parameters: {
       type: 'object',
       properties: {

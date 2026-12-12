@@ -1,1 +1,5 @@
-![Refract Studio editor with layers, phone canvas, properties, and command bar](preview.svg)
+# 折光编辑 1.7.1
+
+从 DSH 顶栏打开折光，在左侧选择页面与图层。右侧面板显示选中元素的属性和布局关系。窄栏可通过「更多」导入、导出或新增元素。
+
+按 Shift 多选同级图层，创建横排或竖排容器。按住空格拖动画布，点底栏「适应」恢复居中。设计保存在浏览器中，可导出 JSON 备份。

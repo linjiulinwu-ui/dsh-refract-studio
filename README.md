@@ -20,7 +20,7 @@ dsh plugin add github:linjiulinwu-ui/dsh-refract-studio
 
 ```sh
 dsh plugin add file:/path/to/dsh-refract-studio
-dsh plugin add https://github.com/linjiulinwu-ui/dsh-refract-studio/releases/download/v1.3.1/dsh-refract-studio-1.3.1.tgz
+dsh plugin add https://github.com/linjiulinwu-ui/dsh-refract-studio/releases/download/v1.7.1/dsh-refract-studio-1.7.1.tgz
 ```
 
 安装后刷新页面或重开 DSH，让 Client 包重新载入；新开一个会话，模型会多出三个工具：
@@ -45,7 +45,7 @@ refract-studio/prototype.html
 refract-studio/design.json
 ```
 
-浏览器打开 `editor.html`，命令栏输入同一句话即可看到同样结果。
+浏览器打开 `editor.html`，选中档案库页面即可查看主标题。
 
 ## 模板
 
@@ -68,15 +68,19 @@ refract-studio/design.json
 
 每套模板的图层 id、别名和示例句见 [docs/TEMPLATES.md](docs/TEMPLATES.md)；完整用法、验证证据与限制见 [docs/GUIDE.md](docs/GUIDE.md)。
 
-## 界面
+## 工作区 · 1.7.1
 
-编辑器与原型使用从猫猫项目最新 UI 基线导入的浅色 token：纸白底、可可色主操作、焦糖色选中态，控件为胶囊形，分隔只用发丝线。导入范围与来源哈希见 [docs/UI-BASELINE.md](docs/UI-BASELINE.md)。
+桌面左栏分别滚动页面和图层，中间画板随窗口居中。右栏显示当前页面的尺寸、底色与图层统计。选中图层后可编辑可用属性。按住空格拖动画布，滚轮以指针为中心缩放，点底栏「适应」恢复全图。
 
-![浅色编辑器](screenshots/editor.png)
+![折光桌面工作区](screenshots/editor.png)
 
-右栏打开时是紧凑布局：手机画布居中，图层/属性收进抽屉，700px 以上仍保留新增、复制、删除与导入。
+窗口宽度不超过 1080 像素时，页面切换移到顶部。图层和属性改为抽屉，新增、复制、删除与导入导出收进「更多」。620 像素及以下时，撤销和重做也在该菜单里。
 
-![DSH 右栏编辑器](screenshots/rightbar.png)
+![折光窄栏](screenshots/rightbar.png)
+
+在图层列表按 Shift 多选同级元素，可以组合为横排或竖排容器。修改间距、内边距、对齐和尺寸后，编辑器和原型共用一套排版逻辑。详见[自动布局](docs/STACK-LAYOUT.md)和[设计规则](docs/DESIGN-RULES.md)。
+
+项目保存在当前浏览器。导入 JSON 会创建新项目，文件上限 10 MB。原型通过同源存储读取已保存的项目，浏览器隔离本地文件时会显示导出时的版本。出现「未保存」时请导出 JSON 备份。
 
 ## 边界与已知限制
 
@@ -100,7 +104,8 @@ refract-studio/design.json
 npm install
 npx playwright install chromium
 npm test          # 250 条指令 + 静态安全扫描
-npm run test:e2e  # 3 个工具 + 导出 + 恶意设计 XSS 检查
+node scripts/build-client.mjs
+npm run test:e2e  # 工具导出、输入校验、8 种视口、编辑与保存回归
 ```
 
 `scripts/`、`test/` 与 `screenshots/` 只用于仓库内验证，不在 npm 发布文件里。

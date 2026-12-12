@@ -88,7 +88,7 @@
      "w": 220,
      "h": 18,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
       "fontSize": "11px",
       "letterSpacing": "0.14em"
@@ -102,9 +102,9 @@
      "name": "主标题",
      "type": "text",
      "x": 24,
-     "y": 62,
-     "w": 300,
-     "h": 44,
+     "y": 60,
+     "w": 288,
+     "h": 52,
      "style": {
       "color": "#F4F0E6",
       "fontFamily": "\"Songti SC\",\"Noto Serif SC\",Georgia,serif",
@@ -121,11 +121,11 @@
      "name": "日期",
      "type": "text",
      "x": 24,
-     "y": 112,
-     "w": 180,
-     "h": 18,
+     "y": 116,
+     "w": 220,
+     "h": 20,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px"
      },
@@ -134,53 +134,19 @@
      "action": null
     },
     {
-     "id": "num",
-     "name": "光谱编号",
-     "type": "text",
-     "x": 292,
-     "y": 28,
-     "w": 74,
-     "h": 66,
-     "style": {
-      "color": "#F4F0E6",
-      "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
-      "fontSize": "56px",
-      "fontWeight": 600,
-      "lineHeight": "1"
-     },
-     "material": [],
-     "text": "07",
-     "action": null
-    },
-    {
-     "id": "stamp",
-     "name": "印记",
-     "type": "rect",
-     "x": 318,
-     "y": 636,
-     "w": 44,
-     "h": 44,
-     "style": {
-      "background": "#FF7A3D",
-      "borderRadius": "0px"
-     },
-     "material": [],
-     "text": null,
-     "action": null
-    },
-    {
      "id": "search",
      "name": "搜索",
      "type": "iconbutton",
      "x": 322,
-     "y": 44,
+     "y": 60,
      "w": 44,
      "h": 44,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
       "borderRadius": "18px",
-      "color": "#F4F0E6"
+      "color": "#F4F0E6",
+      "fontSize": "22px"
      },
      "material": [
       "material-glass"
@@ -213,10 +179,10 @@
      "id": "hero-strip",
      "name": "光谱条",
      "type": "rect",
-     "x": 40,
-     "y": 176,
-     "w": 226,
-     "h": 92,
+     "x": 44,
+     "y": 178,
+     "w": 196,
+     "h": 70,
      "style": {
       "background": "conic-gradient(from 210deg at 50% 50%, #FF9E5E, #FFE29A, #8FD3C7, #7AA7FF, #C79AFF, #FF9E5E)",
       "transform": "rotate(-8deg)",
@@ -238,7 +204,7 @@
      "w": 240,
      "h": 16,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
       "fontSize": "11px",
       "letterSpacing": "0.12em"
@@ -274,7 +240,7 @@
      "w": 260,
      "h": 38,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px",
       "lineHeight": "1.5"
@@ -345,7 +311,7 @@
      "id": "r0swatch",
      "name": "色块",
      "type": "rect",
-     "x": 300,
+     "x": 292,
      "y": 454,
      "w": 44,
      "h": 32,
@@ -357,7 +323,14 @@
       "material-sheen"
      ],
      "text": null,
-     "action": null
+     "action": null,
+     "layout": {
+      "anchor": "r0",
+      "position": "inside-right",
+      "gap": 30,
+      "align": "center",
+      "matchSize": false
+     }
     },
     {
      "id": "r1",
@@ -383,7 +356,7 @@
      "id": "r1swatch",
      "name": "色块",
      "type": "rect",
-     "x": 300,
+     "x": 292,
      "y": 526,
      "w": 44,
      "h": 32,
@@ -395,7 +368,14 @@
       "material-sheen"
      ],
      "text": null,
-     "action": null
+     "action": null,
+     "layout": {
+      "anchor": "r1",
+      "position": "inside-right",
+      "gap": 30,
+      "align": "center",
+      "matchSize": false
+     }
     },
     {
      "id": "r2",
@@ -421,7 +401,7 @@
      "id": "r2swatch",
      "name": "色块",
      "type": "rect",
-     "x": 300,
+     "x": 292,
      "y": 598,
      "w": 44,
      "h": 32,
@@ -433,7 +413,14 @@
       "material-sheen"
      ],
      "text": null,
-     "action": null
+     "action": null,
+     "layout": {
+      "anchor": "r2",
+      "position": "inside-right",
+      "gap": 30,
+      "align": "center",
+      "matchSize": false
+     }
     },
     {
      "id": "tabbar",
@@ -457,15 +444,17 @@
      "id": "tab1",
      "name": "标签1",
      "type": "text",
-     "x": 40,
-     "y": 714,
-     "w": 80,
-     "h": 20,
+     "x": 0,
+     "y": 704,
+     "w": 130,
+     "h": 40,
      "style": {
       "color": "#FF7A3D",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px",
-      "fontWeight": 600
+      "fontWeight": 600,
+      "textAlign": "center",
+      "lineHeight": "40px"
      },
      "material": [],
      "text": "档案",
@@ -475,14 +464,16 @@
      "id": "tab2",
      "name": "标签2",
      "type": "text",
-     "x": 170,
-     "y": 714,
-     "w": 80,
-     "h": 20,
+     "x": 130,
+     "y": 704,
+     "w": 130,
+     "h": 40,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
-      "fontSize": "13px"
+      "fontSize": "13px",
+      "textAlign": "center",
+      "lineHeight": "40px"
      },
      "material": [],
      "text": "采集",
@@ -492,18 +483,56 @@
      "id": "tab3",
      "name": "标签3",
      "type": "text",
-     "x": 300,
-     "y": 714,
-     "w": 80,
-     "h": 20,
+     "x": 260,
+     "y": 704,
+     "w": 130,
+     "h": 40,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
-      "fontSize": "13px"
+      "fontSize": "13px",
+      "textAlign": "center",
+      "lineHeight": "40px"
      },
      "material": [],
      "text": "设置",
      "action": "05-settings"
+    },
+    {
+     "id": "num",
+     "name": "光谱编号",
+     "type": "text",
+     "x": 260,
+     "y": 168,
+     "w": 90,
+     "h": 76,
+     "style": {
+      "color": "#F4F0E6",
+      "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
+      "fontSize": "56px",
+      "fontWeight": 600,
+      "lineHeight": "1",
+      "textAlign": "right"
+     },
+     "material": [],
+     "text": "07",
+     "action": null
+    },
+    {
+     "id": "stamp",
+     "name": "印记",
+     "type": "rect",
+     "x": 326,
+     "y": 246,
+     "w": 24,
+     "h": 4,
+     "style": {
+      "background": "#FF7A3D",
+      "borderRadius": "0px"
+     },
+     "material": [],
+     "text": null,
+     "action": null
     }
    ]
   },
@@ -545,7 +574,7 @@
      "w": 240,
      "h": 18,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
       "fontSize": "11px",
       "letterSpacing": "0.14em"
@@ -598,10 +627,10 @@
      "type": "text",
      "x": 44,
      "y": 140,
-     "w": 280,
+     "w": 264,
      "h": 20,
      "style": {
-      "color": "#59606E",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "15px"
      },
@@ -634,7 +663,7 @@
      "w": 200,
      "h": 20,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px"
      },
@@ -648,8 +677,8 @@
      "type": "chip",
      "x": 24,
      "y": 232,
-     "w": 76,
-     "h": 30,
+     "w": 78,
+     "h": 36,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -666,10 +695,10 @@
      "id": "t1",
      "name": "时间片",
      "type": "chip",
-     "x": 110,
+     "x": 112,
      "y": 232,
-     "w": 76,
-     "h": 30,
+     "w": 78,
+     "h": 36,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -686,10 +715,10 @@
      "id": "t2",
      "name": "时间片",
      "type": "chip",
-     "x": 196,
+     "x": 200,
      "y": 232,
-     "w": 76,
-     "h": 30,
+     "w": 78,
+     "h": 36,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -706,10 +735,10 @@
      "id": "t3",
      "name": "时间片",
      "type": "chip",
-     "x": 282,
+     "x": 288,
      "y": 232,
-     "w": 76,
-     "h": 30,
+     "w": 78,
+     "h": 36,
      "style": {
       "background": "#FF7A3D",
       "border": "1px solid #FF7A3D",
@@ -731,7 +760,7 @@
      "w": 200,
      "h": 20,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px"
      },
@@ -745,8 +774,8 @@
      "type": "chip",
      "x": 24,
      "y": 328,
-     "w": 84,
-     "h": 30,
+     "w": 110,
+     "h": 36,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -763,10 +792,10 @@
      "id": "w1",
      "name": "天气片",
      "type": "chip",
-     "x": 120,
+     "x": 140,
      "y": 328,
-     "w": 84,
-     "h": 30,
+     "w": 110,
+     "h": 36,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -783,10 +812,10 @@
      "id": "w2",
      "name": "天气片",
      "type": "chip",
-     "x": 216,
+     "x": 256,
      "y": 328,
-     "w": 84,
-     "h": 30,
+     "w": 110,
+     "h": 36,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -864,11 +893,11 @@
      "name": "计数",
      "type": "text",
      "x": 24,
-     "y": 664,
-     "w": 200,
-     "h": 18,
+     "y": 642,
+     "w": 280,
+     "h": 22,
      "style": {
-      "color": "#59606E",
+      "color": "#ACB6C7",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
       "fontSize": "11px",
       "letterSpacing": "0.08em"
@@ -881,10 +910,10 @@
      "id": "num",
      "name": "档案计数",
      "type": "text",
-     "x": 288,
-     "y": 552,
-     "w": 74,
-     "h": 92,
+     "x": 24,
+     "y": 540,
+     "w": 122,
+     "h": 96,
      "style": {
       "color": "#F4F0E6",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
@@ -900,10 +929,10 @@
      "id": "stamp",
      "name": "印记",
      "type": "rect",
-     "x": 318,
-     "y": 640,
-     "w": 44,
-     "h": 44,
+     "x": 342,
+     "y": 648,
+     "w": 24,
+     "h": 4,
      "style": {
       "background": "#FF7A3D",
       "borderRadius": "0px"
@@ -916,13 +945,12 @@
      "id": "axis",
      "name": "光谱轴",
      "type": "rect",
-     "x": 60,
-     "y": 372,
-     "w": 120,
+     "x": 24,
+     "y": 378,
+     "w": 342,
      "h": 2,
      "style": {
       "background": "#FF7A3D",
-      "transform": "rotate(-12deg)",
       "opacity": 0.9
      },
      "material": [],
@@ -933,19 +961,19 @@
      "id": "note",
      "name": "索引说明",
      "type": "text",
-     "x": 190,
-     "y": 560,
-     "w": 176,
-     "h": 76,
+     "x": 156,
+     "y": 562,
+     "w": 210,
+     "h": 58,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
-      "fontSize": "13px",
+      "fontSize": "14px",
       "lineHeight": "1.6",
       "textAlign": "right"
      },
      "material": [],
-     "text": "按时间、天气与色相三重索引，\n长按可批量导出并另存为 JSON。",
+     "text": "时间  /  天气  /  色相",
      "action": null
     },
     {
@@ -970,15 +998,17 @@
      "id": "tab1",
      "name": "标签1",
      "type": "text",
-     "x": 40,
-     "y": 714,
-     "w": 80,
-     "h": 20,
+     "x": 0,
+     "y": 704,
+     "w": 130,
+     "h": 40,
      "style": {
       "color": "#FF7A3D",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px",
-      "fontWeight": 600
+      "fontWeight": 600,
+      "textAlign": "center",
+      "lineHeight": "40px"
      },
      "material": [],
      "text": "档案",
@@ -988,14 +1018,16 @@
      "id": "tab2",
      "name": "标签2",
      "type": "text",
-     "x": 170,
-     "y": 714,
-     "w": 80,
-     "h": 20,
+     "x": 130,
+     "y": 704,
+     "w": 130,
+     "h": 40,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
-      "fontSize": "13px"
+      "fontSize": "13px",
+      "textAlign": "center",
+      "lineHeight": "40px"
      },
      "material": [],
      "text": "采集",
@@ -1005,14 +1037,16 @@
      "id": "tab3",
      "name": "标签3",
      "type": "text",
-     "x": 300,
-     "y": 714,
-     "w": 80,
-     "h": 20,
+     "x": 260,
+     "y": 704,
+     "w": 130,
+     "h": 40,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
-      "fontSize": "13px"
+      "fontSize": "13px",
+      "textAlign": "center",
+      "lineHeight": "40px"
      },
      "material": [],
      "text": "设置",
@@ -1053,12 +1087,13 @@
      "name": "返回",
      "type": "iconbutton",
      "x": 12,
-     "y": 36,
+     "y": 32,
      "w": 44,
      "h": 44,
      "style": {
       "background": "transparent",
-      "color": "#F4F0E6"
+      "color": "#F4F0E6",
+      "fontSize": "22px"
      },
      "material": [],
      "text": "‹",
@@ -1068,37 +1103,19 @@
      "id": "crumb",
      "name": "路径",
      "type": "text",
-     "x": 78,
-     "y": 48,
-     "w": 240,
-     "h": 18,
+     "x": 64,
+     "y": 44,
+     "w": 260,
+     "h": 22,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
       "fontSize": "11px",
-      "letterSpacing": "0.1em"
+      "letterSpacing": "0.1em",
+      "textAlign": "center"
      },
      "material": [],
      "text": "档案 / 金色时刻 · Ⅲ",
-     "action": null
-    },
-    {
-     "id": "num",
-     "name": "编号",
-     "type": "text",
-     "x": 24,
-     "y": 26,
-     "w": 56,
-     "h": 66,
-     "style": {
-      "color": "#F4F0E6",
-      "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
-      "fontSize": "56px",
-      "fontWeight": 600,
-      "lineHeight": "1"
-     },
-     "material": [],
-     "text": "Ⅲ",
      "action": null
     },
     {
@@ -1106,7 +1123,7 @@
      "name": "更多",
      "type": "iconbutton",
      "x": 334,
-     "y": 36,
+     "y": 32,
      "w": 44,
      "h": 44,
      "style": {
@@ -1205,7 +1222,7 @@
      "w": 342,
      "h": 20,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px"
      },
@@ -1270,7 +1287,7 @@
      "w": 120,
      "h": 16,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "11px",
       "letterSpacing": "0.08em"
@@ -1288,7 +1305,7 @@
      "w": 342,
      "h": 52,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px",
       "lineHeight": "1.6"
@@ -1303,7 +1320,7 @@
      "type": "button",
      "x": 24,
      "y": 636,
-     "w": 208,
+     "w": 222,
      "h": 52,
      "style": {
       "background": "#FF7A3D",
@@ -1322,10 +1339,10 @@
      "id": "share",
      "name": "导出",
      "type": "iconbutton",
-     "x": 248,
+     "x": 258,
      "y": 636,
-     "w": 44,
-     "h": 44,
+     "w": 48,
+     "h": 52,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -1342,10 +1359,10 @@
      "id": "next",
      "name": "下一份",
      "type": "iconbutton",
-     "x": 300,
+     "x": 318,
      "y": 636,
-     "w": 44,
-     "h": 44,
+     "w": 48,
+     "h": 52,
      "style": {
       "background": "transparent",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -1355,6 +1372,26 @@
      "material": [],
      "text": "→",
      "action": "01-archive"
+    },
+    {
+     "id": "num",
+     "name": "编号",
+     "type": "text",
+     "x": 288,
+     "y": 112,
+     "w": 62,
+     "h": 64,
+     "style": {
+      "color": "#181b24",
+      "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
+      "fontSize": "42px",
+      "fontWeight": 600,
+      "lineHeight": "1",
+      "textAlign": "right"
+     },
+     "material": [],
+     "text": "Ⅲ",
+     "action": null
     }
    ]
   },
@@ -1429,7 +1466,7 @@
      "type": "text",
      "x": 24,
      "y": 336,
-     "w": 250,
+     "w": 220,
      "h": 30,
      "style": {
       "color": "#F4F0E6",
@@ -1445,19 +1482,20 @@
      "id": "num",
      "name": "EV 值",
      "type": "text",
-     "x": 24,
-     "y": 660,
-     "w": 114,
-     "h": 66,
+     "x": 256,
+     "y": 334,
+     "w": 110,
+     "h": 32,
      "style": {
       "color": "#F4F0E6",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
-      "fontSize": "56px",
+      "fontSize": "20px",
       "fontWeight": 600,
-      "lineHeight": "1"
+      "lineHeight": "1",
+      "textAlign": "right"
      },
      "material": [],
-     "text": "0.7",
+     "text": "−0.7 EV",
      "action": null
     },
     {
@@ -1569,7 +1607,7 @@
      "w": 160,
      "h": 16,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "11px",
       "letterSpacing": "0.08em"
@@ -1584,8 +1622,8 @@
      "type": "chip",
      "x": 24,
      "y": 552,
-     "w": 96,
-     "h": 30,
+     "w": 110,
+     "h": 36,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -1603,10 +1641,10 @@
      "id": "m1",
      "name": "材质片",
      "type": "chip",
-     "x": 128,
+     "x": 140,
      "y": 552,
-     "w": 96,
-     "h": 30,
+     "w": 110,
+     "h": 36,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -1624,10 +1662,10 @@
      "id": "m2",
      "name": "材质片",
      "type": "chip",
-     "x": 232,
+     "x": 256,
      "y": 552,
-     "w": 96,
-     "h": 30,
+     "w": 110,
+     "h": 36,
      "style": {
       "background": "rgba(255,255,255,.07)",
       "border": "1px solid rgba(255,255,255,.16)",
@@ -1646,7 +1684,7 @@
      "name": "开始采集",
      "type": "button",
      "x": 24,
-     "y": 620,
+     "y": 608,
      "w": 342,
      "h": 54,
      "style": {
@@ -1666,13 +1704,12 @@
      "id": "axis",
      "name": "光谱轴",
      "type": "rect",
-     "x": 300,
-     "y": 706,
-     "w": 80,
+     "x": 24,
+     "y": 687,
+     "w": 20,
      "h": 2,
      "style": {
       "background": "#FF7A3D",
-      "transform": "rotate(8deg)",
       "opacity": 0.9
      },
      "material": [],
@@ -1683,15 +1720,15 @@
      "id": "hint",
      "name": "提示",
      "type": "text",
-     "x": 150,
-     "y": 690,
-     "w": 216,
-     "h": 18,
+     "x": 52,
+     "y": 678,
+     "w": 314,
+     "h": 20,
      "style": {
-      "color": "#59606E",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "11px",
-      "textAlign": "right"
+      "textAlign": "left"
      },
      "material": [],
      "text": "按住屏幕 2 秒可锁定白平衡",
@@ -1702,14 +1739,15 @@
      "name": "取消",
      "type": "text",
      "x": 24,
-     "y": 716,
-     "w": 300,
-     "h": 20,
+     "y": 704,
+     "w": 342,
+     "h": 44,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px",
-      "textAlign": "right"
+      "textAlign": "center",
+      "lineHeight": "44px"
      },
      "material": [],
      "text": "取消",
@@ -1751,12 +1789,13 @@
      "name": "返回",
      "type": "iconbutton",
      "x": 12,
-     "y": 36,
+     "y": 32,
      "w": 44,
      "h": 44,
      "style": {
       "background": "transparent",
-      "color": "#F4F0E6"
+      "color": "#F4F0E6",
+      "fontSize": "22px"
      },
      "material": [],
      "text": "‹",
@@ -1766,18 +1805,19 @@
      "id": "kicker",
      "name": "眉标",
      "type": "text",
-     "x": 24,
-     "y": 40,
-     "w": 240,
-     "h": 18,
+     "x": 64,
+     "y": 44,
+     "w": 262,
+     "h": 24,
      "style": {
-      "color": "#8B93A3",
+      "color": "#F4F0E6",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
-      "fontSize": "11px",
-      "letterSpacing": "0.12em"
+      "fontSize": "16px",
+      "letterSpacing": "0.12em",
+      "textAlign": "center"
      },
      "material": [],
-     "text": "设置 / REFRACT · 1.0",
+     "text": "设置",
      "action": null
     },
     {
@@ -1785,18 +1825,18 @@
      "name": "版本号",
      "type": "text",
      "x": 24,
-     "y": 62,
-     "w": 140,
-     "h": 66,
+     "y": 620,
+     "w": 120,
+     "h": 44,
      "style": {
       "color": "#F4F0E6",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
-      "fontSize": "56px",
+      "fontSize": "28px",
       "fontWeight": 600,
       "lineHeight": "1"
      },
      "material": [],
-     "text": "1.0",
+     "text": "1.7.1",
      "action": null
     },
     {
@@ -1804,11 +1844,11 @@
      "name": "分区",
      "type": "text",
      "x": 24,
-     "y": 132,
+     "y": 104,
      "w": 200,
-     "h": 18,
+     "h": 22,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "11px",
       "letterSpacing": "0.08em"
@@ -1822,7 +1862,7 @@
      "name": "设置行1",
      "type": "row",
      "x": 24,
-     "y": 158,
+     "y": 136,
      "w": 342,
      "h": 56,
      "style": {
@@ -1838,7 +1878,7 @@
      "name": "设置行2",
      "type": "row",
      "x": 24,
-     "y": 214,
+     "y": 192,
      "w": 342,
      "h": 56,
      "style": {
@@ -1854,7 +1894,7 @@
      "name": "设置行3",
      "type": "row",
      "x": 24,
-     "y": 270,
+     "y": 248,
      "w": 342,
      "h": 56,
      "style": {
@@ -1870,11 +1910,11 @@
      "name": "分区2",
      "type": "text",
      "x": 24,
-     "y": 356,
+     "y": 336,
      "w": 200,
-     "h": 18,
+     "h": 22,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "11px",
       "letterSpacing": "0.08em"
@@ -1888,7 +1928,7 @@
      "name": "主题卡",
      "type": "rect",
      "x": 24,
-     "y": 382,
+     "y": 364,
      "w": 342,
      "h": 112,
      "style": {
@@ -1908,7 +1948,7 @@
      "name": "主题色块",
      "type": "rect",
      "x": 40,
-     "y": 398,
+     "y": 380,
      "w": 78,
      "h": 80,
      "style": {
@@ -1927,7 +1967,7 @@
      "name": "主题名",
      "type": "text",
      "x": 136,
-     "y": 404,
+     "y": 386,
      "w": 180,
      "h": 24,
      "style": {
@@ -1945,11 +1985,11 @@
      "name": "主题说明",
      "type": "text",
      "x": 136,
-     "y": 430,
+     "y": 412,
      "w": 190,
      "h": 44,
      "style": {
-      "color": "#8B93A3",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "13px",
       "lineHeight": "1.5"
@@ -1963,12 +2003,11 @@
      "name": "光谱轴",
      "type": "rect",
      "x": 24,
-     "y": 520,
-     "w": 140,
-     "h": 2,
+     "y": 504,
+     "w": 24,
+     "h": 3,
      "style": {
       "background": "#FF7A3D",
-      "transform": "rotate(-8deg)",
       "opacity": 0.9
      },
      "material": [],
@@ -1979,9 +2018,9 @@
      "id": "divider",
      "name": "分隔",
      "type": "rect",
-     "x": 24,
-     "y": 528,
-     "w": 342,
+     "x": 48,
+     "y": 505,
+     "w": 318,
      "h": 1,
      "style": {
       "background": "rgba(255,255,255,.13)"
@@ -1994,10 +2033,10 @@
      "id": "stamp",
      "name": "印记",
      "type": "rect",
-     "x": 318,
-     "y": 540,
-     "w": 44,
-     "h": 44,
+     "x": 24,
+     "y": 688,
+     "w": 8,
+     "h": 8,
      "style": {
       "background": "#FF7A3D",
       "borderRadius": "0px"
@@ -2010,18 +2049,19 @@
      "id": "ver",
      "name": "版本",
      "type": "text",
-     "x": 24,
-     "y": 618,
-     "w": 280,
-     "h": 18,
+     "x": 156,
+     "y": 628,
+     "w": 210,
+     "h": 24,
      "style": {
-      "color": "#59606E",
+      "color": "#ACB6C7",
       "fontFamily": "Consolas,\"JetBrains Mono\",monospace",
       "fontSize": "11px",
-      "letterSpacing": "0.06em"
+      "letterSpacing": "0.06em",
+      "textAlign": "right"
      },
      "material": [],
-     "text": "REFRACT 1.0 · 5 屏 / 14 族材质",
+     "text": "REFRACT · 14 族材质",
      "action": null
     },
     {
@@ -2029,8 +2069,8 @@
      "name": "重置",
      "type": "button",
      "x": 24,
-     "y": 600,
-     "w": 160,
+     "y": 536,
+     "w": 342,
      "h": 48,
      "style": {
       "background": "transparent",
@@ -2046,12 +2086,12 @@
      "id": "foot",
      "name": "脚注",
      "type": "text",
-     "x": 24,
-     "y": 700,
-     "w": 342,
-     "h": 18,
+     "x": 42,
+     "y": 684,
+     "w": 324,
+     "h": 20,
      "style": {
-      "color": "#59606E",
+      "color": "#ACB6C7",
       "fontFamily": "\"PingFang SC\",\"Microsoft YaHei\",sans-serif",
       "fontSize": "11px"
      },

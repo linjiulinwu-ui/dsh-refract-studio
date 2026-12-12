@@ -16,8 +16,8 @@ window.__ModuleLoader__.load({
         background: 'transparent', color: 'var(--dsw-alias-label-secondary)', fontSize: 11,
         fontWeight: 600, cursor: 'pointer', letterSpacing: '.02em', whiteSpace: 'nowrap',
       },
-      wrap: { position: 'relative', height: '100%', minHeight: 0, display: 'flex', background: '#f1eee9' },
-      iframe: { width: '100%', height: '100%', border: 0, display: 'block', background: '#f1eee9' },
+      wrap: { position: 'relative', height: '100%', minHeight: 0, display: 'flex', flex: '1 1 auto', background: '#f1eee9' },
+      iframe: { width: '100%', height: '100%', minHeight: 0, border: 0, display: 'block', flex: '1 1 auto', background: '#f1eee9' },
       loading: {
         position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
         color: '#67646e', fontSize: 12, background: '#f1eee9', pointerEvents: 'none',

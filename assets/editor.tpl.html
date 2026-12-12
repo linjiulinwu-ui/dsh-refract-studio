@@ -2,96 +2,84 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>折光 REFRACT · 编辑器</title>
 <style id="ui-baseline">__BASELINE__</style>
 <style>
-:root{
-  --chrome:var(--mm-surface);--chrome2:var(--mm-paper);
-  --edge:var(--mm-line);--txt:var(--mm-ink);--dim:var(--mm-muted);
-  --acc:var(--mm-focus);--ok:var(--mm-cocoa-light);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family:var(--mm-font);overflow:hidden;-webkit-font-smoothing:antialiased}
-#app{display:grid;grid-template-rows:56px 46px 1fr 32px;grid-template-columns:224px 1fr 284px;grid-template-areas:"top top top" "cmd cmd cmd" "left canvas right" "status status status";height:100vh;background:var(--mm-paper)}
-#top{grid-area:top;display:flex;align-items:center;gap:9px;padding:0 20px;background:var(--mm-surface);border-bottom:1px solid var(--mm-line)}
-#top .brand{display:inline-flex;align-items:center;font-size:11px;letter-spacing:.2em;color:var(--mm-cocoa);font-weight:var(--mm-weight-title);margin-right:4px;white-space:nowrap}
-#top .brand::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mm-caramel);margin-right:9px}
-#tabs{display:flex;gap:5px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
-#tabs::-webkit-scrollbar{display:none}
-.tab{font-size:11px;line-height:1;padding:9px 12px;border:1px solid transparent;border-radius:var(--mm-radius-pill);color:var(--mm-muted);cursor:pointer;white-space:nowrap;background:transparent;transition:background var(--mm-fast),color var(--mm-fast),border-color var(--mm-fast)}
-.tab:hover{background:var(--mm-caramel-light);color:var(--mm-ink)}
-.tab.on{color:var(--mm-paper);background:var(--mm-cocoa);border-color:var(--mm-cocoa);font-weight:600}
-.btn{font-family:var(--mm-font);font-size:11px;line-height:1;padding:9px 12px;border:1px solid var(--mm-line);border-radius:var(--mm-radius-pill);background:var(--mm-surface);color:var(--mm-ink);cursor:pointer;white-space:nowrap;text-decoration:none;transition:background var(--mm-fast),border-color var(--mm-fast),color var(--mm-fast)}
-#top .btn{padding:8px 11px}
-.btn:hover{border-color:var(--mm-caramel);background:var(--mm-caramel-light)}
-.btn.pri{background:var(--mm-cocoa);color:var(--mm-surface);border-color:var(--mm-cocoa);font-weight:600}
-.btn.pri:hover{background:var(--mm-cocoa-light);border-color:var(--mm-cocoa-light);color:var(--mm-surface)}
-#cmdbar{grid-area:cmd;display:flex;align-items:center;gap:10px;padding:0 20px;background:#f7f2ec;border-bottom:1px solid var(--mm-line)}
-#cmdbar .cmd-ico{font-family:Consolas,monospace;color:var(--mm-cocoa-light);font-size:13px}
-#cmd{flex:1;height:32px;background:var(--mm-surface);border:1px solid var(--mm-line);border-radius:var(--mm-radius-pill);color:var(--mm-ink);padding:0 16px;font-size:12px;font-family:var(--mm-font);outline:none;transition:border-color var(--mm-fast),box-shadow var(--mm-fast)}
-#cmd::placeholder{color:#756f66}
-#cmd:focus{border-color:var(--mm-focus);box-shadow:0 0 0 3px rgba(128,84,47,.12)}
-#cmdTip{font-size:10px;color:var(--mm-muted);letter-spacing:.02em;white-space:nowrap}
-#left{grid-area:left;background:#faf7f1;border-right:1px solid var(--mm-line);overflow:auto;padding:18px 14px 24px}
-#left h3,#right h3{font-size:10px;letter-spacing:.16em;color:var(--mm-muted);margin:18px 0 8px;font-weight:600}
-#left h3:first-child,#right h3:first-child{margin-top:0}
-#pages,#layers{display:grid;gap:2px}
-.lay{display:flex;align-items:center;gap:8px;font-size:11px;padding:7px 9px;border-radius:9px;color:var(--mm-muted);cursor:pointer;white-space:nowrap;overflow:hidden;transition:background var(--mm-fast),color var(--mm-fast)}
-.lay:hover{background:var(--mm-caramel-light);color:var(--mm-ink)}
-.lay.on{background:var(--mm-surface);color:var(--mm-ink);font-weight:600;box-shadow:0 1px 0 var(--mm-line)}
-.lay i{width:7px;height:7px;border-radius:50%;background:var(--mm-line);flex:none}
-.lay.on i{background:var(--mm-caramel)}
-.comp{display:flex;justify-content:space-between;font-size:11px;padding:5px 9px;color:var(--mm-muted)}
-.comp b{color:var(--mm-ink);font-weight:600}
-#canvas{grid-area:canvas;position:relative;overflow:hidden;background:radial-gradient(120% 85% at 50% 0%,#fcfaf6 0%,var(--mm-paper) 48%,#e8e2d8 100%)}
-#stage{position:absolute;left:0;top:0;transform-origin:0 0}
-#frame{position:relative;width:390px;height:760px;overflow:hidden;border-radius:24px;outline:1px solid var(--mm-line);box-shadow:0 28px 80px rgba(64,50,36,.15),0 2px 8px rgba(64,50,36,.08)}
+__WORKSPACE_CSS__
 .t-image{overflow:hidden}
 .t-image img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 #sel{position:absolute;border:2px solid var(--acc);pointer-events:none;display:none;z-index:50;box-shadow:0 0 0 1px rgba(255,255,255,.65)}
 #sel .h{position:absolute;width:10px;height:10px;background:var(--mm-surface);border:1.5px solid var(--acc);border-radius:50%;pointer-events:all}
 .h.tl{left:-6px;top:-6px;cursor:nwse-resize}.h.tr{right:-6px;top:-6px;cursor:nesw-resize}
 .h.bl{left:-6px;bottom:-6px;cursor:nesw-resize}.h.br{right:-6px;bottom:-6px;cursor:nwse-resize}
-#right{grid-area:right;background:#faf7f1;border-left:1px solid var(--mm-line);overflow:auto;padding:18px 16px 24px}
-.row{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center;margin-bottom:8px}
-.row label{font-size:10px;color:var(--mm-muted);letter-spacing:.03em}
-.row input,.row select,.row textarea{width:100%;background:var(--mm-surface);border:1px solid var(--mm-line);color:var(--mm-ink);font-size:11px;padding:7px 9px;border-radius:10px;font-family:var(--mm-font);outline:none;transition:border-color var(--mm-fast),box-shadow var(--mm-fast)}
-.row input:focus,.row select:focus,.row textarea:focus{border-color:var(--mm-focus);box-shadow:0 0 0 3px rgba(128,84,47,.1)}
-.row textarea{grid-column:1 / -1;height:64px;resize:vertical}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#mats .btn{font-size:10px;padding:8px 5px;border-radius:10px;overflow:hidden;text-overflow:ellipsis}
-#status{grid-area:status;display:flex;align-items:center;gap:18px;padding:0 20px;font-size:10px;color:var(--mm-muted);background:var(--mm-surface);border-top:1px solid var(--mm-line);letter-spacing:.02em}
-#status b{color:var(--mm-ink);font-weight:600}
-.saved{color:var(--mm-cocoa-light)}
-#toast{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);background:var(--mm-surface);border:1px solid var(--mm-line);color:var(--mm-ink);font-size:12px;padding:10px 18px;border-radius:var(--mm-radius-pill);box-shadow:0 12px 36px rgba(64,50,36,.16);opacity:0;transition:opacity .2s;pointer-events:none}
-#toast.on{opacity:1}
-#mLeft,#mRight,#scrim,.xbtn{display:none}
-.xbtn{position:absolute;top:10px;right:10px;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid var(--mm-line);border-radius:var(--mm-radius-pill);background:var(--mm-surface);color:var(--mm-ink);font-size:16px;line-height:1;cursor:pointer;z-index:2}
-@media (max-width:1150px){#top .brand{display:none}}
-@media (max-width:1080px){#cmdTip{display:none}}
-@media (max-width:1080px){
-  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 44px 1fr 28px;grid-template-areas:"top" "cmd" "canvas" "status"}
-  #top{flex-wrap:wrap;gap:6px;padding:8px 12px;align-content:center}
-  #tabs{flex:1 0 100%;order:1;padding-bottom:2px}
-  #top .btn{order:2}
-  #addRect,#addText,#addImage,#dup,#del,#impBtn,#imp{display:none}
-  #mLeft,#mRight{display:inline-flex;align-items:center;justify-content:center}
-  #cmdbar{padding:0 12px;gap:8px}
-  #cmd{min-width:0;padding:0 12px}
-  #left,#right{display:none;position:fixed;top:0;bottom:0;z-index:101;width:min(320px,88vw);padding:18px 14px 24px;overflow:auto;background:#faf7f1;box-shadow:0 24px 70px rgba(64,50,36,.22)}
-  #left.on{display:block;left:0;border-right:1px solid var(--mm-line)}
-  #right.on{display:block;right:0;border-left:1px solid var(--mm-line)}
-  #scrim{position:fixed;inset:0;z-index:100;background:rgba(32,29,37,.24);backdrop-filter:blur(2px)}
-  #scrim.on{display:block}
-  .xbtn{display:flex}
-  #left h3:first-child,#right h3:first-child{margin-top:2px}
-  #status{gap:10px;padding:0 12px;overflow:hidden;white-space:nowrap}
-  #status span:nth-child(5){display:none}
-  #toast{bottom:40px;max-width:calc(100vw - 32px);text-align:center}
+/* project library — a calm shelf above the canvas, not another page */
+#projects{position:fixed;inset:0;z-index:180;display:none;overflow:auto;padding:38px clamp(18px,5vw,68px) 56px;background:
+radial-gradient(112% 62% at 92% 0%,rgba(230,180,125,.24) 0%,rgba(230,180,125,0) 56%),
+radial-gradient(100% 50% at 4% 14%,rgba(242,224,205,.8) 0%,rgba(242,224,205,0) 64%),
+linear-gradient(180deg,#fcf8f2 0%,#f3ece3 100%);color:var(--mm-ink)}
+#projects.on{display:block}
+.proj-shell{max-width:1180px;margin:0 auto}
+.proj-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--mm-line);padding-bottom:24px}
+.proj-kicker{font-size:10px;letter-spacing:.22em;color:var(--mm-focus);font-weight:700;margin-bottom:10px}
+.proj-head h1{margin:0;font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(30px,4vw,46px);font-weight:600;line-height:1.08;letter-spacing:-.03em}
+.proj-head p{margin:10px 0 0;font-size:12px;color:var(--mm-muted);line-height:1.7;max-width:440px}
+.proj-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:16px;margin-top:28px}
+.proj-card{position:relative;background:rgba(255,255,255,.82);border:1px solid rgba(227,221,212,.94);border-radius:24px;padding:13px;box-shadow:0 14px 34px -22px rgba(64,50,36,.3);transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer;min-width:0}
+.proj-card:hover{transform:translateY(-3px);border-color:var(--mm-caramel);box-shadow:0 22px 42px -22px rgba(64,50,36,.38)}
+.proj-cover{height:220px;border-radius:18px;overflow:hidden;background:var(--mm-paper);position:relative;margin-bottom:14px}
+.proj-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(24,23,21,.13));pointer-events:none}
+.proj-mini{position:absolute;left:50%;top:0;transform-origin:top center;pointer-events:none}
+.proj-card h2{margin:0;font-size:17px;font-weight:650;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proj-kind{font-size:10px;letter-spacing:.08em;color:var(--mm-focus);margin-top:5px;min-height:14px}
+.proj-stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.proj-stat{font-size:10px;color:var(--mm-muted);border:1px solid var(--mm-line);border-radius:999px;padding:4px 8px;background:rgba(255,255,255,.5)}
+.proj-stat b{color:var(--mm-ink);font-weight:650}
+.proj-palette{display:flex;align-items:center;gap:5px;margin-top:12px;min-height:16px}
+.proj-sw{width:13px;height:13px;border-radius:50%;border:1px solid rgba(64,50,36,.12)}
+.proj-palette span{font-size:10px;color:var(--mm-muted);margin-left:2px}
+.proj-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--mm-line)}
+.proj-actions .btn{font-size:10px;padding:7px 9px}
+.proj-actions .btn.danger{color:var(--mm-danger);border-color:rgba(129,62,47,.2)}
+.proj-actions .btn.danger:hover{background:rgba(129,62,47,.08);border-color:rgba(129,62,47,.4)}
+.proj-new{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:372px;border:1px dashed rgba(128,84,47,.35);background:rgba(255,255,255,.32);box-shadow:none}
+.proj-new:hover{border-color:var(--mm-focus);background:rgba(255,255,255,.64)}
+.proj-new .plus{font-size:30px;line-height:1;color:var(--mm-focus);margin-bottom:10px}
+.proj-new p{margin:8px 0 0;font-size:11px;line-height:1.65;color:var(--mm-muted);max-width:230px}
+.proj-note{margin:26px 0 0;font-size:10px;line-height:1.7;color:var(--mm-muted);border-top:1px solid var(--mm-line);padding-top:14px}
+.proj-empty{padding:40px 0;font-size:12px;color:var(--mm-muted)}
+#projModal{position:fixed;inset:0;z-index:210;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(32,29,37,.30);backdrop-filter:blur(5px)}
+#projModal.on{display:flex}
+.proj-modal-card{width:min(420px,100%);background:#fffaf4;border:1px solid var(--mm-line);border-radius:24px;padding:22px;box-shadow:0 28px 80px rgba(40,29,20,.22)}
+.proj-modal-card .proj-kicker{margin-bottom:8px}
+.proj-modal-card h2{margin:0 0 18px;font-family:"Noto Serif SC","Songti SC",serif;font-size:26px;font-weight:600}
+.proj-modal-card label{display:grid;gap:7px;font-size:10px;letter-spacing:.08em;color:var(--mm-muted);margin-bottom:12px}
+.proj-modal-card input,.proj-modal-card select{width:100%;height:40px;border:1px solid var(--mm-line);border-radius:12px;background:#fff;color:var(--mm-ink);padding:0 12px;font:12px var(--mm-font);outline:none}
+.proj-modal-card input:focus,.proj-modal-card select:focus{border-color:var(--mm-focus);box-shadow:0 0 0 3px rgba(128,84,47,.1)}
+.proj-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.proj-modal-actions .btn{padding:10px 16px;font-size:11px}
+#appPreview{position:fixed;inset:0;z-index:230;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(32,29,37,.36);backdrop-filter:blur(6px)}
+#appPreview.on{display:flex}
+.app-preview-shell{position:relative;width:min(393px,calc(100vw - 32px));height:min(879px,calc(100vh - 44px));min-height:0;background:#faf0eb;border:1px solid rgba(255,255,255,.8);border-radius:30px;overflow:hidden;box-shadow:0 30px 90px rgba(40,29,20,.30)}
+#appFrame{display:block;width:100%;height:100%;border:0;background:#faf0eb}
+.app-preview-close{position:absolute;right:10px;top:10px;z-index:5;width:34px;height:34px;border:1px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(255,253,249,.9);color:#30221F;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(80,50,40,.16)}
+@media (max-width:720px){
+  #appPreview{padding:8px}
+  .app-preview-shell{width:min(393px,calc(100vw - 16px));height:calc(100vh - 16px);min-height:0;border-radius:22px}
+  #appFrame{height:100%}
 }
-@media (min-width:700px) and (max-width:1080px){
-  #addRect,#addText,#addImage,#dup,#del,#impBtn,#imp{display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:720px){
+  #projects{padding:24px 16px 40px}
+  .proj-head h1{font-size:32px}
+  .proj-grid{grid-template-columns:1fr}
+  .proj-card{display:grid;grid-template-columns:min(28vw,112px) minmax(0,1fr);gap:12px;align-items:start}
+  .proj-cover{height:140px;margin:0;grid-row:1 / span 3}
+  .proj-palette{grid-column:2}
+  .proj-actions{grid-column:1/-1}
+  .proj-new{display:flex;min-height:150px}
+  .proj-new .plus{margin-bottom:4px}
 }
 </style>
 <style id="doc-css">__CSS__</style>
@@ -100,39 +88,38 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
 <body>
 <div id="app">
   <div id="top">
-    <span class="brand">REFRACT · EDITOR</span>
-    <div id="tabs"></div>
+    <span class="brand"><svg aria-hidden="true" viewBox="0 0 28 28" fill="currentColor"><path d="M1 24 13 3h5L6 24zm8 0 10-17 3 5-7 12zm9 0 6-10 4 10z"/></svg>REFRACT</span>
+    <button class="btn" id="projectBtn" aria-label="打开项目汇总"><span id="projName"></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="cluster" id="historyTools"><button class="btn" id="undo" title="撤销 Ctrl+Z" aria-label="撤销"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg></button><button class="btn" id="redo" title="重做 Ctrl+Shift+Z" aria-label="重做"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l6 6-6 6m6-6H10a6 6 0 0 0-6 6v2"/></svg></button></div>
     <button class="btn" id="mLeft">图层</button>
     <button class="btn" id="mRight">属性</button>
-    <button class="btn" id="undo" title="Ctrl+Z">↶</button>
-    <button class="btn" id="redo" title="Ctrl+Shift+Z">↷</button>
-    <button class="btn" id="addRect">+ 矩形</button>
-    <button class="btn" id="addText">+ 文字</button>
-    <button class="btn" id="addImage">+ 图片</button>
-    <button class="btn" id="dup">复制</button>
-    <button class="btn" id="del">删除</button>
-    <button class="btn" id="exp">导出 JSON</button>
-    <button class="btn" id="impBtn">导入</button>
+    <button class="btn" id="more" aria-label="更多操作" aria-controls="tools" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h1m6 0h1m6 0h1"/></svg></button>
+    <div id="tools">
+      <div class="cluster"><button class="btn" id="addRect" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/></svg>矩形</button><button class="btn" id="addText" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3m-8-3v16m-4 0h8"/></svg>文字</button><button class="btn" id="addImage" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.2"/></svg>图片</button></div>
+      <div class="cluster"><button class="btn" id="dup" >复制</button><button class="btn" id="del" >删除</button></div>
+      <div class="cluster"><button class="btn" id="frontendBtn" hidden>前端</button><button class="btn" id="impBtn" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>导入</button><button class="btn" id="exp" ><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出 JSON</button></div>
+    </div>
     <input type="file" id="imp" accept=".json" hidden>
     <input type="file" id="img" accept="image/*" hidden>
-    <a class="btn pri" href="prototype.html" target="_blank">▶ 原型</a>
+    <a class="btn pri" id="protoLink" href="prototype.html" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8z"/></svg>原型</a>
   </div>
   <div id="cmdbar">
-    <span class="cmd-ico">⌘</span>
-    <input id="cmd" placeholder="说人话调一下：标题再大一点 / 底栏高一点 / 搜索框宽一些">
+    <span class="cmd-ico">&gt;_</span>
+    <input id="cmd" aria-label="编辑指令" placeholder="输入指令，如「标题再大一点」">
     <button class="btn pri" id="cmdGo">执行</button>
-    <span id="cmdTip">目标=当前页 · 自动选中 · 可撤销</span>
   </div>
   <div id="left">
     <button class="xbtn" id="leftClose" aria-label="关闭图层面板">×</button>
-    <h3>页面</h3>
-    <div id="pages"></div>
-    <h3>图层</h3>
+    <h3>页面<b id="pageCount"></b></h3>
+    <nav id="tabs" aria-label="页面"></nav>
+    <h3 id="layerHead">图层<b id="layerCount"></b></h3>
+    <div class="split" id="stackActions">
+      <button class="btn" type="button" id="groupRow" title="Shift 多选图层后一起放入容器">横排容器</button>
+      <button class="btn" type="button" id="groupColumn" title="Shift 多选图层后一起放入容器">竖排容器</button>
+    </div>
     <div id="layers"></div>
-    <h3 id="compsTitle">组件</h3>
-    <div id="comps"></div>
   </div>
-  <div id="canvas">
+  <div id="canvas" tabindex="-1">
     <div id="stage">
       <div id="frame"></div>
       <div id="sel"><div class="h tl" data-h="tl"></div><div class="h tr" data-h="tr"></div><div class="h bl" data-h="bl"></div><div class="h br" data-h="br"></div></div>
@@ -140,34 +127,120 @@ html,body{height:100%;background:var(--mm-paper);color:var(--mm-ink);font-family
   </div>
   <div id="right">
     <button class="xbtn" id="rightClose" aria-label="关闭属性面板">×</button>
-    <h3>属性</h3>
+    <h3><span id="propTitle">页面属性</span><b id="propType"></b></h3>
+    <section id="overview">
+      <h2 id="pageName"></h2>
+      <div class="meta" id="dimensions"></div>
+      <div class="meta"><i id="swatch"></i><span id="pageColor"></span></div>
+      <h3 id="compsTitle">图层统计</h3>
+      <div id="comps"></div>
+    </section>
+    <section id="inspector" hidden>
     <div class="split">
-      <div class="row"><label>x</label><input id="px" type="number"></div>
-      <div class="row"><label>y</label><input id="py" type="number"></div>
-      <div class="row"><label>w</label><input id="pw" type="number"></div>
-      <div class="row"><label>h</label><input id="ph" type="number"></div>
+      <div class="row"><label for="px">X</label><input id="px" type="number"></div>
+      <div class="row"><label for="py">Y</label><input id="py" type="number"></div>
+      <div class="row"><label for="pw">W</label><input id="pw" type="number"></div>
+      <div class="row"><label for="ph">H</label><input id="ph" type="number"></div>
     </div>
-    <div class="row"><label>圆角</label><input id="prad" type="number"></div>
-    <div class="row"><label>不透明</label><input id="pop" type="number" step="0.01" min="0" max="1"></div>
-    <div class="row"><label>填充</label><input id="pfill" type="text"></div>
-    <div class="row"><label>字号</label><input id="pfs" type="number"></div>
-    <div class="row"><label>字重</label><select id="pfw"><option>400</option><option>500</option><option>600</option><option>700</option></select></div>
-    <div class="row"><label>字色</label><input id="pcolor" type="text"></div>
-    <div class="row"><label>文本</label><textarea id="ptext"></textarea></div>
-    <h3>材质</h3>
-    <div id="mats" class="split" style="grid-template-columns:1fr 1fr"></div>
-    <h3>动作（原型热区）</h3>
-    <div class="row"><label>跳转</label><select id="pact"></select></div>
-    <p style="font-size:10px;color:var(--mm-muted);line-height:1.7;margin-top:14px">滚轮缩放 · 空格拖动画布 · 方向键微移（Shift=8pt）· Ctrl+Z 撤销</p>
+    <div class="row"><label for="prad">圆角</label><input id="prad" type="number"></div>
+    <div class="row"><label for="pop">不透明</label><input id="pop" type="number" step="0.01" min="0" max="1"></div>
+    <div class="row"><label for="pfill">填充</label><input id="pfill" type="text"></div>
+    <div id="typography"><h3>文字</h3>
+    <div class="row"><label for="pfs">字号</label><input id="pfs" type="number"></div>
+    <div class="row"><label for="pfw">字重</label><select id="pfw"><option>400</option><option>500</option><option>600</option><option>700</option></select></div>
+    <div class="row"><label for="pcolor">字色</label><input id="pcolor" type="text"></div>
+    <div class="row"><label for="ptext">文本</label><textarea id="ptext" maxlength="2000"></textarea></div></div>
+    <h3>自动布局</h3>
+    <div class="row"><label for="stackParent">容器</label><select id="stackParent"></select></div>
+    <div id="stackItemProps" hidden>
+      <div class="row"><label for="stackWidth">宽度</label><select id="stackWidth"><option value="fixed">固定</option><option value="fill">填满容器</option><option value="hug">随内容</option></select></div>
+      <div class="row"><label for="stackHeight">高度</label><select id="stackHeight"><option value="fixed">固定</option><option value="fill">填满容器</option><option value="hug">随内容</option></select></div>
+      <div class="split" id="stackOrder"><button class="btn" type="button" id="stackEarlier">前移</button><button class="btn" type="button" id="stackLater">后移</button></div>
+    </div>
+    <div id="stackProps" hidden>
+      <div class="row"><label for="stackDirection">方向</label><select id="stackDirection"><option value="row">横排</option><option value="column">竖排</option></select></div>
+      <div class="row"><label for="stackGap">间距</label><input id="stackGap" type="number" min="0" max="120"></div>
+      <div class="row"><label for="stackPadX">左右留白</label><input id="stackPadX" type="number" min="0" max="120"></div>
+      <div class="row"><label for="stackPadY">上下留白</label><input id="stackPadY" type="number" min="0" max="120"></div>
+      <div class="row"><label for="stackAlign">对齐</label><select id="stackAlign"><option value="start">起边</option><option value="center">居中</option><option value="end">末边</option></select></div>
+      <div class="row"><label for="stackJustify">分布</label><select id="stackJustify"><option value="start">起边</option><option value="center">居中</option><option value="end">末边</option><option value="space-between">两端均布</option></select></div>
+      <div class="row"><label for="stackScroll">溢出</label><select id="stackScroll"><option value="visible">可见</option><option value="scroll">竖向滚动</option></select></div>
+    </div>
+    <div id="relationProps"><h3>布局关系</h3>
+    <div class="row"><label for="panchor">参照</label><select id="panchor"></select></div>
+    <div class="row"><label for="pposition">位置</label><select id="pposition"><option value="right">右侧</option><option value="below">下方</option><option value="cover">重合</option><option value="inside-left">内部靠左</option><option value="inside-right">内部靠右</option></select></div>
+    <div class="row"><label for="pgap">间距</label><input id="pgap" type="number" min="0" max="120"></div>
+    <div class="row"><label for="palign">对齐</label><select id="palign"><option value="start">起边</option><option value="center">居中</option><option value="end">末边</option></select></div>
+    <div class="row"><label for="pmatch">尺寸</label><select id="pmatch"><option value="no">独立</option><option value="yes">同宽 / 同高</option></select></div>
+    </div>
+    <details><summary>材质</summary>
+    <div id="mats" class="split" ></div></details>
+    <h3>原型</h3>
+    <div class="row"><label for="pact">跳转</label><select id="pact"></select></div>
+    </section>
+    <details><summary>设计规则</summary>
+    <div id="designRules">
+      <p id="noExplanatoryCopy">__NO_EXPLANATORY_COPY__</p>
+      <p><b>布局关系</b> · 用参照、间距和对齐组织同组元素</p>
+      <p><b>8px 基数</b> · 间距只用 8 / 16 / 24</p>
+      <p><b>一条中线</b> · 右缘动作统一 44×44 盒，中心对齐</p>
+      <p><b>数字</b> · tabular-nums，同一基线</p>
+      <p><b>触控</b> · 44×44；焦点环 4px 可见</p>
+      <p><b>层级</b> · 靠字号、字重、间距，不靠阴影堆叠</p>
+    </div>
+    </details>
   </div>
-  <div id="status"><span>页 <b id="sPage">-</b></span><span>层 <b id="sLayers">-</b></span><span>缩放 <b id="sZoom">100%</b></span><span id="sSaved" class="saved">已自动保存</span><span>模型 <b>refract/design@1</b></span></div>
+  <div id="status"><span><b id="sPage"></b></span><span class="count"><b id="sLayers"></b> 层</span><button id="fit" title="适应画布">适应 <b id="sZoom"></b></button><span id="sSaved" role="status"></span></div>
 </div>
 <div id="scrim"></div>
+<section id="projects" aria-label="项目汇总">
+  <div class="proj-shell">
+    <header class="proj-head">
+      <div>
+        <div class="proj-kicker">REFRACT / PROJECT LIBRARY</div>
+        <h1>项目汇总</h1>
+      </div>
+      <div class="proj-tools">
+        <button class="btn" id="projClose" type="button">返回编辑</button>
+        <button class="btn pri" id="projNew" type="button">+ 新建项目</button>
+      </div>
+    </header>
+    <div class="proj-grid" id="projGrid"></div>
+  </div>
+</section>
+<div id="projModal" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+  <form class="proj-modal-card" id="projForm">
+    <div class="proj-kicker">REFRACT / PROJECT</div>
+    <h2 id="projModalTitle">新建项目</h2>
+    <label>项目名称
+      <input id="projNameInput" maxlength="40" autocomplete="off" placeholder="例如：新的产品 App" required>
+    </label>
+    <label id="projSeedWrap">起始方式
+      <select id="projSeed">
+        <option value="blank">空白画布 · 1 屏</option>
+        <option value="copy">复制当前项目</option>
+      </select>
+    </label>
+    <div class="proj-modal-actions">
+      <button class="btn" id="projCancel" type="button">取消</button>
+      <button class="btn pri" id="projSubmit" type="submit">创建项目</button>
+    </div>
+  </form>
+</div>
+<div id="appPreview" aria-label="可绑定前端预览">
+  <div class="app-preview-shell">
+    <button class="app-preview-close" id="appClose" type="button" aria-label="关闭前端预览">×</button>
+    <iframe id="appFrame" title="猫猫可绑定前端" sandbox="allow-scripts allow-same-origin"></iframe>
+  </div>
+</div>
 <div id="toast"></div>
 <script>
 __SANITIZE__
+__LAYOUT_DOM__
 __TUNE_CORE__
 const MODEL = __MODEL__;
+const JIANDU = __JIANDU__;
+const HAS_APP = __HAS_APP__;
 const DOC_CSS = document.getElementById('doc-css').textContent;
 const CSS_KEYS = { fontFamily:'font-family', fontSize:'font-size', fontWeight:'font-weight', lineHeight:'line-height', letterSpacing:'letter-spacing', borderRadius:'border-radius', boxShadow:'box-shadow', clipPath:'clip-path', mixBlendMode:'mix-blend-mode', backgroundBlendMode:'background-blend-mode', backdropFilter:'backdrop-filter', textAlign:'text-align' };
 const kebab = (k) => CSS_KEYS[k] || k.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
@@ -176,9 +249,306 @@ const maoFirst = state.pages.filter(p => String(p.id).indexOf('mao-') === 0);
 const shownPages = maoFirst.concat(state.pages.filter(p => String(p.id).indexOf('mao-') !== 0));
 let pageId = (shownPages[0] || state.pages[0]).id;
 let selId = null;
+let groupedSelection = new Set();
+let layerNodes = new Map();
 let zoom = 1, panX = 0, panY = 0;
 let undoStack = [], redoStack = [];
 let dirty = false;
+
+// ---- project layer: one design document per project, persisted locally ----
+const PROJECTS_KEY = 'refract-projects-v1';
+const PROJECT_PREFIX = 'refract-project-v1:';
+const CURRENT_PROJECT_KEY = 'refract-current-project';
+let projects = [];
+let currentProjectId = null;
+let projectModalMode = 'create';
+let projectModalId = null;
+
+const nowISO = () => new Date().toISOString();
+const readJSON = (key) => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (err) { return null; } };
+const writeJSON = (key, value) => {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch (err) { toast('本地存储不可用或已满：请导出 JSON 备份'); return false; }
+};
+function normalizeProjectDesign(raw) {
+  const clean = sanitizeDesign(raw);
+  const byPage = new Map((raw.pages || []).map(p => [p.id, p]));
+  for (const page of clean.pages) {
+    const sourcePage = byPage.get(page.id);
+    if (!sourcePage) continue;
+    for (const layer of page.layers) {
+      const source = (sourcePage.layers || []).find(l => l.id === layer.id);
+      if (source && typeof source.toast === 'string') layer.toast = source.toast.slice(0, LIMITS.maxText);
+    }
+  }
+  return clean;
+}
+function blankDesign(name) {
+  return normalizeProjectDesign({
+    format: 'refract/design@1',
+    pages: [{
+      id: 'p-home', level: 1, name: '首页',
+      frame: { w: 390, h: 872, bg: '#F7F2EA' },
+      layers: [
+        { id: 'p-bg', name: '底', type: 'rect', x: 0, y: 0, w: 390, h: 872, style: { background: '#F7F2EA' }, material: [], text: null, action: null },
+        { id: 'p-title', name: '标题', type: 'text', x: 24, y: 64, w: 342, h: 44, style: { color: '#30221F', fontFamily: '"Noto Serif SC","Songti SC",serif', fontSize: '32px', fontWeight: '600', lineHeight: '1.16', letterSpacing: '-0.02em' }, material: [], text: name, action: null },
+      ],
+    }],
+  });
+}
+function projectStats(design) {
+  const pages = design && Array.isArray(design.pages) ? design.pages : [];
+  return {
+    pages: pages.length,
+    layers: pages.reduce((n, p) => n + p.layers.length, 0),
+    actions: pages.reduce((n, p) => n + p.layers.filter(l => l.action).length, 0),
+    texts: pages.reduce((n, p) => n + p.layers.filter(l => l.text).length, 0),
+  };
+}
+function designKey(id) { return PROJECT_PREFIX + id; }
+function readProjectDesign(id) {
+  const raw = readJSON(designKey(id));
+  if (!raw || !Array.isArray(raw.pages) || !raw.pages.length) return null;
+  try { return normalizeProjectDesign(raw); } catch (err) { return null; }
+}
+function saveProjectDesign(id, design) { return writeJSON(designKey(id), design); }
+function projectById(id) { return projects.find(p => p.id === id) || null; }
+function renderProjectButton() {
+  const p = projectById(currentProjectId);
+  $('frontendBtn').hidden = !HAS_APP || currentProjectId !== 'maomao';
+  if ($('projName')) $('projName').textContent = p ? p.name : '未命名';
+  if ($('projectBtn')) $('projectBtn').title = p ? '项目汇总 · ' + p.name : '项目汇总';
+}
+function persistCurrentProject() {
+  if (!currentProjectId) return false;
+  const meta = projectById(currentProjectId);
+  if (!meta) return false;
+  const saved = saveProjectDesign(currentProjectId, state);
+  if (saved) Object.assign(meta, projectStats(state), { updatedAt: nowISO() });
+  const ok = saved && writeJSON(PROJECTS_KEY, projects);
+  dirty = !ok;
+  showSaveStatus(ok);
+  return ok;
+}
+function makeProjectMeta(id, name, design, kind, palette) {
+  return { id, name, kind: kind || '新项目', palette: palette || '待配色', createdAt: nowISO(), updatedAt: nowISO(), ...projectStats(design) };
+}
+function addProject(name, design, kind, palette) {
+  const id = 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  const meta = makeProjectMeta(id, name, design, kind, palette);
+  if (!saveProjectDesign(id, design)) return null;
+  projects.push(meta);
+  if (!writeJSON(PROJECTS_KEY, projects)) {
+    projects.pop();
+    try { localStorage.removeItem(designKey(id)); } catch {}
+    return null;
+  }
+  return id;
+}
+function syncPrototypeLink() {
+  const link = $('protoLink');
+  if (!link) return;
+  const id = currentProjectId || 'maomao';
+  const library = state.pages.some(p => p.id === 'jd-catalog');
+  const route = library ? 'jiandu' : id;
+  const splitExport = /\/editor\.html$/i.test(location.pathname) && HAS_APP && library;
+  const url = new URL(splitExport ? 'jiandu-prototype.html' : 'prototype.html', document.baseURI);
+  url.searchParams.set('project', route);
+  url.searchParams.set('draft', id);
+  link.href = url.href;
+}
+function switchProject(id) {
+  if (id === currentProjectId) { closeProjects(); return; }
+  if (dirty && currentProjectId && !persistCurrentProject()) return;
+  const design = readProjectDesign(id);
+  if (!design) { toast('项目设计读取失败'); return; }
+  state = design;
+  currentProjectId = id;
+  showSaveStatus(true);
+  pageId = orderedPages()[0].id;
+  selId = null;
+  undoStack = []; redoStack = [];
+  try { localStorage.setItem(CURRENT_PROJECT_KEY, id); } catch (err) {}
+  renderAll();
+  renderProjectButton();
+  syncPrototypeLink();
+  closeProjects();
+  fitCanvas();
+  toast('已切换到「' + (projectById(id) || {}).name + '」');
+}
+function openProjects() {
+  if (dirty && currentProjectId && !persistCurrentProject()) return;
+  renderProjectLibrary();
+  $('projects').classList.add('on');
+}
+function closeProjects() { $('projects').classList.remove('on'); }
+function closeProjectModal() { $('projModal').classList.remove('on'); }
+function openProjectModal(mode, id) {
+  projectModalMode = mode;
+  projectModalId = id || null;
+  const isRename = mode === 'rename';
+  $('projModalTitle').textContent = isRename ? '重命名项目' : '新建项目';
+  $('projSubmit').textContent = isRename ? '保存名称' : '创建项目';
+  $('projSeedWrap').style.display = isRename ? 'none' : 'grid';
+  $('projNameInput').value = isRename ? ((projectById(id) || {}).name || '') : '';
+  $('projModal').classList.add('on');
+  setTimeout(() => $('projNameInput').focus(), 40);
+}
+function projectSwatch(palette) {
+  if (palette === '06 豆沙玫瑰') return ['#FAF0EB', '#ECD5CD', '#B87269', '#30221F'];
+  if (palette === '光学橙') return ['#F7F5F2', '#FF6B1A', '#141414', '#FFE7D6'];
+  if (palette === '自定义') return ['#F7F2EA', '#E3D5C8', '#A9744F', '#30221F'];
+  return ['#F1EEE9', '#E6B47D', '#69442D', '#201D25'];
+}
+function createProjectCover(design) {
+  const cover = document.createElement('div');
+  cover.className = 'proj-cover';
+  const first = design && design.pages && (design.pages.find(p => p.id === 'mao-P02') || design.pages[0]);
+  if (!first) return cover;
+  const mini = document.createElement('div');
+  mini.className = 'proj-mini';
+  mini.style.width = first.frame.w + 'px';
+  mini.style.height = first.frame.h + 'px';
+  mini.style.background = safeColor(first.frame.bg || '#F1EEE9');
+  mini.dataset.frameW = String(first.frame.w);
+  mini.dataset.focusTop = first.id === 'mao-P02' ? '140' : '0';
+  mountLayerTree(first, mini, renderLayer);
+  for (const image of mini.querySelectorAll('img')) image.loading = 'eager';
+  cover.appendChild(mini);
+  return cover;
+}
+function fitProjectCover(cover) {
+  const mini = cover && cover.querySelector('.proj-mini');
+  if (!mini) return;
+  const frameW = Number(mini.dataset.frameW) || 390;
+  const focusTop = Number(mini.dataset.focusTop) || 0;
+  const scale = Math.max(.2, cover.clientWidth / frameW);
+  mini.style.transform = 'translateX(-50%) scale(' + scale + ')';
+  mini.style.top = (-focusTop * scale) + 'px';
+}
+function renderProjectLibrary() {
+  const grid = $('projGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const sorted = projects.slice().sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  for (const meta of sorted) {
+    const design = readProjectDesign(meta.id);
+    if (!design) continue;
+    const card = document.createElement('article');
+    card.className = 'proj-card';
+    card.dataset.project = meta.id;
+    card.appendChild(createProjectCover(design));
+    const title = document.createElement('h2'); title.textContent = meta.name;
+    const kind = document.createElement('div'); kind.className = 'proj-kind'; kind.textContent = meta.kind || '设计项目';
+    const stats = document.createElement('div'); stats.className = 'proj-stats';
+    const counts = projectStats(design);
+    [['屏', counts.pages], ['层', counts.layers], ['动作', counts.actions]].forEach(([label, value]) => {
+      const b = document.createElement('span'); b.className = 'proj-stat';
+      const strong = document.createElement('b'); strong.textContent = value; b.append(strong, document.createTextNode(' ' + label));
+      stats.appendChild(b);
+    });
+    const palette = document.createElement('div'); palette.className = 'proj-palette';
+    for (const color of projectSwatch(meta.palette)) {
+      const dot = document.createElement('i'); dot.className = 'proj-sw'; dot.style.background = color; palette.appendChild(dot);
+    }
+    const paletteLabel = document.createElement('span'); paletteLabel.textContent = meta.palette || '待配色'; palette.appendChild(paletteLabel);
+    const actions = document.createElement('div'); actions.className = 'proj-actions';
+    const open = document.createElement('button'); open.type = 'button'; open.className = 'btn pri'; open.textContent = '打开'; open.onclick = (e) => { e.stopPropagation(); switchProject(meta.id); };
+    const duplicate = document.createElement('button'); duplicate.type = 'button'; duplicate.className = 'btn'; duplicate.textContent = '复制'; duplicate.onclick = (e) => { e.stopPropagation(); duplicateProject(meta.id); };
+    const rename = document.createElement('button'); rename.type = 'button'; rename.className = 'btn'; rename.textContent = '重命名'; rename.onclick = (e) => { e.stopPropagation(); openProjectModal('rename', meta.id); };
+    actions.append(open, duplicate, rename);
+    if (projects.length > 1) {
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn danger'; remove.textContent = '删除'; remove.onclick = (e) => { e.stopPropagation(); deleteProject(meta.id); }; actions.appendChild(remove);
+    }
+    card.append(title, kind, stats, palette, actions);
+    card.onclick = () => switchProject(meta.id);
+    grid.appendChild(card);
+  }
+  const add = document.createElement('button'); add.type = 'button'; add.className = 'proj-card proj-new'; add.onclick = () => openProjectModal('create');
+  const plus = document.createElement('span'); plus.className = 'plus'; plus.textContent = '+';
+  const addTitle = document.createElement('h2'); addTitle.textContent = '新建项目';
+  add.append(plus, addTitle);
+  grid.appendChild(add);
+  requestAnimationFrame(() => { for (const cover of grid.querySelectorAll('.proj-cover')) fitProjectCover(cover); });
+}
+function duplicateProject(id) {
+  const source = projectById(id);
+  const design = readProjectDesign(id);
+  if (!source || !design) return toast('项目读取失败');
+  const nextId = addProject(source.name + ' 副本', JSON.parse(JSON.stringify(design)), source.kind, source.palette);
+  if (!nextId) return;
+  renderProjectLibrary();
+  toast('已复制项目');
+}
+function deleteProject(id) {
+  if (projects.length <= 1) return toast('至少保留一个项目');
+  const meta = projectById(id);
+  if (!meta || !confirm('删除「' + meta.name + '」？项目设计会一起删除。')) return;
+  projects = projects.filter(p => p.id !== id);
+  try { localStorage.removeItem(designKey(id)); } catch (err) {}
+  if (currentProjectId === id) {
+    currentProjectId = null;
+    dirty = false;
+    writeJSON(PROJECTS_KEY, projects);
+    switchProject(projects[0].id);
+  } else {
+    writeJSON(PROJECTS_KEY, projects);
+    renderProjectLibrary();
+  }
+  toast('已删除项目');
+}
+function isPreviousJianduBaseline(design) {
+  // Fingerprints of the previous untouched bundled designs, after normalization.
+  if (!design) return false;
+  const json = JSON.stringify(design);
+  const baselines = { 123055: 0x7e4d0f33, 124053: 0xa04ae7fa, 125781: 0xec70ea60, 125038: 0x4ba56b0b, 143300: 0x6eb479ef };
+  if (!Object.hasOwn(baselines, json.length)) return false;
+  let hash = 2166136261;
+  for (let i = 0; i < json.length; i++) hash = Math.imul(hash ^ json.charCodeAt(i), 16777619);
+  return (hash >>> 0) === baselines[json.length];
+}
+function initProjects() {
+  const stored = readJSON(PROJECTS_KEY);
+  if (Array.isArray(stored)) {
+    projects = stored.filter(p => p && p.id && p.name);
+  }
+  if (!projects.length) {
+    const cat = normalizeProjectDesign(MODEL);
+    projects = [makeProjectMeta('maomao', '猫猫', cat, '宠物影像 App', '06 豆沙玫瑰')];
+    saveProjectDesign('maomao', cat);
+    writeJSON(PROJECTS_KEY, projects);
+  }
+  const existingJiandu = projectById('jiandu');
+  if (JIANDU && (!existingJiandu || isPreviousJianduBaseline(readProjectDesign('jiandu')))) {
+    const jiandu = normalizeProjectDesign(JIANDU);
+    if (saveProjectDesign('jiandu', jiandu)) {
+      if (existingJiandu) Object.assign(existingJiandu, projectStats(jiandu));
+      else projects.push(makeProjectMeta('jiandu', '见独', jiandu, '个人读书 App', '光学橙'));
+      writeJSON(PROJECTS_KEY, projects);
+    }
+  }
+  projects = projects.filter(p => readProjectDesign(p.id));
+  if (!projects.length) {
+    const cat = normalizeProjectDesign(MODEL);
+    projects = [makeProjectMeta('maomao', '猫猫', cat, '宠物影像 App', '06 豆沙玫瑰')];
+    saveProjectDesign('maomao', cat);
+    writeJSON(PROJECTS_KEY, projects);
+  }
+  let last = null;
+  try { last = localStorage.getItem(CURRENT_PROJECT_KEY); } catch (err) {}
+  const requestedProject = new URLSearchParams(location.search).get('project');
+  if (requestedProject && projectById(requestedProject)) last = requestedProject;
+  if (!projectById(last)) last = projects[0].id;
+  currentProjectId = last;
+  const design = readProjectDesign(last);
+  if (design) state = design;
+  dirty = !design;
+  showSaveStatus(!!design);
+  pageId = orderedPages()[0].id;
+  selId = null;
+  renderProjectButton();
+  syncPrototypeLink();
+}
 
 const $ = (id) => document.getElementById(id);
 const orderedPages = () => {
@@ -188,8 +558,45 @@ const orderedPages = () => {
 const page = () => state.pages.find(p => p.id === pageId);
 const layer = () => { const p = page(); return p ? p.layers.find(l => l.id === selId) : null; };
 const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1400); };
+$('projectBtn').onclick = openProjects;
+$('projClose').onclick = closeProjects;
+$('projNew').onclick = () => openProjectModal('create');
+$('projCancel').onclick = closeProjectModal;
+$('projModal').onclick = (e) => { if (e.target.id === 'projModal') closeProjectModal(); };
+$('frontendBtn').onclick = () => {
+  const frame = $('appFrame');
+  if (frame && !frame.getAttribute('src')) frame.setAttribute('src', 'app.html');
+  $('appPreview').classList.add('on');
+};
+$('appClose').onclick = () => $('appPreview').classList.remove('on');
+$('appPreview').onclick = (e) => { if (e.target.id === 'appPreview') $('appPreview').classList.remove('on'); };
+$('projForm').onsubmit = (e) => {
+  e.preventDefault();
+  const name = $('projNameInput').value.trim();
+  if (!name) return;
+  if (projectModalMode === 'rename') {
+    const meta = projectById(projectModalId);
+    if (meta) { meta.name = name; meta.updatedAt = nowISO(); writeJSON(PROJECTS_KEY, projects); renderProjectButton(); renderProjectLibrary(); }
+    closeProjectModal();
+    toast('已重命名');
+    return;
+  }
+  const seed = $('projSeed').value;
+  const source = seed === 'copy' ? readProjectDesign(currentProjectId) : null;
+  const design = source ? JSON.parse(JSON.stringify(source)) : blankDesign(name);
+  const id = addProject(name, design, source ? '当前项目副本' : '新项目', source ? (projectById(currentProjectId) || {}).palette : '自定义');
+  if (!id) return;
+  closeProjectModal();
+  switchProject(id);
+  toast('已创建「' + name + '」');
+};
+window.addEventListener('resize', () => {
+  if (!$('projects').classList.contains('on')) return;
+  for (const cover of $('projGrid').querySelectorAll('.proj-cover')) fitProjectCover(cover);
+});
 function closeDrawers() { $('left').classList.remove('on'); $('right').classList.remove('on'); $('scrim').classList.remove('on'); }
 function openDrawer(which) {
+  if (!compact.matches) return;
   closeDrawers();
   $(which).classList.add('on');
   $('scrim').classList.add('on');
@@ -201,8 +608,8 @@ $('rightClose').onclick = closeDrawers;
 $('scrim').onclick = closeDrawers;
 
 function snapshot() { undoStack.push(JSON.stringify(state)); if (undoStack.length > 40) undoStack.shift(); redoStack.length = 0; }
-function undo() { if (!undoStack.length) return toast('没有可撤销'); redoStack.push(JSON.stringify(state)); state = JSON.parse(undoStack.pop()); pageId = page() ? pageId : state.pages[0].id; selId = null; renderAll(); toast('已撤销'); }
-function redo() { if (!redoStack.length) return toast('没有可重做'); undoStack.push(JSON.stringify(state)); state = JSON.parse(redoStack.pop()); renderAll(); toast('已重做'); }
+function undo() { if (!undoStack.length) return toast('没有可撤销'); redoStack.push(JSON.stringify(state)); state = JSON.parse(undoStack.pop()); pageId = page() ? pageId : state.pages[0].id; selId = null; renderAll(); persistCurrentProject(); toast('已撤销'); }
+function redo() { if (!redoStack.length) return toast('没有可重做'); undoStack.push(JSON.stringify(state)); state = JSON.parse(redoStack.pop()); renderAll(); persistCurrentProject(); toast('已重做'); }
 
 function styleText(style) {
   let out = '';
@@ -238,68 +645,223 @@ function renderLayer(l) {
   if (l.action) el.dataset.action = l.action;
   return el;
 }
-function renderFrame() {
+function editorLayerBox(l) {
+  if (!l.parentId && !l.stack && !l.sizing) return l;
+  const node = layerNodes.get(l.id);
   const frame = $('frame');
-  frame.innerHTML = '';
-  frame.dataset.page = page().id;
-  frame.style.width = page().frame.w + 'px';
-  frame.style.height = page().frame.h + 'px';
-  frame.style.background = safeColor(page().frame.bg || '#0B0D12');
-  for (const l of page().layers) frame.appendChild(renderLayer(l));
-  if (selId) { const l = layer(); if (l) { const sel = $('sel'); sel.style.display = 'block'; sel.style.cssText += ';left:' + l.x + 'px;top:' + l.y + 'px;width:' + l.w + 'px;height:' + l.h + 'px'; } }
-  else $('sel').style.display = 'none';
+  if (!node || !frame.contains(node)) return l;
+  const rect = node.getBoundingClientRect();
+  const base = frame.getBoundingClientRect();
+  const scale = base.width / frame.offsetWidth || 1;
+  return { x: (rect.left - base.left) / scale, y: (rect.top - base.top) / scale,
+    w: rect.width / scale, h: rect.height / scale };
 }
+function renderSelection() {
+  const selected = layer();
+  const sel = $('sel');
+  sel.style.display = selected ? 'block' : 'none';
+  if (!selected) return;
+  const bounds = editorLayerBox(selected);
+  Object.assign(sel.style, { left: bounds.x + 'px', top: bounds.y + 'px', width: bounds.w + 'px', height: bounds.h + 'px' });
+  const locks = layerLayoutLocks(selected);
+  for (const handle of sel.children) handle.hidden = locks.includes('w') && locks.includes('h');
+}
+function renderFrame() {
+  const designPage = page();
+  resolveLayout(designPage);
+  const frame = $('frame');
+  const scroll = new Map(designPage.layers.filter(item => item.stack?.scroll).map(item => [item.id, layerNodes.get(item.id)?.scrollTop || 0]));
+  frame.replaceChildren();
+  frame.dataset.page = designPage.id;
+  frame.style.width = designPage.frame.w + 'px';
+  frame.style.height = designPage.frame.h + 'px';
+  frame.style.background = safeColor(designPage.frame.bg || '#0B0D12');
+  layerNodes = mountLayerTree(designPage, frame, renderLayer);
+  for (const [id, top] of scroll) layerNodes.get(id).scrollTop = top;
+  renderSelection();
+}
+$('frame').addEventListener('scroll', renderSelection, true);
 function renderAll() {
-  renderTabs(); renderOutliner(); renderComps(); renderFrame(); renderProps(); applyView();
+  renderTabs(); renderOutliner(); renderFrame(); renderProps(); applyView();
   $('sPage').textContent = page().name; $('sLayers').textContent = page().layers.length;
 }
 function applyView() { $('stage').style.transform = 'translate(' + panX + 'px,' + panY + 'px) scale(' + zoom + ')'; $('sZoom').textContent = Math.round(zoom * 100) + '%'; }
 function renderTabs() {
-  const box = $('tabs'); box.innerHTML = '';
+  const box = $('tabs');
+  box.replaceChildren();
+  $('pageCount').textContent = state.pages.length;
   for (const p of orderedPages()) {
-    const t = document.createElement('div'); t.className = 'tab' + (p.id === pageId ? ' on' : '');
-    t.textContent = 'L' + p.level + ' · ' + p.name; t.onclick = () => { pageId = p.id; selId = null; renderAll(); if (innerWidth <= 1080) fitCompact(); };
+    const t = document.createElement('button');
+    t.className = 'tab' + (p.id === pageId ? ' on' : '');
+    t.setAttribute('aria-current', p.id === pageId ? 'page' : 'false');
+    const level = document.createElement('i'), name = document.createElement('span');
+    level.textContent = 'L' + p.level;
+    name.textContent = p.name;
+    t.title = p.name;
+    t.append(level, name);
+    t.onclick = () => {
+      if (p.id === pageId) return;
+      pageId = p.id;
+      selId = null;
+      $('layers').scrollTop = $('right').scrollTop = 0;
+      renderAll();
+      fitCanvas();
+    };
     box.appendChild(t);
   }
-  const pl = $('pages'); pl.innerHTML = '';
-  for (const p of orderedPages()) {
-    const d = document.createElement('div'); d.className = 'lay' + (p.id === pageId ? ' on' : '');
-    const i = document.createElement('i'); i.style.background = p.frame.bg;
-    d.append(i, document.createTextNode(' L' + p.level + ' ' + p.name));
-    d.onclick = () => { pageId = p.id; selId = null; renderAll(); if (innerWidth <= 1080) fitCompact(); }; pl.appendChild(d);
+  revealTab();
+}
+function revealTab() {
+  $('tabs').querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+function selectEditorLayer(id, extend = false) {
+  if (!extend) groupedSelection.clear();
+  else {
+    if (selId && !groupedSelection.size) groupedSelection.add(selId);
+    if (groupedSelection.has(id)) groupedSelection.delete(id);
+    else groupedSelection.add(id);
   }
+  if (id !== selId) $('right').scrollTop = 0;
+  selId = extend ? ([...groupedSelection].at(-1) || null) : id;
+  renderSelection();
+  renderProps();
+  renderOutliner();
+  if (selId) Array.from($('layers').children).find(el => el.dataset.layerId === selId)?.scrollIntoView({ block:'nearest' });
 }
 function renderOutliner() {
-  const box = $('layers'); box.innerHTML = '';
-  for (const l of page().layers) {
-    const d = document.createElement('div'); d.className = 'lay' + (l.id === selId ? ' on' : '');
-    const i = document.createElement('i');
-    d.append(i, document.createTextNode(' ' + (l.name || l.id) + ' · ' + l.type));
-    d.onclick = () => { selId = l.id; renderFrame(); renderProps(); renderOutliner(); };
-    box.appendChild(d);
+  const box = $('layers');
+  const layers = page().layers;
+  box.replaceChildren();
+  if (!layers.some(item => item.id === selId)) groupedSelection.clear();
+  const family = new Map();
+  for (const item of layers) {
+    const id = item.parentId || '';
+    if (!family.has(id)) family.set(id, []);
+    family.get(id).push(item);
   }
+  function addRows(id, depth) {
+    for (const item of family.get(id) || []) {
+      const row = document.createElement('button');
+      row.className = 'lay' + (item.id === selId || groupedSelection.has(item.id) ? ' on' : '');
+      row.style.paddingLeft = (9 + depth * 12) + 'px';
+      row.dataset.layerId = item.id;
+      const icon = document.createElement('i'), name = document.createElement('span');
+      icon.textContent = item.stack ? (item.stack.direction === 'row' ? '⊟' : '⊞') :
+        ({ text:'T', rect:'□', image:'◩', chip:'▱', button:'▣', iconbutton:'◇', row:'≡', meter:'▥' })[item.type];
+      icon.setAttribute('aria-hidden', 'true');
+      name.textContent = item.name;
+      row.title = item.name + ' · ' + (item.stack ? '容器' : item.type);
+      row.setAttribute('aria-pressed', row.classList.contains('on'));
+      row.append(icon, name);
+      row.onclick = event => selectEditorLayer(item.id, event.shiftKey);
+      box.appendChild(row);
+      addRows(item.id, depth + 1);
+    }
+  }
+  addRows('', 0);
+  $('layerCount').textContent = $('sLayers').textContent = layers.length;
 }
 function renderComps() {
   const box = $('comps'); box.innerHTML = '';
   const types = ['rect', 'text', 'chip', 'iconbutton', 'row', 'button', 'meter', 'image'];
-  const names = { rect: 'Card', text: 'Text', chip: 'Chip', iconbutton: 'IconButton', row: 'Row', button: 'Button', meter: 'Meter', image: 'Image' };
+  const names = { rect:'矩形', text:'文字', chip:'标签', iconbutton:'图标按钮', row:'列表项', button:'按钮', meter:'仪表', image:'图片' };
   for (const t of types) {
-    const n = state.pages.reduce((s, p) => s + p.layers.filter(l => l.type === t).length, 0);
+    const n = page().layers.filter(l => l.type === t).length;
     if (!n) continue;
     const d = document.createElement('div'); d.className = 'comp';
     const name = document.createElement('span'); name.textContent = names[t] || t;
-    const count = document.createElement('b'); count.textContent = n + '×';
+    const count = document.createElement('b'); count.textContent = n;
     d.append(name, count);
     box.appendChild(d);
   }
-  if ($('compsTitle')) $('compsTitle').textContent = '组件（' + box.children.length + ' 类）';
+  if ($('compsTitle')) $('compsTitle').textContent = '图层统计';
+}
+function renderLayoutProps(l) {
+  const anchor = $('panchor');
+  anchor.replaceChildren(new Option('无', ''));
+  anchor.disabled = !l || !canUseLayerAnchor(l);
+  const relation = l?.layout;
+  if (l) {
+    const byId = new Map(page().layers.map(item => [item.id, item]));
+    for (const candidate of page().layers.filter(canUseLayerAnchor)) {
+      let ancestor = candidate;
+      while (ancestor && ancestor !== l) ancestor = byId.get(ancestor.layout?.anchor);
+      if (!ancestor) anchor.add(new Option(candidate.name, candidate.id));
+    }
+  }
+  anchor.value = relation?.anchor || '';
+  $('pposition').value = relation?.position || 'right';
+  $('pgap').value = relation?.gap ?? 8;
+  $('palign').value = relation?.align || 'center';
+  $('pmatch').value = relation?.matchSize ? 'yes' : 'no';
+  $('pposition').disabled = !relation;
+  for (const id of ['pgap', 'palign']) $(id).disabled = !relation || relation.position === 'cover';
+  $('pmatch').disabled = !relation || !hasLayoutSizeMatch(relation.position);
+}
+function stackAttachable(l) {
+  return !l.layout && !page().layers.some(item => item.layout?.anchor === l.id);
+}
+function stackSiblings(l) {
+  return page().layers.filter(item => item.parentId === l.parentId);
+}
+function renderStackProps(l) {
+  const parent = $('stackParent');
+  parent.replaceChildren(new Option('无', ''));
+  parent.disabled = !l || !stackAttachable(l);
+  if (l && stackAttachable(l)) {
+    const byId = new Map(page().layers.map(item => [item.id, item]));
+    for (const candidate of page().layers.filter(item => item.stack)) {
+      let node = candidate;
+      while (node && node !== l) node = byId.get(node.parentId);
+      if (!node) parent.add(new Option(candidate.name, candidate.id));
+    }
+  }
+  parent.value = l?.parentId || '';
+  $('stackProps').hidden = !l?.stack;
+  $('stackItemProps').hidden = !l?.stack && !l?.parentId;
+  $('stackOrder').hidden = !l?.parentId;
+  for (const [axis, field] of [['w', 'stackWidth'], ['h', 'stackHeight']]) {
+    $(field).value = l?.sizing?.[axis] || 'fixed';
+    $(field).querySelector('[value="fill"]').disabled = !l?.parentId;
+    $(field).querySelector('[value="hug"]').disabled = !l?.stack && !['text', 'chip', 'button', 'iconbutton', 'row'].includes(l?.type);
+  }
+  if (l?.parentId) {
+    const siblings = stackSiblings(l);
+    const index = siblings.indexOf(l);
+    $('stackEarlier').disabled = index === 0;
+    $('stackLater').disabled = index === siblings.length - 1;
+  }
+  if (!l?.stack) return;
+  for (const [field, key] of Object.entries(stackControls)) {
+    $(field).value = key === 'scroll' ? (l.stack.scroll ? 'scroll' : 'visible') : l.stack[key];
+  }
 }
 function renderProps() {
   const l = layer();
+  $('overview').hidden = !!l;
+  $('inspector').hidden = !l;
+  $('propTitle').textContent = l?.name || '页面属性';
+  $('propTitle').title = l?.name || '';
+  $('propType').textContent = l ? (l.stack ? 'STACK' : l.type.toUpperCase()) : 'L' + page().level;
+  if (!l) {
+    const {w, h, bg} = page().frame;
+    $('pageName').textContent = page().name;
+    $('dimensions').textContent = w + ' × ' + h + ' px';
+    $('swatch').style.background = safeColor(bg);
+    $('pageColor').textContent = bg.includes('gradient') ? '渐变' : bg;
+    renderComps();
+  }
+  $('typography').hidden = !l || ['rect','image','meter'].includes(l.type);
+  $('relationProps').hidden = !l || !canUseLayerAnchor(l);
+  renderLayoutProps(l);
+  for (const id of ['pposition','pgap','palign','pmatch']) $(id).parentElement.hidden = !l?.layout;
+  renderStackProps(l);
   const dis = !l;
   ['px', 'py', 'pw', 'ph', 'prad', 'pop', 'pfill', 'pfs', 'pfw', 'pcolor', 'ptext', 'pact'].forEach(id => { $(id).disabled = dis; });
-  if (!l) { $('px').value = $('py').value = $('pw').value = $('ph').value = ''; $('ptext').value = ''; return; }
-  $('px').value = l.x; $('py').value = l.y; $('pw').value = l.w; $('ph').value = l.h;
+  if (!l) return;
+  for (const key of layerLayoutLocks(l)) $('p' + key).disabled = true;
+  const bounds = editorLayerBox(l);
+  for (const key of ['x', 'y', 'w', 'h']) $('p' + key).value = Math.round(bounds[key]);
   $('prad').value = parseFloat(l.style.borderRadius) || 0;
   $('pop').value = l.style.opacity ?? 1;
   $('pfill').value = l.style.background || '';
@@ -314,68 +876,27 @@ function renderProps() {
   pact.value = l.action || '';
 }
 function mutate(fn) { snapshot(); fn(); renderFrame(); renderProps(); renderOutliner(); markDirty(); }
-function markDirty() { dirty = true; try { localStorage.setItem('refract-doc', JSON.stringify(state)); $('sSaved').textContent = '已自动保存 ' + new Date().toLocaleTimeString('zh-CN', { hour12: false }); } catch (err) { $('sSaved').textContent = '未自动保存（本地存储不可用）'; toast('本地存储不可用：请导出 JSON 保存'); } }
-
-// ---- selection & drag ----
-let drag = null;
-$('frame').addEventListener('pointerdown', (e) => {
-  const hit = e.target.closest('.layer');
-  if (!hit) { selId = null; renderFrame(); renderProps(); return; }
-  selId = hit.dataset.id;
-  const l = layer(); renderFrame(); renderProps(); renderOutliner();
-  snapshot();
-  drag = { mode: 'move', sx: e.clientX, sy: e.clientY, x: l.x, y: l.y };
-  e.preventDefault();
-});
-window.addEventListener('pointermove', (e) => {
-  if (!drag) return;
-  const l = layer(); if (!l) return;
-  const dx = (e.clientX - drag.sx) / zoom, dy = (e.clientY - drag.sy) / zoom;
-  if (drag.mode === 'move') {
-    let nx = drag.x + dx, ny = drag.y + dy;
-    if (e.shiftKey) { nx = Math.round(nx / 8) * 8; ny = Math.round(ny / 8) * 8; }
-    l.x = Math.round(nx); l.y = Math.round(ny);
+function showSaveStatus(ok) {
+  const status = $('sSaved');
+  status.classList.toggle('error', !ok);
+  status.textContent = ok ? '已保存' : '未保存';
+  if (ok) {
+    const time = document.createElement('time');
+    time.textContent = ' ' + new Date().toLocaleTimeString('zh-CN', {hour12:false});
+    status.append(time);
   }
-  renderFrame(); renderProps();
+}
+function markDirty() { persistCurrentProject(); }
+window.addEventListener('beforeunload', e => {
+  if (dirty) { e.preventDefault(); e.returnValue = ''; }
 });
-window.addEventListener('pointerup', () => {
-  if (drag) { drag = null; markDirty(); }
-});
-$('sel').addEventListener('pointerdown', (e) => {
-  const h = e.target.dataset.h; if (!h) return;
-  const l = layer(); if (!l) return;
-  drag = { mode: 'resize', h, sx: e.clientX, sy: e.clientY, x: l.x, y: l.y, w: l.w, hh: l.h };
-  e.preventDefault(); e.stopPropagation();
-});
-window.addEventListener('pointermove', (e) => {
-  if (!drag || drag.mode !== 'resize') return;
-  const l = layer(); const dx = (e.clientX - drag.sx) / zoom, dy = (e.clientY - drag.sy) / zoom;
-  if (drag.h.includes('r')) l.w = Math.max(8, Math.round(drag.w + dx));
-  if (drag.h.includes('l')) { const w = Math.max(8, Math.round(drag.w - dx)); l.x = Math.round(drag.x + drag.w - w); l.w = w; }
-  if (drag.h.includes('b')) l.h = Math.max(8, Math.round(drag.hh + dy));
-  if (drag.h.includes('t')) { const hh = Math.max(8, Math.round(drag.hh - dy)); l.y = Math.round(drag.y + drag.hh - hh); l.h = hh; }
-  renderFrame(); renderProps();
+$('protoLink').addEventListener('click', e => {
+  if (dirty && !persistCurrentProject()) { e.preventDefault(); toast('草稿未保存，请先导出 JSON'); }
 });
 
-// ---- pan & zoom ----
-let panning = null;
-$('canvas').addEventListener('wheel', (e) => {
-  e.preventDefault();
-  if (e.ctrlKey || e.metaKey || !e.shiftKey) {
-    const factor = e.deltaY > 0 ? 0.92 : 1.08;
-    zoom = Math.min(2.2, Math.max(0.25, zoom * factor));
-    applyView();
-  } else { panX -= e.deltaX; panY -= e.deltaY; applyView(); }
-}, { passive: false });
-$('canvas').addEventListener('pointerdown', (e) => {
-  if (e.button !== 0 || e.target.closest('#frame')) return;
-  panning = { sx: e.clientX, sy: e.clientY, px: panX, py: panY };
-});
-window.addEventListener('pointermove', (e) => { if (!panning) return; panX = panning.px + e.clientX - panning.sx; panY = panning.py + e.clientY - panning.sy; applyView(); });
-window.addEventListener('pointerup', () => { panning = null; });
-
+__EDITOR_GESTURES__
 // ---- property inputs ----
-const bind = (id, fn) => $(id).addEventListener('change', () => { const l = layer(); if (!l) return; mutate(() => fn(l)); });
+const bind = (id, fn) => $(id).addEventListener('change', () => { const l = layer(); if (!l || $(id).disabled) return; mutate(() => fn(l)); });
 bind('px', l => l.x = +$('px').value); bind('py', l => l.y = +$('py').value);
 bind('pw', l => l.w = Math.max(8, +$('pw').value)); bind('ph', l => l.h = Math.max(8, +$('ph').value));
 bind('prad', l => l.style.borderRadius = (+$('prad').value) + 'px');
@@ -386,11 +907,100 @@ bind('pfw', l => l.style.fontWeight = +$('pfw').value);
 bind('pcolor', l => l.style.color = $('pcolor').value);
 bind('ptext', l => { l.text = $('ptext').value; });
 bind('pact', l => { l.action = $('pact').value || null; });
+bind('panchor', l => {
+  const anchor = $('panchor').value;
+  if (!anchor) delete l.layout;
+  else l.layout = { position: 'right', gap: 8, align: 'center', matchSize: false, ...l.layout, anchor };
+});
+bind('pposition', l => { l.layout.position = $('pposition').value; });
+bind('pgap', l => { l.layout.gap = Math.min(120, Math.max(0, +$('pgap').value)); });
+bind('palign', l => { l.layout.align = $('palign').value; });
+bind('pmatch', l => { l.layout.matchSize = $('pmatch').value === 'yes'; });
+
+const stackControls = {
+  stackDirection: 'direction', stackGap: 'gap', stackPadX: 'paddingX', stackPadY: 'paddingY',
+  stackAlign: 'align', stackJustify: 'justify', stackScroll: 'scroll',
+};
+for (const [field, key] of Object.entries(stackControls)) bind(field, l => {
+  const value = $(field).value;
+  l.stack[key] = key === 'scroll' ? value === 'scroll' : $(field).type === 'number' ? Math.max(0, Math.min(120, Number(value))) : value;
+});
+function storeFixedBox(l) {
+  const bounds = editorLayerBox(l);
+  for (const axis of ['x', 'y', 'w', 'h']) l[axis] = Math.round(bounds[axis]);
+}
+bind('stackParent', l => {
+  const parentId = $('stackParent').value;
+  storeFixedBox(l);
+  if (parentId) l.parentId = parentId;
+  else {
+    delete l.parentId;
+    if (l.sizing) {
+      for (const axis of ['w', 'h']) if (l.sizing[axis] === 'fill') l.sizing[axis] = 'fixed';
+      if (l.sizing.w === 'fixed' && l.sizing.h === 'fixed') delete l.sizing;
+    }
+  }
+});
+for (const [axis, field] of [['w', 'stackWidth'], ['h', 'stackHeight']]) bind(field, l => {
+  if ($(field).value === 'fixed') l[axis] = Math.max(8, Math.round(editorLayerBox(l)[axis]));
+  l.sizing = { w: 'fixed', h: 'fixed', ...l.sizing, [axis]: $(field).value };
+  if (l.sizing.w === 'fixed' && l.sizing.h === 'fixed') delete l.sizing;
+});
+function shiftStackItem(offset) {
+  const selected = layer();
+  if (!selected?.parentId) return;
+  const layers = page().layers;
+  const siblings = stackSiblings(selected);
+  const target = siblings[siblings.indexOf(selected) + offset];
+  if (!target) return;
+  mutate(() => {
+    const a = layers.indexOf(selected), b = layers.indexOf(target);
+    [layers[a], layers[b]] = [layers[b], layers[a]];
+  });
+}
+$('stackEarlier').onclick = () => shiftStackItem(-1);
+$('stackLater').onclick = () => shiftStackItem(1);
+function addStack(direction) {
+  const p = page();
+  const picked = groupedSelection.size ? p.layers.filter(item => groupedSelection.has(item.id)) : (layer() ? [layer()] : []);
+  const selected = picked.length >= 2 ? picked : [];
+  const parentId = selected[0]?.parentId;
+  if (selected.some(item => item.parentId !== parentId || !stackAttachable(item))) return toast('请选择同一层级且没有参照关系的图层');
+  const bounds = selected.map(editorLayerBox);
+  const axis = direction === 'row' ? 'x' : 'y';
+  const ordered = selected.slice().sort((a, b) => editorLayerBox(a)[axis] - editorLayerBox(b)[axis]);
+  const x = bounds.length ? Math.round(Math.min(...bounds.map(box => box.x))) : 24;
+  const y = bounds.length ? Math.round(Math.min(...bounds.map(box => box.y))) : 96;
+  const hullW = bounds.length ? Math.max(...bounds.map(box => box.x + box.w)) - x : Math.max(48, p.frame.w - 48);
+  const hullH = bounds.length ? Math.max(...bounds.map(box => box.y + box.h)) - y : 120;
+  const main = bounds.length ? bounds.reduce((sum, box) => sum + (direction === 'row' ? box.w : box.h), 0) + (bounds.length - 1) * 8 : 0;
+  const w = Math.ceil(Math.max(hullW, direction === 'row' ? main : 0));
+  const h = Math.ceil(Math.max(hullH, direction === 'column' ? main : 0));
+  const container = {
+    id: 'stack-' + Date.now().toString(36), name: direction === 'row' ? '横排容器' : '竖排容器', type: 'rect',
+    x, y, w, h, style: {}, material: [], action: null, text: null,
+    stack: { direction, gap: 8, paddingX: 0, paddingY: 0, align: 'start', justify: 'start', scroll: false },
+    ...(parentId ? { parentId } : {}),
+  };
+  mutate(() => {
+    for (const item of ordered) storeFixedBox(item);
+    const selectedSet = new Set(selected);
+    const index = selected.length ? p.layers.indexOf(selected[0]) : p.layers.length;
+    p.layers = p.layers.filter(item => !selectedSet.has(item));
+    for (const item of ordered) item.parentId = container.id;
+    p.layers.splice(index, 0, container, ...ordered);
+    groupedSelection.clear();
+    selId = container.id;
+  });
+  openDrawer('right');
+}
+$('groupRow').onclick = () => addStack('row');
+$('groupColumn').onclick = () => addStack('column');
 
 // ---- toolbar ----
 $('undo').onclick = undo; $('redo').onclick = redo;
 $('addRect').onclick = () => { snapshot(); const p = page(); const id = 'r' + Date.now(); p.layers.push({ id, name: '矩形', type: 'rect', x: 96, y: 200, w: 200, h: 80, style: { background: '#12161F', border: '1px solid rgba(255,255,255,.13)', borderRadius: '12px' }, material: [], text: null, action: null }); selId = id; renderAll(); markDirty(); toast('已加矩形'); };
-$('addText').onclick = () => { snapshot(); const p = page(); const id = 't' + Date.now(); p.layers.push({ id, name: '文字', type: 'text', x: 96, y: 320, w: 220, h: 24, style: { color: '#F4F0E6', fontSize: '13px', letterSpacing: '0.02em' }, material: [], text: '新文字', action: null }); selId = id; renderAll(); markDirty(); toast('已加文字'); };
+$('addText').onclick = () => { snapshot(); const p = page(); const id = 't' + Date.now(); p.layers.push({ id, name: '文字', type: 'text', x: 96, y: 320, w: 220, h: 24, style: { color: '#262924', fontSize: '16px', letterSpacing: '0.02em' }, material: [], text: '新文字', action: null }); selId = id; renderAll(); markDirty(); toast('已加文字'); };
 $('addImage').onclick = () => $('img').click();
 $('img').onchange = (e) => {
   const f = e.target.files[0]; if (!f) return;
@@ -414,12 +1024,58 @@ $('img').onchange = (e) => {
   };
   read.readAsDataURL(f);
 };
-$('dup').onclick = () => { const l = layer(); if (!l) return toast('先选一个层'); mutate(() => { const c = JSON.parse(JSON.stringify(l)); c.id = l.id + '-copy' + Date.now(); c.x += 16; c.y += 16; c.name = l.name + ' 副本'; page().layers.push(c); selId = c.id; }); };
-$('del').onclick = () => { const l = layer(); if (!l) return toast('先选一个层'); mutate(() => { const p = page(); p.layers = p.layers.filter(x => x.id !== l.id); selId = null; }); };
-$('exp').onclick = () => { const payload = Object.assign({}, state, { meta: { app: 'refract-editor', version: '1.1', exportedAt: new Date().toISOString() } }); const blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'refract-design.json'; a.click(); toast('已导出 design.json'); };
+$('dup').onclick = () => {
+  const selected = layer();
+  if (!selected) return toast('先选一个层');
+  const layers = page().layers;
+  const subtree = new Set([selected.id]);
+  for (let found = true; found;) {
+    found = false;
+    for (const item of layers) if (subtree.has(item.parentId) && !subtree.has(item.id)) {
+      subtree.add(item.id);
+      found = true;
+    }
+  }
+  const suffix = '-c' + Date.now().toString(36);
+  const ids = new Map([...subtree].map((id, i) => [id, 'layer' + i + suffix]));
+  mutate(() => {
+    const clones = layers.filter(item => subtree.has(item.id)).map(item => {
+      const clone = JSON.parse(JSON.stringify(item));
+      clone.id = ids.get(item.id);
+      if (item === selected) {
+        clone.name += ' 副本';
+        clone.x += 16;
+        clone.y += 16;
+        delete clone.layout;
+      } else clone.parentId = ids.get(item.parentId);
+      return clone;
+    });
+    layers.push(...clones);
+    groupedSelection.clear();
+    selId = ids.get(selected.id);
+  });
+};
+$('del').onclick = () => {
+  const selected = layer();
+  if (!selected) return toast('先选一个层');
+  mutate(() => {
+    const p = page();
+    for (const item of p.layers) {
+      if (item.layout?.anchor === selected.id) delete item.layout;
+      if (item.parentId !== selected.id) continue;
+      storeFixedBox(item);
+      delete item.parentId;
+      delete item.sizing;
+    }
+    p.layers = p.layers.filter(item => item.id !== selected.id);
+    groupedSelection.clear();
+    selId = null;
+  });
+};
+$('exp').onclick = () => { const payload = Object.assign({}, state, { meta: { app: 'refract-editor', version: '1.7.1', exportedAt: new Date().toISOString() } }); const blob = new Blob([JSON.stringify(payload, null, 1)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'refract-design.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('已导出 refract-design.json'); };
 $('impBtn').onclick = () => $('imp').click();
 
-$('imp').onchange = (e) => { const f = e.target.files[0]; if (!f) return; if (f.size > 1000000) return toast('导入失败: 文件超过 1MB'); const r = new FileReader(); r.onload = () => { try { const d = sanitizeDesign(JSON.parse(r.result)); snapshot(); state = d; pageId = d.pages[0].id; selId = null; renderAll(); markDirty(); toast('已导入'); } catch (err) { toast('导入失败: ' + err.message); } }; r.readAsText(f); };
+$('imp').onchange = (e) => { const f = e.target.files[0]; if (!f) return; if (f.size > 10 * LIMITS.maxBytes) { e.target.value = ''; return toast('导入失败，文件超过 10 MB'); } const r = new FileReader(); r.onload = () => { try { const d = normalizeProjectDesign(JSON.parse(r.result)); const name = f.name.replace(/\.json$/i, '').slice(0, 40) || '导入项目'; const id = addProject(name, d, '导入设计', '待配色'); if (!id) return; switchProject(id); toast('已导入为新项目'); } catch (err) { toast('导入失败: ' + err.message); } finally { $('imp').value = ''; } }; r.readAsText(f); };
 
 // ---- 自然语言细调（与离线 50/200 条测试同一套 tune 内核） ----
 function applyTune() {
@@ -432,6 +1088,7 @@ function applyTune() {
   }
   const l = page().layers.find((x) => x.id === r.layerId);
   if (!l) return toast('目标层不在当前页');
+  if (Object.keys(r.props).some(key => layerLayoutLocks(l).includes(key))) return toast('该属性由布局关系控制');
   mutate(() => {
     for (const [k, v] of Object.entries(r.props)) {
       if (k === 'fontSize') l.style.fontSize = v + 'px';
@@ -439,13 +1096,12 @@ function applyTune() {
       else l[k] = Math.round(v);
     }
   });
-  selId = l.id;
-  renderFrame(); renderProps(); renderOutliner();
+  selectEditorLayer(l.id);
   toast(l.name + ' · ' + Object.keys(r.props).join('+') + ' 已更新');
   $('cmd').value = '';
 }
 $('cmdGo').onclick = applyTune;
-$('cmd').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyTune(); } });
+$('cmd').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); applyTune(); } });
 
 // ---- materials ----
 const MATS = ['material-grain', 'material-fiber', 'material-glass', 'material-halftone', 'material-duotone', 'material-foil', 'material-diecut', 'material-emboss', 'material-mesh', 'material-stipple', 'material-scan', 'material-sheen', 'material-vignette', 'material-press'];
@@ -458,46 +1114,40 @@ MATS.forEach((m) => {
 
 // ---- keyboard ----
 window.addEventListener('keydown', (e) => {
-  if (e.target.matches('input,textarea,select')) return;
+  if (e.key === 'Escape' && $('appPreview').classList.contains('on')) { $('appPreview').classList.remove('on'); return; }
+  if (e.key === 'Escape' && $('projModal').classList.contains('on')) { closeProjectModal(); return; }
+  if (e.key === 'Escape' && $('projects').classList.contains('on')) { closeProjects(); return; }
+  if (['appPreview','projModal','projects'].some(id => $(id).classList.contains('on'))) return;
+  if (e.key === 'Escape' && $('tools').classList.contains('open')) { closeTools(); $('more').focus(); return; }
+  if (e.key === 'Escape' && $('scrim').classList.contains('on')) { closeDrawers(); return; }
+  if (e.target.matches('input,textarea,select') || e.isComposing) return;
+  if (e.code === 'Space' && !e.target.closest('button,a')) {
+    e.preventDefault();
+    spaceHeld = true;
+    $('canvas').classList.add('pan');
+    return;
+  }
   const l = layer();
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (!l) return;
-  const step = e.shiftKey ? 8 : 1;
-  if (e.key === 'ArrowLeft') { l.x -= step; renderFrame(); renderProps(); markDirty(); e.preventDefault(); }
-  if (e.key === 'ArrowRight') { l.x += step; renderFrame(); renderProps(); markDirty(); e.preventDefault(); }
-  if (e.key === 'ArrowUp') { l.y -= step; renderFrame(); renderProps(); markDirty(); e.preventDefault(); }
-  if (e.key === 'ArrowDown') { l.y += step; renderFrame(); renderProps(); markDirty(); e.preventDefault(); }
+  const nudge = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', -1], ArrowDown: ['y', 1] }[e.key];
+  if (nudge) {
+    e.preventDefault();
+    if (l.layout || l.parentId) return;
+    const [axis, sign] = nudge;
+    mutate(() => { l[axis] += sign * (e.shiftKey ? 8 : 1); });
+  }
   if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); $('del').click(); }
-  if (e.key === 'Escape') { selId = null; renderFrame(); renderProps(); }
+  if (e.key === 'Escape') selectEditorLayer(null);
 });
 
 // ---- boot ----
-function fitCompact() {
-  if (innerWidth > 1080) return;
-  const box = $('canvas').getBoundingClientRect();
-  const fw = page().frame.w, fh = page().frame.h;
-  const fitW = (box.width - 36) / fw;
-  const fitH = (box.height - 36) / fh;
-  zoom = Math.min(1.15, Math.max(.55, Math.min(fitW, fitH)));
-  panX = Math.round((box.width - fw * zoom) / 2);
-  panY = Math.round((box.height - fh * zoom) / 2);
-  applyView();
-}
-window.addEventListener('resize', fitCompact);
-let saved = null;
-try { saved = localStorage.getItem('refract-doc'); } catch (err) {}
-if (saved) {
-  try {
-    const d = JSON.parse(saved);
-    const bundleIds = state.pages.map(p => p.id).join('|');
-    const savedIds = (d.pages || []).map(p => p.id).join('|');
-    if (d.pages && d.pages.length && savedIds === bundleIds) state = d;
-  } catch (e) {}
-}
+__WORKSPACE_VIEW__
+initProjects();
+syncWorkspace();
 renderAll();
-panX = 40; panY = 30; zoom = 0.86;
-if (innerWidth <= 1080) fitCompact(); else applyView();
-window.__editor = { get state() { return state; }, renderAll, page, select: (id) => { selId = id; renderFrame(); renderProps(); renderOutliner(); }, sanitizeDesign, safeColor, safeStyle, tune, TUNE_SPEC };
+fitCanvas();
+window.__editor = { get state() { return state; }, get project() { return projectById(currentProjectId); }, get projects() { return projects.slice(); }, renderAll, page, select: selectEditorLayer, sanitizeDesign, safeColor, safeStyle, tune, TUNE_SPEC };
 </script>
 </body>
 </html>

@@ -9,10 +9,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { makeToolDefinitions } from '../src/tools.js';
 import { sanitizeDesign } from '../src/sanitize.js';
-import { inlineJson } from '../src/build.js';
+import { inlineJson, loadAssets } from '../src/build.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requireFromRoot = createRequire(process.env.DSH_PLAYWRIGHT_REQUIRE || path.join(root, 'package.json'));
@@ -23,10 +23,16 @@ const ctx = { get: () => undefined };
 const [templates, apply, exportTool] = makeToolDefinitions(ctx);
 
 const list = await templates.execute({});
-assert.equal(list.templates.length, 17);
-assert.equal(list.templates.reduce((n, t) => n + t.layers, 0), 154);
+const bundled = loadAssets().design;
+const layers = bundled.pages.reduce((sum,page) => sum + page.layers.length, 0);
+assert.deepEqual(list.templates.map(t => t.id), bundled.pages.map(p => p.id));
+assert.equal(list.templates.reduce((n, t) => n + t.layers, 0), layers);
+assert.ok(list.templates.some(t => t.id === 'mao-P01'));
+const fixture = fs.existsSync(path.join(root, 'test/legacy-design.json'))
+  ? fs.readFileSync(path.join(root, 'test/legacy-design.json'), 'utf8')
+  : JSON.stringify(bundled);
 
-const good = await apply.execute({ instruction: '标题再大一点' });
+const good = await apply.execute({ instruction: '标题再大一点', design_json: fixture, page: '01-archive' });
 assert.equal(good.ok, true);
 assert.equal(good.target.id, 'title');
 assert.equal(good.before.fontSize, 44);
@@ -67,7 +73,7 @@ const errors = [];
 const requests = [];
 page.on('pageerror', (e) => errors.push(e.message));
 page.on('request', (r) => { if (!r.url().startsWith('file:')) requests.push(r.url()); });
-await page.goto('file:///' + exported.editor.replace(/\\/g, '/'), { waitUntil: 'load' });
+await page.goto(pathToFileURL(exported.editor).href, { waitUntil: 'load' });
 await page.waitForTimeout(400);
 const probe = await page.evaluate(() => ({
   pwned: window.__pwned ?? null,
@@ -89,10 +95,10 @@ const maomaoDir = 'study/out/maomao-export';
 fs.rmSync(path.resolve(maomaoDir), { recursive: true, force: true });
 const maomaoExport = await exportTool.execute({ output_dir: maomaoDir, include_prototype: true });
 const b2 = await launch();
-const p2 = await b2.newPage();
+const p2 = await b2.newPage({viewport:{width:1440,height:1000}});
 const imgErrors = [];
 p2.on('pageerror', (e) => imgErrors.push(e.message));
-await p2.goto('file:///' + maomaoExport.editor.replace(/\\/g, '/'), { waitUntil: 'load' });
+await p2.goto(pathToFileURL(maomaoExport.editor).href, { waitUntil: 'load' });
 await p2.locator('.tab', { hasText: 'P01' }).click();
 await p2.waitForTimeout(300);
 await p2.waitForFunction(() => {
@@ -112,7 +118,7 @@ const maomaoProbe = await p2.evaluate(() => {
   };
 });
 await p2.screenshot({ path: path.resolve(maomaoDir, 'maomao-p01.png') });
-await p2.goto('file:///' + maomaoExport.prototype.replace(/\\/g, '/'), { waitUntil: 'load' });
+await p2.goto(pathToFileURL(maomaoExport.prototype).href, { waitUntil: 'load' });
 await p2.waitForTimeout(300);
 await p2.evaluate(() => window.__proto.go('mao-P01'));
 await p2.waitForTimeout(600);
@@ -137,7 +143,7 @@ const protoProbe = await p2.evaluate(() => {
 });
 await b2.close();
 assert.equal(imgErrors.length, 0);
-assert.equal(maomaoProbe.pages, 17);
+assert.equal(maomaoProbe.pages, bundled.pages.length);
 assert.equal(maomaoProbe.images, 1);
 assert.ok(maomaoProbe.width > 300);
 assert.equal(maomaoProbe.complete, true);
@@ -149,7 +155,7 @@ assert.equal(Math.round(protoProbe.deviceH), 872);
 console.log(JSON.stringify({
   tools: 3,
   templates: list.templates.length,
-  layers: 154,
+  layers,
   apply: `${good.target.name}: ${good.before.fontSize} -> ${good.after.fontSize}`,
   rejected: miss.reason,
   traversal: 'blocked',

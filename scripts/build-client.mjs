@@ -12,9 +12,9 @@ import { loadAssets, renderEditor } from '../src/build.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const template = fs.readFileSync(path.join(root, 'client.tpl.js'), 'utf8');
-const html = renderEditor(loadAssets().design)
+const html = renderEditor(loadAssets().design, {host:true})
   .replace('<head>', '<head><base href="/refract-studio/">');
-const out = template.replace('__EDITOR_HTML__', JSON.stringify(html));
+const out = template.replace('__EDITOR_HTML__', () => JSON.stringify(html));
 
 if (out.includes('__EDITOR_HTML__')) throw new Error('client template placeholder was not replaced');
 fs.writeFileSync(path.join(root, 'client.js'), out);

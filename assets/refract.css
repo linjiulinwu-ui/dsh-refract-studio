@@ -21,3 +21,5 @@ html,body{background:#050609}
 .material-sheen{background-image:linear-gradient(105deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%)}
 .material-vignette{box-shadow:inset 0 0 120px rgba(0,0,0,.55)}
 .material-press{text-shadow:0 1px 0 rgba(255,255,255,.12),0 -1px 0 rgba(0,0,0,.5)}
+/* Inset the archive rows without shifting the outer list or its action target. */
+:is([data-page="01-archive"],[data-id="01-archive"]) .t-row{padding-inline:16px 10px}

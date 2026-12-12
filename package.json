@@ -1,6 +1,6 @@
 {
   "name": "dsh-refract-studio",
-  "version": "1.4.1",
+  "version": "1.7.1",
   "description": "Deterministic natural-language UI editing for DeepSeek Harness: five baseline templates plus twelve image-backed maomao UI screens, an offline editor/prototype exporter, three model tools, and a right-sidebar editor tab. No model call, no outbound requests, no change to the DSH theme.",
   "type": "module",
   "main": "src/index.js",
@@ -46,11 +46,10 @@
   ],
   "license": "MIT",
   "scripts": {
-    "sync:installed": "node scripts/sync-installed.mjs",
     "build:client": "node scripts/build-client.mjs",
     "prepack": "node scripts/build-client.mjs",
     "test": "node scripts/verify-cases.mjs && node scripts/security-scan.mjs",
-    "test:e2e": "node scripts/verify-tools.mjs"
+    "test:e2e": "node scripts/verify-tools.mjs && node scripts/verify-workspace.mjs"
   },
   "devDependencies": {
     "playwright": "^1.65.1"

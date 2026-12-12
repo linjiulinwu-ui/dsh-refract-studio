@@ -1,3 +1,5 @@
+import { resolveLayout, validateStackTree } from './layout.js';
+
 /**
  * Refract Studio — design-document sanitizer.
  *
@@ -123,6 +125,55 @@ export function safeStyle(style) {
  * Throws a descriptive Error on structural failure; never returns partial
  * pages, unknown layer types, unsafe styles, or dangling navigation actions.
  */
+function cleanLayerLayout(layout) {
+  if (!layout || !ID_RE.test(String(layout.anchor || ''))) throw new Error('图层关系缺少有效参照');
+  if (!['right', 'below', 'cover', 'inside-left', 'inside-right'].includes(layout.position)) throw new Error('图层关系方向无效');
+  return {
+    anchor: String(layout.anchor),
+    position: layout.position,
+    gap: num(layout.gap, 0, 120, 0),
+    align: ['start', 'center', 'end'].includes(layout.align) ? layout.align : 'start',
+    matchSize: layout.matchSize === true,
+  };
+}
+
+function cleanStack(stack) {
+  if (!stack || !['row', 'column'].includes(stack.direction)) throw new Error('容器排列方向无效');
+  return {
+    direction: stack.direction,
+    gap: num(stack.gap, 0, 120, 0),
+    paddingX: num(stack.paddingX, 0, 120, 0),
+    paddingY: num(stack.paddingY, 0, 120, 0),
+    align: ['start', 'center', 'end'].includes(stack.align) ? stack.align : 'start',
+    justify: ['start', 'center', 'end', 'space-between'].includes(stack.justify) ? stack.justify : 'start',
+    scroll: stack.scroll === true,
+  };
+}
+
+function cleanStackLayer(layer) {
+  const out = {};
+  if (layer.stack != null) {
+    if (layer.type !== 'rect') throw new Error('布局容器必须是矩形图层');
+    out.stack = cleanStack(layer.stack);
+  }
+  if (layer.parentId != null) {
+    out.parentId = String(layer.parentId);
+    if (!ID_RE.test(out.parentId)) throw new Error('容器 id 无效');
+  }
+  if (layer.sizing != null) {
+    out.sizing = {};
+    for (const axis of ['w', 'h']) {
+      const mode = layer.sizing[axis] ?? 'fixed';
+      if (!['fixed', 'hug', 'fill'].includes(mode)) throw new Error('图层尺寸模式无效');
+      if (mode === 'hug' && !out.stack && !['text', 'chip', 'button', 'iconbutton', 'row'].includes(layer.type)) {
+        throw new Error('仅文字、按钮或布局容器可随内容调整');
+      }
+      out.sizing[axis] = mode;
+    }
+  }
+  return out;
+}
+
 export function sanitizeDesign(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('设计文件必须是对象');
   if (!Array.isArray(raw.pages) || raw.pages.length === 0) throw new Error('缺 pages');
@@ -165,6 +216,8 @@ export function sanitizeDesign(raw) {
         text: typeof layer.text === 'string' ? layer.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, LIMITS.maxText) : null,
         ...(src ? { src } : {}),
         action: null,
+        ...(layer.layout == null ? {} : { layout: cleanLayerLayout(layer.layout) }),
+        ...cleanStackLayer(layer),
       });
       if (layers.length > LIMITS.maxLayersPerPage) throw new Error('单页图层过多');
     }
@@ -187,6 +240,10 @@ export function sanitizeDesign(raw) {
       const copy = target.layers.find((l) => l.id === layer.id);
       if (copy && typeof layer.action === 'string' && pageIds.has(layer.action)) copy.action = layer.action;
     }
+  }
+  for (const page of out.pages) {
+    validateStackTree(page);
+    resolveLayout(page);
   }
   return out;
 }
